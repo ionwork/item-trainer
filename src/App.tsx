@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { loadDDragon, type DDData } from './data/ddragon'
 import { DATA_PATCH, type Me } from './engine/knowledge'
 import { generateDraft, type Draft } from './engine/draft'
@@ -7,7 +7,7 @@ import { loadPlayer, savePlayer, type Player } from './engine/players'
 import type { StrategyFeedback } from './engine/strategy'
 import type { Verdict } from './engine/evaluate'
 import { Button, DDContext } from './ui/common'
-import { ChampionScreen, PlayerScreen } from './ui/Start'
+import { ChampionScreen, Intro, PlayerScreen, wantsIntro } from './ui/Start'
 import { DraftScreen } from './ui/Draft'
 import { StrategyScreen } from './ui/Strategy'
 import { SimScreen } from './ui/Sim'
@@ -39,6 +39,8 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>('menu')
   const [player, setPlayer] = useState<Player | null>(loadPlayer)
+  const [intro, setIntro] = useState(wantsIntro)
+  const endIntro = useCallback(() => setIntro(false), [])
   const [run, setRun] = useState<Run | null>(null)
 
   const load = () => {
@@ -57,6 +59,8 @@ export default function App() {
     setRun({ player: p.id, draft: generateDraft(me, seed, weightFor(me, loadStats(p.id))), picks: [] })
     setPhase('draft')
   }
+
+  if (intro) return <Intro onDone={endIntro} />
 
   let body
   if (error)
