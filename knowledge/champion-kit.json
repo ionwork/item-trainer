@@ -1,0 +1,9 @@
+{
+  "patch": "26.23",
+  "confidence": "unverified",
+  "source": "Kit-Wissen (Fähigkeiten), nicht gegen das Wiki geprüft. Data Dragon enthält keine Heil-/True-Damage-/CC-Angaben.",
+  "heals": ["Aatrox", "Darius", "DrMundo", "Fiora", "Illaoi", "Nasus", "Olaf", "Vladimir", "Sylas", "Soraka", "Yuumi", "Nami", "Sona", "Seraphine", "Milio", "Renekton", "Warwick", "Briar", "MasterYi", "Kayn", "Swain", "Gwen", "Volibear", "Nidalee", "Taric", "Rakan", "Bard", "Senna", "TahmKench", "Ekko", "Zac", "Maokai", "Gragas", "Kindred", "Sett", "Belveth", "Udyr"],
+  "trueDamage": ["Vayne", "Darius", "Fiora", "Camille", "Olaf", "Chogath", "Garen", "Pyke", "Gwen", "MasterYi", "Gangplank", "Velkoz", "Sett", "Kindred"],
+  "percentHp": ["Vayne", "Fiora", "Gwen", "KogMaw", "Varus", "Briar", "Lillia", "Brand", "Elise", "Warwick", "Mordekaiser", "Kindred", "Belveth", "Zac", "Sejuani", "Amumu"],
+  "ccHigh": ["Leona", "Nautilus", "Thresh", "Blitzcrank", "Alistar", "Rell", "Rakan", "Morgana", "Lux", "Sejuani", "Zac", "Malphite", "Ornn", "Lissandra", "Galio", "JarvanIV", "Vi", "Neeko", "Seraphine", "Maokai", "Nunu", "Poppy", "Braum", "Ashe", "Varus", "Sion", "KSante", "Zyra", "Bard", "Lulu", "Syndra", "Xerath", "Taliyah", "Veigar", "Cassiopeia", "Swain", "Fiddlesticks", "Hecarim", "Kennen", "Lillia", "Shen", "Yone", "Yasuo", "Gragas", "Elise", "Vex", "Janna", "Nami", "Sona", "Pyke", "Pantheon", "Renekton", "Camille", "Annie", "Amumu", "Volibear", "Wukong", "TwistedFate", "Ahri", "Zoe", "Diana", "Leblanc", "Rengar", "Qiyana"]
+}

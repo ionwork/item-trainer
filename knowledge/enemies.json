@@ -1,0 +1,10670 @@
+{
+ "patch": "16.23.1",
+ "sources": {
+  "builds": "lolalytics.com/lol/{champion}/build/?lane={lane}, lolalytics-builds-16.23.json",
+  "pool": "lolalytics.com/lol/tierlist/?lane={lane}, Top 40 nach Pick-Rate",
+  "champions": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/champion.json",
+  "kit": "knowledge/champion-kit.json"
+ },
+ "confidence": {
+  "builds": "verified",
+  "archetype": "derived",
+  "damage": "derived",
+  "healItems": "verified",
+  "heals": "unverified",
+  "trueDamage": "unverified",
+  "percentHp": "unverified",
+  "ccHigh": "unverified"
+ },
+ "champions": {
+  "Garen": {
+   "id": "Garen",
+   "key": "86",
+   "name_en": "Garen",
+   "name_de": "Garen",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6631",
+        "3006",
+        "3142",
+        "3031",
+        "3036",
+        "3053"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6631",
+        "3006",
+        "3142",
+        "3742",
+        "4401",
+        "3031"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6631",
+        "3006",
+        "3142",
+        "3036",
+        "3033",
+        "3071"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Yone": {
+   "id": "Yone",
+   "key": "777",
+   "name_en": "Yone",
+   "name_de": "Yone",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3153",
+      "3072"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3006",
+        "3153",
+        "3031",
+        "3072",
+        "6333",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3006",
+        "3153",
+        "3031",
+        "6333",
+        "3026",
+        "3091"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3006",
+        "3153",
+        "3031",
+        "3026",
+        "3091",
+        "3072"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3006",
+        "3153",
+        "3031",
+        "3036",
+        "3033",
+        "3072"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "6333",
+        "3036",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "6333",
+        "3026",
+        "3091"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "3026",
+        "3091",
+        "6333"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "3036",
+        "3153",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Malphite": {
+   "id": "Malphite",
+   "key": "54",
+   "name_en": "Malphite",
+   "name_de": "Malphite",
+   "ddTags": [
+    "Tank",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3047",
+        "3068",
+        "3110",
+        "6665",
+        "3075",
+        "2502"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3047",
+        "3068",
+        "3110",
+        "6665",
+        "2504",
+        "6664"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3047",
+        "3068",
+        "3110",
+        "3075",
+        "3118",
+        "6665"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Renekton": {
+   "id": "Renekton",
+   "key": "58",
+   "name_en": "Renekton",
+   "name_de": "Renekton",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6692",
+        "3071",
+        "3111",
+        "3053",
+        "3161",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6692",
+        "3071",
+        "3111",
+        "3026",
+        "6333",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6692",
+        "3071",
+        "3111",
+        "3026",
+        "3156",
+        "3050"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Aatrox": {
+   "id": "Aatrox",
+   "key": "266",
+   "name_en": "Aatrox",
+   "name_de": "Aatrox",
+   "ddTags": [
+    "Fighter"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3047",
+        "3161",
+        "6610",
+        "2517",
+        "6694",
+        "3053"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3047",
+        "3161",
+        "6610",
+        "3026",
+        "6333",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3047",
+        "3161",
+        "6610",
+        "3026",
+        "3156",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3047",
+        "3161",
+        "6610",
+        "6694",
+        "3071",
+        "6699"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Jax": {
+   "id": "Jax",
+   "key": "24",
+   "name_en": "Jax",
+   "name_de": "Jax",
+   "ddTags": [
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "mixed",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3111",
+        "6610",
+        "4633",
+        "3053",
+        "3157"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3111",
+        "6610",
+        "3157",
+        "3026",
+        "6333"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3078",
+        "3111",
+        "6610",
+        "3157",
+        "3026",
+        "4633"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Sett": {
+   "id": "Sett",
+   "key": "875",
+   "name_en": "Sett",
+   "name_de": "Sett",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3181"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6631",
+        "3009",
+        "2501",
+        "3083",
+        "3161",
+        "3181"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6631",
+        "3009",
+        "2501",
+        "3071",
+        "3153",
+        "3083"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Jayce": {
+   "id": "Jayce",
+   "key": "126",
+   "name_en": "Jayce",
+   "name_de": "Jayce",
+   "ddTags": [
+    "Fighter",
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3142",
+        "3009",
+        "3004",
+        "2520",
+        "6699",
+        "3814"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3142",
+        "3009",
+        "3004",
+        "3814",
+        "3026",
+        "2520"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3142",
+        "3009",
+        "3004",
+        "2520",
+        "6699",
+        "6694"
+       ]
+      }
+     ]
+    },
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6699",
+        "2520",
+        "3814",
+        "3142",
+        "3036",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6699",
+        "2520",
+        "3814",
+        "3036",
+        "6694",
+        "3142"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Gangplank": {
+   "id": "Gangplank",
+   "key": "41",
+   "name_en": "Gangplank",
+   "name_de": "Gangplank",
+   "ddTags": [
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3508",
+        "3008",
+        "6676",
+        "6699",
+        "3031",
+        "3036"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3508",
+        "3008",
+        "6676",
+        "6699",
+        "3036",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Darius": {
+   "id": "Darius",
+   "key": "122",
+   "name_en": "Darius",
+   "name_de": "Darius",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3142",
+        "3009",
+        "3742",
+        "3053",
+        "3161",
+        "6333"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3142",
+        "3009",
+        "3742",
+        "6333",
+        "4401",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3142",
+        "3009",
+        "3742",
+        "4401",
+        "6665",
+        "3053"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Mordekaiser": {
+   "id": "Mordekaiser",
+   "key": "82",
+   "name_en": "Mordekaiser",
+   "name_de": "Mordekaiser",
+   "ddTags": [
+    "Fighter",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "3111",
+        "4633",
+        "3073",
+        "6653",
+        "3065"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3116",
+        "3111",
+        "4633",
+        "3065",
+        "3157",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3116",
+        "3111",
+        "4633",
+        "3065",
+        "3157",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3116",
+        "3111",
+        "4633",
+        "6653",
+        "3075",
+        "3073"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Irelia": {
+   "id": "Irelia",
+   "key": "39",
+   "name_en": "Irelia",
+   "name_de": "Irelia",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3153",
+      "3181",
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3153",
+        "3181",
+        "3047",
+        "2517",
+        "6672",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3153",
+        "3181",
+        "3047",
+        "3026",
+        "6333",
+        "3091"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3153",
+        "3181",
+        "3047",
+        "3026",
+        "3091",
+        "2517"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3153",
+      "3008",
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3153",
+        "3008",
+        "6672",
+        "2517",
+        "6333",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3153",
+        "3008",
+        "6672",
+        "6333",
+        "3026",
+        "3091"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3153",
+        "3008",
+        "6672",
+        "3026",
+        "3091",
+        "3156"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Camille": {
+   "id": "Camille",
+   "key": "164",
+   "name_en": "Camille",
+   "name_de": "Camille",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3074"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3074",
+        "3111",
+        "3026",
+        "3161",
+        "3053"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3074",
+        "3111",
+        "3026",
+        "6333",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3078",
+        "3074",
+        "3111",
+        "3026",
+        "3156",
+        "3161"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Fiora": {
+   "id": "Fiora",
+   "key": "114",
+   "name_en": "Fiora",
+   "name_de": "Fiora",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3074",
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3074",
+        "3078",
+        "3111",
+        "2517",
+        "6333",
+        "3161"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3074",
+        "3078",
+        "3111",
+        "6333",
+        "3026",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3074",
+        "3078",
+        "3111",
+        "3026",
+        "3156",
+        "2517"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ambessa": {
+   "id": "Ambessa",
+   "key": "799",
+   "name_en": "Ambessa",
+   "name_de": "Ambessa",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6692",
+        "3071",
+        "3111",
+        "2517",
+        "6333",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6692",
+        "3071",
+        "3111",
+        "6333",
+        "3026",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6692",
+        "3071",
+        "3111",
+        "3026",
+        "3156",
+        "2517"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Gnar": {
+   "id": "Gnar",
+   "key": "150",
+   "name_en": "Gnar",
+   "name_de": "Gnar",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3047",
+        "3078",
+        "3053",
+        "3071",
+        "3091",
+        "3075"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3047",
+        "3078",
+        "3053",
+        "3091",
+        "3075",
+        "3143"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3047",
+        "3078",
+        "3053",
+        "3091",
+        "3026",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3047",
+        "3078",
+        "3053",
+        "3071",
+        "3075",
+        "3153"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "KSante": {
+   "id": "KSante",
+   "key": "897",
+   "name_en": "K'Sante",
+   "name_de": "K'Sante",
+   "ddTags": [
+    "Tank",
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6662",
+        "3111",
+        "6665",
+        "3065",
+        "2502",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6662",
+        "3111",
+        "6665",
+        "3065",
+        "2504",
+        "3050"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ornn": {
+   "id": "Ornn",
+   "key": "516",
+   "name_en": "Ornn",
+   "name_de": "Ornn",
+   "ddTags": [
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6664",
+        "3111",
+        "2502",
+        "3110",
+        "6665",
+        "2525"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6664",
+        "3111",
+        "2502",
+        "3110",
+        "6665",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6664",
+        "3111",
+        "2502",
+        "6665",
+        "2504",
+        "3110"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zaahen": {
+   "id": "Zaahen",
+   "key": "904",
+   "name_en": "Zaahen",
+   "name_de": "Zaahen",
+   "ddTags": [
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "6631",
+        "3111",
+        "2517",
+        "6333",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "6631",
+        "3111",
+        "6333",
+        "3026",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3078",
+        "6631",
+        "3111",
+        "3026",
+        "3156",
+        "2517"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Volibear": {
+   "id": "Volibear",
+   "key": "106",
+   "name_en": "Volibear",
+   "name_de": "Volibear",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2510",
+        "3047",
+        "6675",
+        "6333",
+        "3065",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "2510",
+        "3047",
+        "6675",
+        "3065",
+        "3157",
+        "6665"
+       ]
+      }
+     ]
+    },
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1103",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3087",
+        "3047",
+        "2510",
+        "6675",
+        "3742",
+        "2502"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3087",
+        "3047",
+        "2510",
+        "3742",
+        "2502",
+        "3065"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3087",
+        "3047",
+        "2510",
+        "3065",
+        "6665",
+        "6675"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3087",
+        "3047",
+        "2510",
+        "3075",
+        "3071",
+        "6675"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Sion": {
+   "id": "Sion",
+   "key": "14",
+   "name_en": "Sion",
+   "name_de": "Sion",
+   "ddTags": [
+    "Tank",
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3047",
+        "3068",
+        "2502",
+        "2501",
+        "3748",
+        "6665"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3047",
+        "3068",
+        "2502",
+        "6665",
+        "6664",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3047",
+        "3068",
+        "2502",
+        "6665",
+        "6664",
+        "2501"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "DrMundo": {
+   "id": "DrMundo",
+   "key": "36",
+   "name_en": "Dr. Mundo",
+   "name_de": "Dr. Mundo",
+   "ddTags": [
+    "Tank",
+    "Fighter"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3084",
+        "3083",
+        "3009",
+        "3748",
+        "3742",
+        "2501"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3084",
+        "3083",
+        "3009",
+        "3742",
+        "3065",
+        "3143"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Pantheon": {
+   "id": "Pantheon",
+   "key": "80",
+   "name_en": "Pantheon",
+   "name_de": "Pantheon",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6692",
+        "3047",
+        "3071",
+        "6610",
+        "6699",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6692",
+        "3047",
+        "3071",
+        "6333",
+        "3026",
+        "6610"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6692",
+        "3047",
+        "3071",
+        "3814",
+        "3026",
+        "6610"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6692",
+        "3047",
+        "3071",
+        "6699",
+        "3036",
+        "2520"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3877"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "3179",
+        "6699",
+        "3071",
+        "6610",
+        "6692"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Akali": {
+   "id": "Akali",
+   "key": "84",
+   "name_en": "Akali",
+   "name_de": "Akali",
+   "ddTags": [
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [
+      "3146"
+     ],
+     "start": [
+      "1054",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3146",
+        "4645",
+        "3041",
+        "3089",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "3146",
+        "4645",
+        "3135",
+        "6653",
+        "3041"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [
+      "3146"
+     ],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3146",
+        "3041",
+        "4645",
+        "3157",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Shen": {
+   "id": "Shen",
+   "key": "98",
+   "name_en": "Shen",
+   "name_de": "Shen",
+   "ddTags": [
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "mixed",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3084",
+        "3047",
+        "3748",
+        "2524",
+        "2510",
+        "2502"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3084",
+        "3047",
+        "3748",
+        "2524",
+        "2502",
+        "2504"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3084",
+        "3047",
+        "3748",
+        "2524",
+        "2504",
+        "6664"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Olaf": {
+   "id": "Olaf",
+   "key": "2",
+   "name_en": "Olaf",
+   "name_de": "Olaf",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3047",
+        "6631",
+        "3073",
+        "2512",
+        "6333",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3047",
+        "6631",
+        "3073",
+        "6333",
+        "3156",
+        "3143"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3047",
+        "6631",
+        "3073",
+        "2512",
+        "3036",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Teemo": {
+   "id": "Teemo",
+   "key": "17",
+   "name_en": "Teemo",
+   "name_de": "Teemo",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "marksman",
+     "damage": "AP",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3087",
+        "3008",
+        "6653",
+        "3089",
+        "2510",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3087",
+        "3008",
+        "6653",
+        "3118",
+        "3135",
+        "3165"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Yasuo": {
+   "id": "Yasuo",
+   "key": "157",
+   "name_en": "Yasuo",
+   "name_de": "Yasuo",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3072"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "3072",
+        "6333",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "6333",
+        "3026",
+        "3139"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "3026",
+        "3139",
+        "3072"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "3036",
+        "3153",
+        "3033"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "6333",
+        "3036",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "6333",
+        "3026",
+        "3036"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3006",
+        "6673",
+        "3031",
+        "3036",
+        "3153",
+        "3033"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3006",
+        "3095",
+        "6673",
+        "6333",
+        "3031",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3006",
+        "3095",
+        "6673",
+        "6333",
+        "3026",
+        "3031"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3006",
+        "3095",
+        "6673",
+        "3036",
+        "3153",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nasus": {
+   "id": "Nasus",
+   "key": "75",
+   "name_en": "Nasus",
+   "name_de": "Nasus",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1054",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3047",
+        "3078",
+        "3110",
+        "3742",
+        "4401",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3047",
+        "3078",
+        "3110",
+        "4401",
+        "6665",
+        "3065"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Gwen": {
+   "id": "Gwen",
+   "key": "887",
+   "name_en": "Gwen",
+   "name_de": "Gwen",
+   "ddTags": [
+    "Fighter"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2510",
+        "4645",
+        "3089",
+        "3041",
+        "3115",
+        "3135"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "2510",
+        "4645",
+        "3089",
+        "3102",
+        "3157",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "2510",
+        "4645",
+        "3089",
+        "3102",
+        "3157",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Chogath": {
+   "id": "Chogath",
+   "key": "31",
+   "name_en": "Cho'Gath",
+   "name_de": "Cho'Gath",
+   "ddTags": [
+    "Tank",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3084",
+        "3047",
+        "3068",
+        "2502",
+        "2504",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3084",
+        "3047",
+        "3068",
+        "2504",
+        "6665",
+        "6664"
+       ]
+      }
+     ]
+    },
+    "jungle": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3084",
+        "3009",
+        "3742",
+        "2502",
+        "2504",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3084",
+        "3009",
+        "3742",
+        "2504",
+        "6665",
+        "4401"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Tryndamere": {
+   "id": "Tryndamere",
+   "key": "23",
+   "name_en": "Tryndamere",
+   "name_de": "Tryndamere",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3032",
+        "3006",
+        "3036",
+        "2517",
+        "3031",
+        "6333"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3032",
+        "3006",
+        "3036",
+        "6333",
+        "3026",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3032",
+        "3006",
+        "3036",
+        "3153",
+        "3033",
+        "2517"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Riven": {
+   "id": "Riven",
+   "key": "92",
+   "name_en": "Riven",
+   "name_de": "Riven",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6692",
+        "3158",
+        "2517",
+        "6333",
+        "3033",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6692",
+        "3158",
+        "2517",
+        "6333",
+        "3026",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6692",
+        "3158",
+        "2517",
+        "3026",
+        "3156",
+        "6333"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6692",
+        "3158",
+        "2517",
+        "3033",
+        "3036",
+        "6694"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Singed": {
+   "id": "Singed",
+   "key": "27",
+   "name_en": "Singed",
+   "name_de": "Singed",
+   "ddTags": [
+    "Tank",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "3009",
+        "6653",
+        "4633",
+        "2525",
+        "3742"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3116",
+        "3009",
+        "6653",
+        "3742",
+        "6665",
+        "4401"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3116",
+        "3009",
+        "6653",
+        "6665",
+        "4401",
+        "3157"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Yorick": {
+   "id": "Yorick",
+   "key": "83",
+   "name_en": "Yorick",
+   "name_de": "Yorick",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3181"
+     ],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3111",
+        "3161",
+        "3053",
+        "3181",
+        "3075"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3111",
+        "3161",
+        "3075",
+        "3065",
+        "3053"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3078",
+        "3111",
+        "3161",
+        "3075",
+        "3071",
+        "6694"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kayle": {
+   "id": "Kayle",
+   "key": "10",
+   "name_en": "Kayle",
+   "name_de": "Kayle",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "marksman",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "3115",
+        "3089",
+        "2510",
+        "3116",
+        "4645"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3009",
+        "3115",
+        "3089",
+        "3157",
+        "3102",
+        "2510"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3009",
+        "3115",
+        "3089",
+        "3157",
+        "3102",
+        "2510"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3009",
+        "3115",
+        "3089",
+        "3135",
+        "3302",
+        "2510"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Illaoi": {
+   "id": "Illaoi",
+   "key": "420",
+   "name_en": "Illaoi",
+   "name_de": "Illaoi",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3071",
+        "6662",
+        "3111",
+        "3053",
+        "6333",
+        "3065"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3071",
+        "6662",
+        "3111",
+        "6333",
+        "3065",
+        "3143"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Gragas": {
+   "id": "Gragas",
+   "key": "79",
+   "name_en": "Gragas",
+   "name_de": "Gragas",
+   "ddTags": [
+    "Fighter",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [],
+     "start": [],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3100",
+        "3020",
+        "4645",
+        "4005",
+        "3089",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3100",
+        "3137",
+        "4629",
+        "3135",
+        "3020",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Urgot": {
+   "id": "Urgot",
+   "key": "6",
+   "name_en": "Urgot",
+   "name_de": "Urgot",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "top": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3071",
+        "3009",
+        "3053",
+        "2501",
+        "3742",
+        "2504"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3071",
+        "3009",
+        "3053",
+        "3742",
+        "2504",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3071",
+        "3009",
+        "3053",
+        "2504",
+        "6665",
+        "2501"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kennen": {
+   "id": "Kennen",
+   "key": "85",
+   "name_en": "Kennen",
+   "name_de": "Kennen",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "top": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3152",
+        "4645",
+        "3020",
+        "3089",
+        "3102",
+        "3135"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3152",
+        "4645",
+        "3020",
+        "3102",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3152",
+        "4645",
+        "3020",
+        "3102",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3152",
+        "4645",
+        "3020",
+        "3135",
+        "6653",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "MonkeyKing": {
+   "id": "MonkeyKing",
+   "key": "62",
+   "name_en": "Wukong",
+   "name_de": "Wukong",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3156"
+     ],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3026",
+        "3053",
+        "3156"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "3053"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "3053"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Sylas": {
+   "id": "Sylas",
+   "key": "517",
+   "name_en": "Sylas",
+   "name_de": "Sylas",
+   "ddTags": [
+    "Mage",
+    "Assassin"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3152",
+        "4633",
+        "3157",
+        "3041",
+        "3089",
+        "8010"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3152",
+        "4633",
+        "3157",
+        "8010",
+        "3135",
+        "3041"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3100",
+        "3020",
+        "4645",
+        "3041",
+        "4633",
+        "3157"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "3152",
+        "3157",
+        "3100",
+        "4633",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Viego": {
+   "id": "Viego",
+   "key": "234",
+   "name_en": "Viego",
+   "name_de": "Viego",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "6673",
+        "3036",
+        "3026",
+        "3031",
+        "6333"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6676",
+        "6673",
+        "3036",
+        "3026",
+        "6333",
+        "3031"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "6673",
+        "3036",
+        "6699",
+        "3033",
+        "3026"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Khazix": {
+   "id": "Khazix",
+   "key": "121",
+   "name_en": "Kha'Zix",
+   "name_de": "Kha'Zix",
+   "ddTags": [
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "2517",
+        "3814",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "3814",
+        "3026",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "3036",
+        "6694",
+        "2517"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Qiyana": {
+   "id": "Qiyana",
+   "key": "246",
+   "name_en": "Qiyana",
+   "name_de": "Qiyana",
+   "ddTags": [
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6699",
+        "2520",
+        "3814",
+        "6696",
+        "3036",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6699",
+        "2520",
+        "3814",
+        "3036",
+        "6694",
+        "3179"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6699",
+        "3158",
+        "6698",
+        "3814",
+        "2520",
+        "6333"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6699",
+        "3158",
+        "6698",
+        "6333",
+        "3026",
+        "3814"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6699",
+        "3158",
+        "6698",
+        "3814",
+        "3026",
+        "2520"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6699",
+        "3158",
+        "6698",
+        "2520",
+        "3036",
+        "6694"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "JarvanIV": {
+   "id": "JarvanIV",
+   "key": "59",
+   "name_en": "Jarvan IV",
+   "name_de": "Jarvan IV.",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3156"
+     ],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6698",
+        "6699",
+        "2520",
+        "3026",
+        "6333",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6698",
+        "6699",
+        "2520",
+        "3026",
+        "3156",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "LeeSin": {
+   "id": "LeeSin",
+   "key": "64",
+   "name_en": "Lee Sin",
+   "name_de": "Lee Sin",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6692",
+        "3071",
+        "6333",
+        "3026",
+        "6699",
+        "3814"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6692",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "6699"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6692",
+        "3071",
+        "6333",
+        "3026",
+        "3814",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6692",
+        "3071",
+        "6333",
+        "6699",
+        "2520",
+        "3026"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Vi": {
+   "id": "Vi",
+   "key": "254",
+   "name_en": "Vi",
+   "name_de": "Vi",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3026",
+        "3053",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "3053"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "3053"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3078",
+        "3071",
+        "6333",
+        "3036",
+        "6699",
+        "3026"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Graves": {
+   "id": "Graves",
+   "key": "104",
+   "name_en": "Graves",
+   "name_de": "Graves",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3179",
+        "6676",
+        "3036",
+        "3031",
+        "3071",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3179",
+        "6676",
+        "3036",
+        "3071",
+        "3033",
+        "3031"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kayn": {
+   "id": "Kayn",
+   "key": "141",
+   "name_en": "Kayn",
+   "name_de": "Kayn",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6697",
+        "6699",
+        "3036",
+        "6696",
+        "6333",
+        "6694"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6697",
+        "6699",
+        "3036",
+        "6333",
+        "3065",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6697",
+        "6699",
+        "3036",
+        "3065",
+        "3026",
+        "3814"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6697",
+        "6699",
+        "3036",
+        "6694",
+        "3071",
+        "6696"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Talon": {
+   "id": "Talon",
+   "key": "91",
+   "name_en": "Talon",
+   "name_de": "Talon",
+   "ddTags": [
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "6696",
+        "3814",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "6333",
+        "3026",
+        "6696"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "3814",
+        "3026",
+        "6696"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3179",
+        "6699",
+        "2520",
+        "3036",
+        "6694",
+        "6696"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6697",
+        "3111",
+        "3071",
+        "6333",
+        "3814",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6697",
+        "3111",
+        "3071",
+        "6333",
+        "3026",
+        "3814"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6697",
+        "3111",
+        "3071",
+        "3814",
+        "3026",
+        "6333"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6697",
+        "3111",
+        "3071",
+        "3036",
+        "6694",
+        "6699"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Hecarim": {
+   "id": "Hecarim",
+   "key": "120",
+   "name_en": "Hecarim",
+   "name_de": "Hecarim",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1102"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "3161",
+        "2517",
+        "6694",
+        "6333",
+        "3071"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3158",
+        "3161",
+        "2517",
+        "6333",
+        "3026",
+        "3156"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3158",
+        "3161",
+        "2517",
+        "3026",
+        "3156",
+        "6694"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3158",
+        "3161",
+        "2517",
+        "6694",
+        "3071",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "MasterYi": {
+   "id": "MasterYi",
+   "key": "11",
+   "name_en": "Master Yi",
+   "name_de": "Master Yi",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6672",
+        "6676",
+        "3031",
+        "6333",
+        "3073",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6672",
+        "6676",
+        "3031",
+        "6333",
+        "3026",
+        "3091"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6672",
+        "6676",
+        "3031",
+        "3026",
+        "3091",
+        "6333"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6672",
+        "6676",
+        "3031",
+        "3036",
+        "3153",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ekko": {
+   "id": "Ekko",
+   "key": "245",
+   "name_en": "Ekko",
+   "name_de": "Ekko",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1103",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3115",
+        "2510",
+        "3089",
+        "3041",
+        "4645",
+        "3157"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2510",
+        "3020",
+        "3041",
+        "3089",
+        "4645",
+        "3157"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Naafiri": {
+   "id": "Naafiri",
+   "key": "950",
+   "name_en": "Naafiri",
+   "name_de": "Naafiri",
+   "ddTags": [
+    "Assassin",
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6699",
+        "3071",
+        "6333",
+        "6696",
+        "3814",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6699",
+        "3071",
+        "6333",
+        "3814",
+        "3026",
+        "6696"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Lillia": {
+   "id": "Lillia",
+   "key": "876",
+   "name_en": "Lillia",
+   "name_de": "Lillia",
+   "ddTags": [
+    "Fighter",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6653",
+        "4633",
+        "3157",
+        "3041",
+        "3089",
+        "8010"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6653",
+        "4633",
+        "3157",
+        "8010",
+        "4629",
+        "3165"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Rengar": {
+   "id": "Rengar",
+   "key": "107",
+   "name_en": "Rengar",
+   "name_de": "Rengar",
+   "ddTags": [
+    "Assassin",
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1102"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3179",
+        "6698",
+        "3814",
+        "3031",
+        "6699",
+        "3036"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3179",
+        "6698",
+        "3814",
+        "6699",
+        "3036",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Shyvana": {
+   "id": "Shyvana",
+   "key": "102",
+   "name_en": "Shyvana",
+   "name_de": "Shyvana",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3161",
+        "6333",
+        "4633",
+        "3053",
+        "6665"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3161",
+        "6333",
+        "6665",
+        "3026",
+        "3143"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3078",
+        "3161",
+        "6333",
+        "6665",
+        "3026",
+        "4633"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Shaco": {
+   "id": "Shaco",
+   "key": "35",
+   "name_en": "Shaco",
+   "name_de": "Shaco",
+   "ddTags": [
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3158",
+        "6653",
+        "4005",
+        "6676",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3158",
+        "6653",
+        "3137",
+        "3036",
+        "6699"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nocturne": {
+   "id": "Nocturne",
+   "key": "56",
+   "name_en": "Nocturne",
+   "name_de": "Nocturne",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6698",
+        "6696",
+        "6699",
+        "3026",
+        "6676",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6698",
+        "6696",
+        "6699",
+        "3026",
+        "6333",
+        "6676"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6698",
+        "6696",
+        "6699",
+        "3036",
+        "3071",
+        "3026"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Diana": {
+   "id": "Diana",
+   "key": "131",
+   "name_en": "Diana",
+   "name_de": "Diana",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2510",
+        "4633",
+        "3157",
+        "3041",
+        "3089",
+        "6653"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3100",
+        "3041",
+        "3089",
+        "4645",
+        "3157"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Briar": {
+   "id": "Briar",
+   "key": "233",
+   "name_en": "Briar",
+   "name_de": "Briar",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3748",
+        "3036",
+        "6333",
+        "3031",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6676",
+        "3748",
+        "3036",
+        "6333",
+        "3026",
+        "3031"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3748",
+        "3036",
+        "3071",
+        "3153",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Evelynn": {
+   "id": "Evelynn",
+   "key": "28",
+   "name_en": "Evelynn",
+   "name_de": "Evelynn",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1102"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3100",
+        "3041",
+        "3089",
+        "4645",
+        "3135"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "3100",
+        "3041",
+        "3102",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "3100",
+        "3041",
+        "3102",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "3100",
+        "3041",
+        "3135",
+        "3137",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Elise": {
+   "id": "Elise",
+   "key": "60",
+   "name_en": "Elise",
+   "name_de": "Elise",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "4645",
+        "3041",
+        "3089",
+        "3157",
+        "3100"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "4645",
+        "3157",
+        "3102",
+        "3041",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "4645",
+        "3157",
+        "3102",
+        "3041",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3877"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "3190",
+        "3109",
+        "4645",
+        "3157",
+        "3135"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3158",
+        "3190",
+        "3109",
+        "3157",
+        "3102",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3158",
+        "3190",
+        "3109",
+        "3157",
+        "3102",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Taliyah": {
+   "id": "Taliyah",
+   "key": "163",
+   "name_en": "Taliyah",
+   "name_de": "Taliyah",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "2503",
+        "4645",
+        "3041",
+        "3089",
+        "3157"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "2503",
+        "4645",
+        "3157",
+        "3102",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "2503",
+        "4645",
+        "3157",
+        "3102",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "2503",
+        "4645",
+        "6653",
+        "3135",
+        "3041"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "4645",
+        "3089",
+        "3157",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3020",
+        "4645",
+        "3137",
+        "6653",
+        "4629"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3009",
+        "3116",
+        "3157",
+        "3089",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3009",
+        "3116",
+        "3135",
+        "3137",
+        "6653"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Belveth": {
+   "id": "Belveth",
+   "key": "200",
+   "name_en": "Bel'Veth",
+   "name_de": "Bel'Veth",
+   "ddTags": [
+    "Fighter"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3153"
+     ],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6672",
+        "3153",
+        "6333",
+        "3124",
+        "6675",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6672",
+        "3153",
+        "6333",
+        "3026",
+        "3091",
+        "6665"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6672",
+        "3153",
+        "6333",
+        "3026",
+        "3091",
+        "6665"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Warwick": {
+   "id": "Warwick",
+   "key": "19",
+   "name_en": "Warwick",
+   "name_de": "Warwick",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "3153"
+     ],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6631",
+        "3153",
+        "3047",
+        "6333",
+        "3053",
+        "3065"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6631",
+        "3153",
+        "3047",
+        "6333",
+        "3065",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6631",
+        "3153",
+        "3047",
+        "3065",
+        "6665",
+        "6333"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zed": {
+   "id": "Zed",
+   "key": "238",
+   "name_en": "Zed",
+   "name_de": "Zed",
+   "ddTags": [
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6699",
+        "3158",
+        "6696",
+        "2520",
+        "3814",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6699",
+        "3158",
+        "6696",
+        "3814",
+        "3026",
+        "2520"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6699",
+        "3158",
+        "6696",
+        "2520",
+        "3036",
+        "6694"
+       ]
+      }
+     ]
+    },
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [
+      "2517"
+     ],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6699",
+        "3158",
+        "6696",
+        "3814",
+        "3036",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6699",
+        "3158",
+        "6696",
+        "3814",
+        "3026",
+        "3036"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6699",
+        "3158",
+        "6696",
+        "3036",
+        "6694",
+        "2520"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "XinZhao": {
+   "id": "XinZhao",
+   "key": "5",
+   "name_en": "Xin Zhao",
+   "name_de": "Xin Zhao",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [
+      "4633",
+      "3156"
+     ],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3748",
+        "3071",
+        "6333",
+        "3026",
+        "4633",
+        "3156"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3748",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "3065"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3748",
+        "3071",
+        "6333",
+        "3026",
+        "3156",
+        "3065"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kindred": {
+   "id": "Kindred",
+   "key": "203",
+   "name_en": "Kindred",
+   "name_de": "Kindred",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": true,
+   "trueDamage": true,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1103",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "6676",
+        "3111",
+        "2523",
+        "3031",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3078",
+        "6676",
+        "3111",
+        "3036",
+        "3033",
+        "2523"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nidalee": {
+   "id": "Nidalee",
+   "key": "76",
+   "name_en": "Nidalee",
+   "name_de": "Nidalee",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3100",
+        "3020",
+        "3152",
+        "3041",
+        "3089",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3100",
+        "3020",
+        "3152",
+        "3135",
+        "6653",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Sejuani": {
+   "id": "Sejuani",
+   "key": "113",
+   "name_en": "Sejuani",
+   "name_de": "Sejuani",
+   "ddTags": [
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3084",
+        "3047",
+        "3068",
+        "2502",
+        "6665",
+        "3110"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3084",
+        "3047",
+        "3068",
+        "6665",
+        "2504",
+        "3050"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zyra": {
+   "id": "Zyra",
+   "key": "143",
+   "name_en": "Zyra",
+   "name_de": "Zyra",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "6653",
+        "4645",
+        "3041",
+        "3089",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "6653",
+        "4645",
+        "3135",
+        "8010",
+        "3041"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "6653",
+        "3116",
+        "2503",
+        "4645",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "6653",
+        "3116",
+        "3118",
+        "3165",
+        "2503"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zac": {
+   "id": "Zac",
+   "key": "154",
+   "name_en": "Zac",
+   "name_de": "Zac",
+   "ddTags": [
+    "Tank",
+    "Fighter"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3068",
+        "3158",
+        "3065",
+        "3041",
+        "6653",
+        "2502"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3068",
+        "3158",
+        "3065",
+        "2502",
+        "6665",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3068",
+        "3158",
+        "3065",
+        "6665",
+        "6664",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3068",
+        "3158",
+        "3065",
+        "6653",
+        "3075",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Amumu": {
+   "id": "Amumu",
+   "key": "32",
+   "name_en": "Amumu",
+   "name_de": "Amumu",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1103",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6653",
+        "3068",
+        "3047",
+        "8020",
+        "6665",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6653",
+        "3068",
+        "3047",
+        "8020",
+        "6665",
+        "2504"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "3050",
+        "3109",
+        "8020",
+        "2524",
+        "3190"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3158",
+        "3050",
+        "3109",
+        "3075",
+        "6653",
+        "8020"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nunu": {
+   "id": "Nunu",
+   "key": "20",
+   "name_en": "Nunu & Willump",
+   "name_de": "Nunu & Willump",
+   "ddTags": [
+    "Tank",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1103"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6653",
+        "3047",
+        "3742",
+        "3065",
+        "3089",
+        "3041"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6653",
+        "3047",
+        "3742",
+        "3065",
+        "3075",
+        "3143"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6653",
+        "3047",
+        "3742",
+        "3065",
+        "3157",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Fiddlesticks": {
+   "id": "Fiddlesticks",
+   "key": "9",
+   "name_en": "Fiddlesticks",
+   "name_de": "Fiddlesticks",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "jungle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3118",
+        "4645",
+        "3089",
+        "3102",
+        "3041"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "3118",
+        "4645",
+        "3102",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "3118",
+        "4645",
+        "3102",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "3118",
+        "4645",
+        "3135",
+        "6653",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Udyr": {
+   "id": "Udyr",
+   "key": "77",
+   "name_en": "Udyr",
+   "name_de": "Udyr",
+   "ddTags": [
+    "Fighter",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "jungle": {
+     "archetype": "bruiser",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1101"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3161",
+        "3009",
+        "6333",
+        "3053",
+        "3073",
+        "3742"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3161",
+        "3009",
+        "6333",
+        "3742",
+        "3065",
+        "3143"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3161",
+        "3009",
+        "6333",
+        "6653",
+        "3071",
+        "3053"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Syndra": {
+   "id": "Syndra",
+   "key": "134",
+   "name_en": "Syndra",
+   "name_de": "Syndra",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "4645",
+        "3089",
+        "3041",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "4629",
+        "3137",
+        "4645",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3009",
+        "4629",
+        "3137",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "2503",
+        "3009",
+        "4629",
+        "3157",
+        "3102",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "2503",
+        "3009",
+        "4629",
+        "3157",
+        "3102",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3009",
+        "4629",
+        "3137",
+        "3135",
+        "3157"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Katarina": {
+   "id": "Katarina",
+   "key": "55",
+   "name_en": "Katarina",
+   "name_de": "Katarina",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "assassin",
+     "damage": "mixed",
+     "healItems": [
+      "3008"
+     ],
+     "start": [],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6672",
+        "3008",
+        "3302",
+        "3041",
+        "4645",
+        "6333"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6672",
+        "6333",
+        "3157",
+        "3008",
+        "3302",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6672",
+        "3302",
+        "3153",
+        "3008",
+        "3041",
+        "4645"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1054",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6672",
+        "3302",
+        "3008",
+        "3073",
+        "6333",
+        "3748"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6672",
+        "3302",
+        "3008",
+        "6333",
+        "6665",
+        "3073"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ahri": {
+   "id": "Ahri",
+   "key": "103",
+   "name_en": "Ahri",
+   "name_de": "Ahri",
+   "ddTags": [
+    "Mage",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "3100",
+        "3041",
+        "4645",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3020",
+        "3100",
+        "3118",
+        "4629",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Viktor": {
+   "id": "Viktor",
+   "key": "112",
+   "name_en": "Viktor",
+   "name_de": "Viktor",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3100",
+        "3089",
+        "4645",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "3100",
+        "6653",
+        "3135",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3100",
+        "3020",
+        "4645",
+        "3089",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3100",
+        "3020",
+        "3135",
+        "6653",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "TwistedFate": {
+   "id": "TwistedFate",
+   "key": "4",
+   "name_en": "Twisted Fate",
+   "name_de": "Twisted Fate",
+   "ddTags": [
+    "Mage",
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "6657",
+        "3100",
+        "3041",
+        "3094",
+        "2065"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Lissandra": {
+   "id": "Lissandra",
+   "key": "127",
+   "name_en": "Lissandra",
+   "name_de": "Lissandra",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "4645",
+        "3041",
+        "3089",
+        "3157"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Fizz": {
+   "id": "Fizz",
+   "key": "105",
+   "name_en": "Fizz",
+   "name_de": "Fizz",
+   "ddTags": [
+    "Assassin",
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3100",
+        "3020",
+        "3041",
+        "3089",
+        "3157",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Locke": {
+   "id": "Locke",
+   "key": "805",
+   "name_en": "Locke",
+   "name_de": "Locke",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3100",
+        "3020",
+        "3041",
+        "4645",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3100",
+        "3020",
+        "3041",
+        "3157",
+        "3102",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3100",
+        "3020",
+        "3041",
+        "3157",
+        "3102",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3100",
+        "3020",
+        "3041",
+        "3135",
+        "8010",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Galio": {
+   "id": "Galio",
+   "key": "3",
+   "name_en": "Galio",
+   "name_de": "Galio",
+   "ddTags": [
+    "Tank",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "4645",
+        "3089",
+        "4005",
+        "3041",
+        "3157"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "4645",
+        "3157",
+        "6664",
+        "2504",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "4645",
+        "3157",
+        "6664",
+        "2504",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3190",
+        "3111",
+        "4005",
+        "6664",
+        "2524",
+        "3109"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3190",
+        "3111",
+        "4005",
+        "6664",
+        "2524",
+        "3050"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Lux": {
+   "id": "Lux",
+   "key": "99",
+   "name_en": "Lux",
+   "name_de": "Lux",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "3089",
+        "4645",
+        "3118"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "3118",
+        "3135",
+        "3041",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "3089",
+        "4645",
+        "3118"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "3118",
+        "3135",
+        "3041",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "6655",
+        "3041",
+        "3157",
+        "4645",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Leblanc": {
+   "id": "Leblanc",
+   "key": "7",
+   "name_en": "LeBlanc",
+   "name_de": "LeBlanc",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "4645",
+        "3089",
+        "3102"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "3137",
+        "3135",
+        "4645"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3041",
+        "3102",
+        "4645",
+        "3089",
+        "6655"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "3041",
+        "3102",
+        "3157",
+        "4645",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "3041",
+        "3102",
+        "3157",
+        "4645",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Orianna": {
+   "id": "Orianna",
+   "key": "61",
+   "name_en": "Orianna",
+   "name_de": "Orianna",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "3152",
+        "3041",
+        "3089",
+        "3137"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Vladimir": {
+   "id": "Vladimir",
+   "key": "8",
+   "name_en": "Vladimir",
+   "name_de": "Vladimir",
+   "ddTags": [
+    "Mage",
+    "Fighter"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "3041",
+        "3089",
+        "4645",
+        "4633",
+        "3135"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "3041",
+        "3135",
+        "6653",
+        "4629",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kassadin": {
+   "id": "Kassadin",
+   "key": "38",
+   "name_en": "Kassadin",
+   "name_de": "Kassadin",
+   "ddTags": [
+    "Assassin",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "assassin",
+     "damage": "AP",
+     "healItems": [],
+     "start": [],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6657",
+        "3020",
+        "3003",
+        "3041",
+        "3118",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6657",
+        "3118",
+        "3135",
+        "3020",
+        "3003",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Xerath": {
+   "id": "Xerath",
+   "key": "101",
+   "name_en": "Xerath",
+   "name_de": "Xerath",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "4645",
+        "3089",
+        "4628"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "3135",
+        "3118",
+        "4645"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "4628",
+        "3020",
+        "3041",
+        "3089",
+        "4645"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "6655",
+        "3041",
+        "3157",
+        "4628",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Malzahar": {
+   "id": "Malzahar",
+   "key": "90",
+   "name_en": "Malzahar",
+   "name_de": "Malzahar",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "3116",
+        "6653",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "6653",
+        "3118",
+        "3165",
+        "3135",
+        "3020"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Hwei": {
+   "id": "Hwei",
+   "key": "910",
+   "name_en": "Hwei",
+   "name_de": "Hwei",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "4645",
+        "3089",
+        "3041",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3020",
+        "3137",
+        "6653",
+        "4645",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3020",
+        "4628",
+        "4645",
+        "3089",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3020",
+        "4628",
+        "3137",
+        "6653",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Veigar": {
+   "id": "Veigar",
+   "key": "45",
+   "name_en": "Veigar",
+   "name_de": "Veigar",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3089",
+        "3137",
+        "3157",
+        "3102"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6655",
+        "3020",
+        "3089",
+        "3157",
+        "3102",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6655",
+        "3020",
+        "3089",
+        "3157",
+        "3102",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "3089",
+        "3137",
+        "3135",
+        "3157"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6657",
+        "3003",
+        "3020",
+        "4645",
+        "3089",
+        "3137"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6657",
+        "3003",
+        "3020",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6657",
+        "3003",
+        "3020",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6657",
+        "3003",
+        "3020",
+        "3137",
+        "3135",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Annie": {
+   "id": "Annie",
+   "key": "1",
+   "name_en": "Annie",
+   "name_de": "Annie",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3118",
+        "3020",
+        "3152",
+        "3089",
+        "3041",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Aurora": {
+   "id": "Aurora",
+   "key": "893",
+   "name_en": "Aurora",
+   "name_de": "Aurora",
+   "ddTags": [
+    "Mage",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "4645",
+        "3041",
+        "3089",
+        "3137",
+        "3135"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3020",
+        "4645",
+        "3137",
+        "3135",
+        "3041",
+        "3089"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Azir": {
+   "id": "Azir",
+   "key": "268",
+   "name_en": "Azir",
+   "name_de": "Azir",
+   "ddTags": [
+    "Mage",
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3115",
+        "3020",
+        "3089",
+        "4645",
+        "3102",
+        "3157"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3115",
+        "3020",
+        "3089",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3115",
+        "3020",
+        "3089",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3115",
+        "3020",
+        "3089",
+        "3135",
+        "6653",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zoe": {
+   "id": "Zoe",
+   "key": "142",
+   "name_en": "Zoe",
+   "name_de": "Zoe",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3020",
+        "6655",
+        "3100",
+        "3041",
+        "4645",
+        "3089"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3020",
+        "6655",
+        "3100",
+        "3102",
+        "3157",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3020",
+        "6655",
+        "3100",
+        "3102",
+        "3157",
+        "3041"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "6655",
+        "4005",
+        "4628",
+        "4645",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Akshan": {
+   "id": "Akshan",
+   "key": "166",
+   "name_en": "Akshan",
+   "name_de": "Akshan",
+   "ddTags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3006",
+        "3031",
+        "3036",
+        "2523",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3006",
+        "3031",
+        "3036",
+        "3033",
+        "2523"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Anivia": {
+   "id": "Anivia",
+   "key": "34",
+   "name_en": "Anivia",
+   "name_de": "Anivia",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6657",
+        "3111",
+        "3118",
+        "3041",
+        "3089",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6657",
+        "3111",
+        "3118",
+        "6653",
+        "3135",
+        "8010"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Vex": {
+   "id": "Vex",
+   "key": "711",
+   "name_en": "Vex",
+   "name_de": "Vex",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "3041",
+        "4645",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6655",
+        "3020",
+        "3157",
+        "3102",
+        "3041",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6655",
+        "3020",
+        "3157",
+        "3102",
+        "3041",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Mel": {
+   "id": "Mel",
+   "key": "800",
+   "name_en": "Mel",
+   "name_de": "Mel",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3158",
+        "4645",
+        "3041",
+        "4629",
+        "3137"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "3158",
+        "4645",
+        "4629",
+        "3137",
+        "3041"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3003",
+        "3158",
+        "4629",
+        "4628",
+        "4645",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "AurelionSol": {
+   "id": "AurelionSol",
+   "key": "136",
+   "name_en": "Aurelion Sol",
+   "name_de": "Aurelion Sol",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "3020",
+        "6653",
+        "4645",
+        "2503",
+        "8010"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3116",
+        "3020",
+        "6653",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3116",
+        "3020",
+        "6653",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3116",
+        "3020",
+        "6653",
+        "8010",
+        "3135",
+        "4645"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "6653",
+        "8010",
+        "3041",
+        "3102",
+        "3135"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3116",
+        "6653",
+        "8010",
+        "3102",
+        "3157",
+        "3041"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3116",
+        "6653",
+        "8010",
+        "3102",
+        "3157",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Velkoz": {
+   "id": "Velkoz",
+   "key": "161",
+   "name_en": "Vel'Koz",
+   "name_de": "Vel'Koz",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3158",
+        "4645",
+        "4628",
+        "3102",
+        "3041"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6655",
+        "3158",
+        "4645",
+        "3102",
+        "3157",
+        "4628"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6655",
+        "3158",
+        "4645",
+        "3102",
+        "3157",
+        "4628"
+       ]
+      }
+     ]
+    },
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "2503",
+        "4628",
+        "3089",
+        "4645",
+        "3041"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3158",
+        "2503",
+        "4628",
+        "3157",
+        "3102",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3158",
+        "2503",
+        "4628",
+        "3157",
+        "3102",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3009",
+        "4628",
+        "3102",
+        "4645",
+        "3157"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6655",
+        "3009",
+        "4628",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6655",
+        "3009",
+        "4628",
+        "3102",
+        "3157",
+        "4645"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Cassiopeia": {
+   "id": "Cassiopeia",
+   "key": "69",
+   "name_en": "Cassiopeia",
+   "name_de": "Cassiopeia",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "middle": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6657",
+        "3009",
+        "3152",
+        "3003",
+        "3116",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6657",
+        "3009",
+        "3152",
+        "6653",
+        "3135",
+        "8010"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ezreal": {
+   "id": "Ezreal",
+   "key": "81",
+   "name_en": "Ezreal",
+   "name_de": "Ezreal",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "marksman",
+     "damage": "AD",
+     "healItems": [
+      "3008",
+      "2517",
+      "3146"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3078",
+        "3004",
+        "3008",
+        "2517",
+        "3146",
+        "3161"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3078",
+        "3004",
+        "3008",
+        "3156",
+        "3110",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3078",
+        "3004",
+        "3008",
+        "6694",
+        "3036",
+        "2517"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Xayah": {
+   "id": "Xayah",
+   "key": "498",
+   "name_en": "Xayah",
+   "name_de": "Xayah",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3072"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3032",
+        "6675",
+        "3006",
+        "3031",
+        "3072",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3032",
+        "6675",
+        "3006",
+        "3036",
+        "3033",
+        "3031"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Lucian": {
+   "id": "Lucian",
+   "key": "236",
+   "name_en": "Lucian",
+   "name_de": "Lucian",
+   "ddTags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3508",
+        "6675",
+        "3008",
+        "6676",
+        "3031",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3508",
+        "6675",
+        "3008",
+        "3036",
+        "3071",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Jinx": {
+   "id": "Jinx",
+   "key": "222",
+   "name_en": "Jinx",
+   "name_de": "Jinx",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2523",
+        "3085",
+        "3006",
+        "3046",
+        "3031",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2523",
+        "3085",
+        "3006",
+        "3036",
+        "3033",
+        "3046"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Aphelios": {
+   "id": "Aphelios",
+   "key": "523",
+   "name_en": "Aphelios",
+   "name_de": "Aphelios",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3046",
+        "6673",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3026",
+        "3139",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3026",
+        "3139",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3036",
+        "3033",
+        "3046"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Yunara": {
+   "id": "Yunara",
+   "key": "804",
+   "name_en": "Yunara",
+   "name_de": "Yunara",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3032",
+        "3085",
+        "3008",
+        "3031",
+        "2523",
+        "3036"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3032",
+        "3085",
+        "3008",
+        "3036",
+        "2512",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kaisa": {
+   "id": "Kaisa",
+   "key": "145",
+   "name_en": "Kai'Sa",
+   "name_de": "Kai'Sa",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "marksman",
+     "damage": "mixed",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6672",
+        "3124",
+        "3008",
+        "3046",
+        "2510",
+        "3302"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6672",
+        "3124",
+        "3008",
+        "3026",
+        "3157",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6672",
+        "3124",
+        "3008",
+        "3026",
+        "3157",
+        "3046"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Caitlyn": {
+   "id": "Caitlyn",
+   "key": "51",
+   "name_en": "Caitlyn",
+   "name_de": "Caitlyn",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3046",
+        "2523",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3026",
+        "3139",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3026",
+        "3139",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3031",
+        "3006",
+        "3036",
+        "3033",
+        "3046"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Jhin": {
+   "id": "Jhin",
+   "key": "202",
+   "name_en": "Jhin",
+   "name_de": "Jhin",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "6697",
+        "3046",
+        "3095",
+        "3031",
+        "3036"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "MissFortune": {
+   "id": "MissFortune",
+   "key": "21",
+   "name_en": "Miss Fortune",
+   "name_de": "Miss Fortune",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3072"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3072",
+        "6676",
+        "3031",
+        "6694",
+        "3094",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3072",
+        "6676",
+        "3031",
+        "3026",
+        "3814",
+        "6694"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3072",
+        "6676",
+        "3031",
+        "6694",
+        "3036",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Smolder": {
+   "id": "Smolder",
+   "key": "901",
+   "name_en": "Smolder",
+   "name_de": "Smolder",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3008",
+      "2517"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3508",
+        "3008",
+        "3031",
+        "3036",
+        "3161",
+        "2517"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3508",
+        "3008",
+        "3031",
+        "3036",
+        "3071",
+        "3161"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Draven": {
+   "id": "Draven",
+   "key": "119",
+   "name_en": "Draven",
+   "name_de": "Draven",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3072"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3072",
+        "2523",
+        "3031",
+        "6676",
+        "3094",
+        "3046"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3072",
+        "2523",
+        "3031",
+        "3026",
+        "3139",
+        "6676"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3072",
+        "2523",
+        "3031",
+        "3026",
+        "3139",
+        "6676"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ashe": {
+   "id": "Ashe",
+   "key": "22",
+   "name_en": "Ashe",
+   "name_de": "Ashe",
+   "ddTags": [
+    "Marksman",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2523",
+        "3006",
+        "3046",
+        "3031",
+        "3085",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "2523",
+        "3006",
+        "3046",
+        "3026",
+        "3139",
+        "3031"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "2523",
+        "3006",
+        "3046",
+        "3026",
+        "3139",
+        "3031"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2523",
+        "3006",
+        "3046",
+        "3036",
+        "3033",
+        "3031"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Samira": {
+   "id": "Samira",
+   "key": "360",
+   "name_en": "Samira",
+   "name_de": "Samira",
+   "ddTags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3072"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3031",
+        "6673",
+        "3072",
+        "3036",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3031",
+        "6673",
+        "3036",
+        "3033",
+        "3072"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Tristana": {
+   "id": "Tristana",
+   "key": "18",
+   "name_en": "Tristana",
+   "name_de": "Tristana",
+   "ddTags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3072"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3032",
+        "3031",
+        "3006",
+        "2523",
+        "6675",
+        "3072"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3032",
+        "3031",
+        "3006",
+        "3036",
+        "3033",
+        "2523"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Corki": {
+   "id": "Corki",
+   "key": "42",
+   "name_en": "Corki",
+   "name_de": "Corki",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3508",
+        "6676",
+        "3008",
+        "6673",
+        "3031",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3508",
+        "6676",
+        "3008",
+        "3026",
+        "3156",
+        "6673"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3508",
+        "6676",
+        "3008",
+        "3026",
+        "3156",
+        "6673"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3508",
+        "6676",
+        "3008",
+        "3036",
+        "3033",
+        "6673"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Twitch": {
+   "id": "Twitch",
+   "key": "29",
+   "name_en": "Twitch",
+   "name_de": "Twitch",
+   "ddTags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3006",
+        "3031",
+        "3085",
+        "2512",
+        "3036"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3006",
+        "3031",
+        "2512",
+        "3036",
+        "3085"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Vayne": {
+   "id": "Vayne",
+   "key": "67",
+   "name_en": "Vayne",
+   "name_de": "Vayne",
+   "ddTags": [
+    "Marksman",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "marksman",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6672",
+        "3008",
+        "3124",
+        "3031",
+        "3302",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6672",
+        "3008",
+        "3124",
+        "3091",
+        "3139",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6672",
+        "3008",
+        "3124",
+        "3091",
+        "3139",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6672",
+        "3008",
+        "3124",
+        "3302",
+        "3036",
+        "3153"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Sivir": {
+   "id": "Sivir",
+   "key": "15",
+   "name_en": "Sivir",
+   "name_de": "Sivir",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3032",
+        "3031",
+        "3006",
+        "3046",
+        "6675",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3032",
+        "3031",
+        "3006",
+        "3026",
+        "3139",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3032",
+        "3031",
+        "3006",
+        "3026",
+        "3139",
+        "3046"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3032",
+        "3031",
+        "3006",
+        "3036",
+        "3033",
+        "3046"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Kalista": {
+   "id": "Kalista",
+   "key": "429",
+   "name_en": "Kalista",
+   "name_de": "Kalista",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "marksman",
+     "damage": "AD",
+     "healItems": [
+      "3008",
+      "3139"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "3085",
+        "3302",
+        "3139"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "3139",
+        "3091",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "3139",
+        "3091",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "3302",
+        "3153",
+        "3085"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zeri": {
+   "id": "Zeri",
+   "key": "221",
+   "name_en": "Zeri",
+   "name_de": "Zeri",
+   "ddTags": [
+    "Marksman"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3032",
+        "3085",
+        "3008",
+        "2523",
+        "3031",
+        "3026"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3032",
+        "3085",
+        "3008",
+        "3026",
+        "3139",
+        "2523"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3032",
+        "3085",
+        "3008",
+        "3026",
+        "3139",
+        "2523"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3032",
+        "3085",
+        "3008",
+        "3036",
+        "2512",
+        "3033"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Varus": {
+   "id": "Varus",
+   "key": "110",
+   "name_en": "Varus",
+   "name_de": "Varus",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": true,
+   "roles": {
+    "bottom": {
+     "archetype": "marksman",
+     "damage": "mixed",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "3302",
+        "2510",
+        "6665"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "6665",
+        "3157",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "6665",
+        "3157",
+        "3026"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3087",
+        "3008",
+        "3124",
+        "3302",
+        "3153",
+        "2510"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Ziggs": {
+   "id": "Ziggs",
+   "key": "115",
+   "name_en": "Ziggs",
+   "name_de": "Ziggs",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6655",
+        "3020",
+        "4628",
+        "4645",
+        "3157",
+        "3089"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6655",
+        "3020",
+        "4628",
+        "3157",
+        "3102",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6655",
+        "3020",
+        "4628",
+        "3157",
+        "3102",
+        "4645"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6655",
+        "3020",
+        "4628",
+        "3137",
+        "3135",
+        "6653"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "KogMaw": {
+   "id": "KogMaw",
+   "key": "96",
+   "name_en": "Kog'Maw",
+   "name_de": "Kog'Maw",
+   "ddTags": [
+    "Marksman",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "crit_adc",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1086",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3124",
+        "3008",
+        "6675",
+        "3085",
+        "3302",
+        "3091"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3124",
+        "3008",
+        "6675",
+        "3091",
+        "6665",
+        "3085"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3124",
+        "3008",
+        "6675",
+        "3091",
+        "6665",
+        "3085"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3124",
+        "3008",
+        "6675",
+        "3302",
+        "3153",
+        "3085"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nilah": {
+   "id": "Nilah",
+   "key": "895",
+   "name_en": "Nilah",
+   "name_de": "Nilah",
+   "ddTags": [
+    "Fighter",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [
+      "3008"
+     ],
+     "start": [
+      "1055",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6676",
+        "3031",
+        "3008",
+        "6673",
+        "6675",
+        "3036"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "6676",
+        "3031",
+        "3008",
+        "6333",
+        "3026",
+        "6673"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "6676",
+        "3031",
+        "3008",
+        "3036",
+        "3033",
+        "6673"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Swain": {
+   "id": "Swain",
+   "key": "50",
+   "name_en": "Swain",
+   "name_de": "Swain",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [
+      "4633"
+     ],
+     "start": [
+      "1120",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3118",
+        "3116",
+        "3111",
+        "4633",
+        "6653",
+        "3157"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3118",
+        "3116",
+        "3111",
+        "3157",
+        "3065",
+        "3110"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3118",
+        "3116",
+        "3111",
+        "3157",
+        "3065",
+        "4633"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3118",
+        "3116",
+        "3111",
+        "6653",
+        "8010",
+        "4633"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "3009",
+        "3118",
+        "3065",
+        "2502",
+        "6653"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3116",
+        "3009",
+        "3118",
+        "3065",
+        "2502",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3116",
+        "3009",
+        "3118",
+        "3065",
+        "3157",
+        "2502"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Karthus": {
+   "id": "Karthus",
+   "key": "30",
+   "name_en": "Karthus",
+   "name_de": "Karthus",
+   "ddTags": [
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "bottom": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "4645",
+        "3041",
+        "6653",
+        "3089",
+        "3135"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "2503",
+        "4645",
+        "6653",
+        "3135",
+        "3118",
+        "3041"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Seraphine": {
+   "id": "Seraphine",
+   "key": "147",
+   "name_en": "Seraphine",
+   "name_de": "Seraphine",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "bottom": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "1056",
+      "2003"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "2503",
+        "3158",
+        "3116",
+        "3003",
+        "4005",
+        "3089"
+       ]
+      }
+     ]
+    },
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "6620",
+      "3222",
+      "3107",
+      "6617"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6620",
+        "3158",
+        "3222",
+        "3107",
+        "6617",
+        "3116"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Karma": {
+   "id": "Karma",
+   "key": "43",
+   "name_en": "Karma",
+   "name_de": "Karma",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [
+      "6620",
+      "3504",
+      "6617",
+      "3107"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "6620",
+        "2065",
+        "3504",
+        "6617",
+        "3107"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3158",
+        "6620",
+        "2065",
+        "3107",
+        "3118",
+        "3504"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nautilus": {
+   "id": "Nautilus",
+   "key": "111",
+   "name_en": "Nautilus",
+   "name_de": "Nautilus",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3190",
+        "3009",
+        "2525",
+        "3109",
+        "2524",
+        "2504"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3190",
+        "3009",
+        "2525",
+        "2524",
+        "2504",
+        "3109"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Thresh": {
+   "id": "Thresh",
+   "key": "412",
+   "name_en": "Thresh",
+   "name_de": "Thresh",
+   "ddTags": [
+    "Support",
+    "Tank"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3222",
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "3190",
+        "3222",
+        "3109",
+        "3050",
+        "2524"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3009",
+        "3190",
+        "3222",
+        "3050",
+        "2524",
+        "3109"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Alistar": {
+   "id": "Alistar",
+   "key": "12",
+   "name_en": "Alistar",
+   "name_de": "Alistar",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "3190",
+        "2525",
+        "3109",
+        "2524",
+        "3050"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3009",
+        "3190",
+        "2525",
+        "2524",
+        "3050",
+        "3109"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Leona": {
+   "id": "Leona",
+   "key": "89",
+   "name_en": "Leona",
+   "name_de": "Leona",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3190",
+        "3111",
+        "2525",
+        "3109",
+        "2524",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3190",
+        "3111",
+        "2525",
+        "2524",
+        "2504",
+        "3109"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Nami": {
+   "id": "Nami",
+   "key": "267",
+   "name_en": "Nami",
+   "name_de": "Nami",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3504",
+      "6616",
+      "6620",
+      "6617"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3504",
+        "3158",
+        "6616",
+        "6620",
+        "2065",
+        "6617"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Lulu": {
+   "id": "Lulu",
+   "key": "117",
+   "name_en": "Lulu",
+   "name_de": "Lulu",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3504",
+      "3109",
+      "6617",
+      "3107"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3504",
+        "3158",
+        "3109",
+        "2065",
+        "6617",
+        "3107"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3504",
+        "3158",
+        "3109",
+        "3222",
+        "3190",
+        "2065"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Blitzcrank": {
+   "id": "Blitzcrank",
+   "key": "53",
+   "name_en": "Blitzcrank",
+   "name_de": "Blitzcrank",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "3190",
+        "3109",
+        "2065",
+        "2524",
+        "3110"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3009",
+        "3190",
+        "3109",
+        "2524",
+        "3110",
+        "3050"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3009",
+        "3190",
+        "3109",
+        "2524",
+        "3050",
+        "2065"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Pyke": {
+   "id": "Pyke",
+   "key": "555",
+   "name_en": "Pyke",
+   "name_de": "Pyke",
+   "ddTags": [
+    "Support",
+    "Assassin"
+   ],
+   "heals": false,
+   "trueDamage": true,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "assassin",
+     "damage": "AD",
+     "healItems": [
+      "3156"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "3142",
+        "6696",
+        "3179",
+        "6699",
+        "3156"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3009",
+        "3142",
+        "6696",
+        "3156",
+        "3026",
+        "3179"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3009",
+        "3142",
+        "6696",
+        "3156",
+        "3026",
+        "3814"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Braum": {
+   "id": "Braum",
+   "key": "201",
+   "name_en": "Braum",
+   "name_de": "Braum",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3109",
+        "3047",
+        "2524",
+        "3190",
+        "3110",
+        "3075"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3109",
+        "3047",
+        "2524",
+        "3190",
+        "2504",
+        "3110"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Senna": {
+   "id": "Senna",
+   "key": "235",
+   "name_en": "Senna",
+   "name_de": "Senna",
+   "ddTags": [
+    "Support",
+    "Marksman"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "marksman",
+     "damage": "AD",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3877"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3071",
+        "3009",
+        "3087",
+        "3046",
+        "3031",
+        "3094"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Yuumi": {
+   "id": "Yuumi",
+   "key": "350",
+   "name_en": "Yuumi",
+   "name_de": "Yuumi",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3504",
+      "3109",
+      "6620",
+      "3222",
+      "6617"
+     ],
+     "start": [
+      "3865",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3504",
+        "3109",
+        "6620",
+        "3222",
+        "6621",
+        "6617"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Bard": {
+   "id": "Bard",
+   "key": "432",
+   "name_en": "Bard",
+   "name_de": "Bard",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3222",
+      "3109",
+      "3107"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3877"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3742",
+        "3111",
+        "3222",
+        "3109",
+        "3107",
+        "2524"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3742",
+        "3111",
+        "3222",
+        "3109",
+        "2524",
+        "3190"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3742",
+        "3111",
+        "3222",
+        "2524",
+        "3190",
+        "3109"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3742",
+        "3111",
+        "3222",
+        "3107",
+        "6653",
+        "3109"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Milio": {
+   "id": "Milio",
+   "key": "902",
+   "name_en": "Milio",
+   "name_de": "Milio",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3504",
+      "6617",
+      "6620"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3504",
+        "3158",
+        "2065",
+        "6617",
+        "6620",
+        "6621"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Rakan": {
+   "id": "Rakan",
+   "key": "497",
+   "name_en": "Rakan",
+   "name_de": "Rakan",
+   "ddTags": [
+    "Support"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3222",
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "3050",
+        "3222",
+        "2065",
+        "3109",
+        "2524"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3158",
+        "3050",
+        "3222",
+        "3109",
+        "2524",
+        "3190"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3158",
+        "3050",
+        "3222",
+        "2524",
+        "3190",
+        "2065"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Soraka": {
+   "id": "Soraka",
+   "key": "16",
+   "name_en": "Soraka",
+   "name_de": "Soraka",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "6617",
+      "3504",
+      "3107",
+      "3222"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "6617",
+        "3009",
+        "3504",
+        "6621",
+        "3107",
+        "3222"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "6617",
+        "3009",
+        "3504",
+        "3222",
+        "3190",
+        "6621"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Sona": {
+   "id": "Sona",
+   "key": "37",
+   "name_en": "Sona",
+   "name_de": "Sona",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "6620",
+      "6616",
+      "3504"
+     ],
+     "start": [
+      "3865",
+      "3877"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "6620",
+        "6616",
+        "3003",
+        "3504",
+        "6621"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Janna": {
+   "id": "Janna",
+   "key": "40",
+   "name_en": "Janna",
+   "name_de": "Janna",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3504",
+      "3107"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "2065",
+        "3041",
+        "3504",
+        "3107",
+        "6621"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Rell": {
+   "id": "Rell",
+   "key": "526",
+   "name_en": "Rell",
+   "name_de": "Rell",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3050",
+        "3158",
+        "2525",
+        "3109",
+        "2524",
+        "3190"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3050",
+        "3158",
+        "2525",
+        "2524",
+        "3190",
+        "3109"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Morgana": {
+   "id": "Morgana",
+   "key": "25",
+   "name_en": "Morgana",
+   "name_de": "Morgana",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "3158",
+        "4005",
+        "2503",
+        "6653",
+        "3089"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3116",
+        "3158",
+        "4005",
+        "6653",
+        "3165",
+        "2503"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Zilean": {
+   "id": "Zilean",
+   "key": "26",
+   "name_en": "Zilean",
+   "name_de": "Zilean",
+   "ddTags": [
+    "Support",
+    "Mage"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "enchanter",
+     "damage": "AP",
+     "healItems": [
+      "3109",
+      "3222"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "2065",
+        "3109",
+        "3222",
+        "2524",
+        "3190"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3158",
+        "2065",
+        "3109",
+        "2524",
+        "3190",
+        "3222"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "TahmKench": {
+   "id": "TahmKench",
+   "key": "223",
+   "name_en": "Tahm Kench",
+   "name_de": "Tahm Kench",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "bruiser",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3084",
+        "3009",
+        "2510",
+        "2502",
+        "3065",
+        "3109"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3084",
+        "3009",
+        "2510",
+        "3065",
+        "3190",
+        "2502"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Neeko": {
+   "id": "Neeko",
+   "key": "518",
+   "name_en": "Neeko",
+   "name_de": "Neeko",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3869"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3158",
+        "3152",
+        "3110",
+        "3157",
+        "4005",
+        "3165"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Brand": {
+   "id": "Brand",
+   "key": "63",
+   "name_en": "Brand",
+   "name_de": "Brand",
+   "ddTags": [
+    "Mage",
+    "Support"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": true,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "mage",
+     "damage": "AP",
+     "healItems": [],
+     "start": [
+      "3865",
+      "2003",
+      "3871"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3116",
+        "3009",
+        "6653",
+        "2503",
+        "3118",
+        "3157"
+       ]
+      },
+      {
+       "name": "vs_amumu",
+       "items": [
+        "3116",
+        "3009",
+        "6653",
+        "3118",
+        "8010",
+        "3165"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Poppy": {
+   "id": "Poppy",
+   "key": "78",
+   "name_en": "Poppy",
+   "name_de": "Poppy",
+   "ddTags": [
+    "Tank",
+    "Fighter"
+   ],
+   "heals": false,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AD",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3877"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3742",
+        "3009",
+        "2525",
+        "3109",
+        "2524",
+        "4401"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3742",
+        "3009",
+        "2525",
+        "2524",
+        "4401",
+        "3190"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Maokai": {
+   "id": "Maokai",
+   "key": "57",
+   "name_en": "Maokai",
+   "name_de": "Maokai",
+   "ddTags": [
+    "Tank",
+    "Support"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": true,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3876"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3009",
+        "2524",
+        "3109",
+        "2502",
+        "2525",
+        "3065"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3009",
+        "2524",
+        "3109",
+        "2502",
+        "3065",
+        "3190"
+       ]
+      },
+      {
+       "name": "vs_annie",
+       "items": [
+        "3009",
+        "2524",
+        "3109",
+        "3065",
+        "3190",
+        "2502"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Taric": {
+   "id": "Taric",
+   "key": "44",
+   "name_en": "Taric",
+   "name_de": "Taric",
+   "ddTags": [
+    "Support",
+    "Tank"
+   ],
+   "heals": true,
+   "trueDamage": false,
+   "percentHp": false,
+   "ccHigh": false,
+   "roles": {
+    "support": {
+     "archetype": "tank",
+     "damage": "AP",
+     "healItems": [
+      "3109"
+     ],
+     "start": [
+      "3865",
+      "2003",
+      "3870"
+     ],
+     "variants": [
+      {
+       "name": "standard",
+       "items": [
+        "3190",
+        "3158",
+        "3109",
+        "2524",
+        "3119",
+        "3110"
+       ]
+      },
+      {
+       "name": "tank",
+       "items": [
+        "3190",
+        "3158",
+        "3109",
+        "2524",
+        "3110",
+        "3119"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

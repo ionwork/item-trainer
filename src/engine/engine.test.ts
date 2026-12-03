@@ -1,0 +1,196 @@
+import { describe, expect, it } from 'vitest'
+import { fixedDraft, generateDraft } from './draft'
+import { enemiesAt, enemyItemsAt, type EnemyState } from './simulate'
+import { evaluate, recommendations, type Context } from './evaluate'
+import { CHAMPIONS, ITEMS, RULES, PROFILES } from './knowledge'
+import { rng } from './rng'
+import type { Me, Role } from './knowledge'
+
+const ID = {
+  oblivionOrb: '3916', morello: '3165', bramble: '3076', thornmail: '3075',
+  voidStaff: '3135', rabadon: '3089', zhonya: '3157', randuin: '3143',
+  forceOfNature: '4401', malignance: '3118', sorcerer: '3020', liandry: '6653',
+  mercury: '3111', kaenic: '2504', infinityEdge: '3031',
+}
+
+/** Enemies with explicit items; [championId, role, items]. */
+function enemies(me: Me, list: [string, Role, string[]][]): EnemyState[] {
+  const draft = fixedDraft(me, list.map(([id, role]) => [id, role]))
+  return draft.enemies.map((slot, i) => ({ slot, items: list[i]?.[2] ?? [] }))
+}
+
+describe('Pflichtfälle', () => {
+  it('Darius + Soraka im Gegnerteam → Antiheal wird empfohlen (Annie und Amumu)', () => {
+    const team: [string, Role, string[]][] = [
+      ['Darius', 'top', []], ['Sejuani', 'jungle', []], ['Orianna', 'middle', []],
+      ['Caitlyn', 'bottom', []], ['Soraka', 'support', []],
+    ]
+    const annie: Context = { me: 'annie', enemies: enemies('annie', team), myItems: [ID.malignance] }
+    expect([ID.oblivionOrb, ID.morello]).toContain(recommendations(annie)[0])
+    const v = evaluate(ID.oblivionOrb, annie)
+    expect(v.tier).toBe('optimal')
+    expect(v.reason).toMatch(/Darius/)
+    expect(v.reason).toMatch(/Soraka/)
+
+    const amumu: Context = { me: 'amumu', enemies: enemies('amumu', team), myItems: [ID.liandry] }
+    expect([ID.bramble, ID.thornmail]).toContain(recommendations(amumu)[0])
+    expect(evaluate(ID.thornmail, amumu).tier).toBe('optimal')
+  })
+
+  it('3 MR-Items beim Gegner → Void Staff für Annie', () => {
+    const ctx: Context = {
+      me: 'annie',
+      enemies: enemies('annie', [
+        ['Malphite', 'top', ['3047', ID.kaenic]], ['Sejuani', 'jungle', [ID.mercury]],
+        ['Galio', 'middle', [ID.forceOfNature]], ['Caitlyn', 'bottom', []], ['Nautilus', 'support', []],
+      ]),
+      myItems: [ID.malignance, ID.sorcerer],
+    }
+    expect(recommendations(ctx)[0]).toBe(ID.voidStaff)
+    expect(evaluate(ID.voidStaff, ctx).tier).toBe('optimal')
+    const wrong = evaluate(ID.rabadon, ctx)
+    expect(wrong.tier).toBe('falsch')
+    expect(wrong.betterItem).toBe(ID.voidStaff)
+    expect(wrong.reason).toMatch(/Kaenic Rookern/)
+    expect(wrong.trigger.some((h) => h.championId === 'Galio' && h.itemId === ID.forceOfNature)).toBe(true)
+  })
+
+  it("Zed/Akali/Kha'Zix → Zhonya's für Annie", () => {
+    const draft = fixedDraft('annie', [['Akali', 'top'], ['Khazix', 'jungle'], ['Zed', 'middle'], ['Jinx', 'bottom'], ['Lulu', 'support']])
+    const ctx: Context = { me: 'annie', enemies: enemiesAt(draft, 1), myItems: [ID.malignance] }
+    expect(recommendations(ctx)[0]).toBe(ID.zhonya)
+    expect(evaluate(ID.zhonya, ctx).tier).toBe('optimal')
+    const wrong = evaluate(ID.rabadon, ctx)
+    expect(wrong.tier).toBe('falsch')
+    expect(wrong.betterItem).toBe(ID.zhonya)
+    expect(wrong.reason).toMatch(/Zed/)
+  })
+
+  it('4 AD-Gegner mit Crit-ADC → Anti-Crit-Armor für Amumu', () => {
+    const draft = fixedDraft('amumu', [['Darius', 'top'], ['Khazix', 'jungle'], ['Zed', 'middle'], ['Jinx', 'bottom'], ['Soraka', 'support']])
+    const ctx: Context = { me: 'amumu', enemies: enemiesAt(draft, 1), myItems: [ID.liandry] }
+    expect(recommendations(ctx)[0]).toBe(ID.randuin)
+    expect(evaluate(ID.randuin, ctx).tier).toBe('optimal')
+    const wrong = evaluate(ID.forceOfNature, ctx)
+    expect(wrong.tier).toBe('falsch')
+    expect(wrong.betterItem).toBe(ID.randuin)
+    expect(wrong.reason).toMatch(/Jinx/)
+  })
+})
+
+describe('Bewerter', () => {
+  const quiet: [string, Role, string[]][] = [
+    ['Garen', 'top', []], ['Viego', 'jungle', []], ['Orianna', 'middle', []], ['Caitlyn', 'bottom', []], ['Lulu', 'support', []],
+  ]
+
+  it('ohne Auslöser folgt der Standard-Core', () => {
+    const ctx: Context = { me: 'annie', enemies: enemies('annie', quiet), myItems: [] }
+    expect(evaluate(ID.malignance, ctx).tier).toBe('optimal')
+    expect(evaluate(ID.rabadon, ctx).tier).toBe('vertretbar')
+  })
+
+  it('AD-Item auf Annie ist falsch', () => {
+    const ctx: Context = { me: 'annie', enemies: enemies('annie', quiet), myItems: [] }
+    const v = evaluate(ID.infinityEdge, ctx)
+    expect(v.tier).toBe('falsch')
+    expect(v.concept).toBe('fit')
+    expect(v.betterItem).toBeDefined()
+  })
+
+  it('ein legendäres Item doppelt ist falsch', () => {
+    const ctx: Context = { me: 'annie', enemies: enemies('annie', quiet), myItems: [ID.malignance] }
+    expect(evaluate(ID.malignance, ctx).tier).toBe('falsch')
+  })
+
+  it('Komponente des empfohlenen Items ist vertretbar', () => {
+    const ctx: Context = { me: 'annie', enemies: enemies('annie', quiet), myItems: [] }
+    const component = ITEMS[ID.malignance]?.from[0] as string
+    expect(evaluate(component, ctx).tier).toBe('vertretbar')
+  })
+})
+
+describe('Wissensbasis', () => {
+  it('jede Regel hat Quelle, Patch, Konfidenz und nur existierende Items', () => {
+    for (const r of RULES) {
+      expect(r.source, r.id).not.toBe('')
+      expect(r.patch, r.id).toBe('26.23')
+      expect(['verified', 'derived', 'unverified'], r.id).toContain(r.confidence)
+      for (const id of [...r.recommend, ...r.acceptable, ...r.wrong]) expect(ITEMS[id], `${r.id}: ${id}`).toBeDefined()
+    }
+  })
+
+  it('Profil-Builds existieren im aktuellen Item-Set', () => {
+    for (const p of Object.values(PROFILES))
+      for (const id of [...p.start, ...p.core, ...p.options]) expect(ITEMS[id], id).toBeDefined()
+  })
+
+  it('jeder Rollen-Build hat eine Standard-Variante mit 6 Items', () => {
+    for (const c of Object.values(CHAMPIONS))
+      for (const b of Object.values(c.roles)) {
+        expect(b.variants[0]?.name).toBe('standard')
+        expect(b.variants[0]?.items.length, c.id).toBe(6)
+      }
+  })
+})
+
+describe('Draft und Simulation', () => {
+  it('RNG ist reproduzierbar', () => {
+    const a = rng(42), b = rng(42)
+    expect([a.next(), a.next()]).toEqual([b.next(), b.next()])
+  })
+
+  it('Draft: gleicher Seed gleicher Draft, 5 Gegner, 4 Mitspieler, kein Champion doppelt', () => {
+    for (const me of ['annie', 'amumu'] as const) {
+      const d1 = generateDraft(me, 7), d2 = generateDraft(me, 7)
+      expect(d1.enemies.map((s) => s.champ.id)).toEqual(d2.enemies.map((s) => s.champ.id))
+      expect(d1.enemies).toHaveLength(5)
+      expect(d1.allies).toHaveLength(4)
+      const ids = [...d1.allies, ...d1.enemies].map((s) => s.champ.id)
+      expect(new Set(ids).size).toBe(9)
+      expect(ids).not.toContain(PROFILES[me].championId)
+      expect(d1.allies.map((s) => s.role)).not.toContain(PROFILES[me].role)
+      for (const s of d1.enemies) expect(s.variant).not.toBe(me === 'annie' ? 'vs_amumu' : 'vs_annie')
+    }
+  })
+
+  it('Gegner bekommen mehr Items pro Checkpoint, Mid-Boots werden ab Min. 20 T3', () => {
+    const [slot] = fixedDraft('amumu', [['Akali', 'middle']]).enemies
+    if (!slot) throw new Error('kein Slot')
+    expect(enemyItemsAt(slot, 0)).toHaveLength(1)
+    expect(enemyItemsAt(slot, 4)).toHaveLength(5)
+    expect(enemyItemsAt(slot, 1)).toContain(ID.sorcerer)
+    expect(enemyItemsAt(slot, 2)).toContain('3175')
+  })
+})
+
+describe('Strategie-Phase', () => {
+  it('erkennt fehlenden und unnötigen Fokus, prüft Start und Core', async () => {
+    const { evaluateStrategy } = await import('./strategy')
+    const draft = fixedDraft('annie', [['Akali', 'top'], ['Khazix', 'jungle'], ['Zed', 'middle'], ['Jinx', 'bottom'], ['Soraka', 'support']])
+    const f = evaluateStrategy(draft, ['armor'], ['1056', '2003'], [ID.malignance, ID.rabadon, '3020'])
+    const byConcept = Object.fromEntries(f.concepts.map((c) => [c.concept, c.status]))
+    expect(byConcept.anti_burst).toBe('missed')
+    expect(byConcept.armor).toBe('extra')
+    expect(f.start.tier).toBe('optimal')
+    expect(f.core[0]?.tier).toBe('optimal')
+    expect(f.core[1]?.tier).toBe('falsch')
+    expect(f.core[1]?.betterItem).toBe(ID.zhonya)
+  })
+
+  it('Amumu ohne Jungle-Pet startet falsch, anderes Pet ist vertretbar', async () => {
+    const { evaluateStrategy } = await import('./strategy')
+    const draft = fixedDraft('amumu', [['Garen', 'top'], ['Viego', 'jungle'], ['Orianna', 'middle'], ['Caitlyn', 'bottom'], ['Lulu', 'support']])
+    expect(evaluateStrategy(draft, [], ['2003'], []).start.tier).toBe('falsch')
+    expect(evaluateStrategy(draft, [], ['1101', '2003'], []).start.tier).toBe('vertretbar')
+  })
+})
+
+describe('Fehler-Wiederholung', () => {
+  it('gewichtet Gegner höher, die schwache Konzepte auslösen', async () => {
+    const { weightFor, topConcepts } = await import('./progress')
+    const w = weightFor('annie', { anti_burst: 3 })
+    expect(w(CHAMPIONS.Zed!, 'middle')).toBeGreaterThan(1)
+    expect(w(CHAMPIONS.Soraka!, 'support')).toBe(1)
+    expect(topConcepts(['a', 'b', 'a', 'c', 'a', 'b'])).toEqual([['a', 3], ['b', 2], ['c', 1]])
+  })
+})

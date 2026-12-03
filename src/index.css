@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/* Design tokens: one accent (gold), semantic colors only for feedback. */
+@theme {
+  --color-bg: #0a0d12;
+  --color-surface: #121722;
+  --color-surface-2: #1a2130;
+  --color-line: #273044;
+  --color-text: #eef1f6;
+  --color-muted: #9aa4b6;
+  --color-accent: #d9b56c;
+  --color-accent-ink: #1a1408;
+  --color-good: #4cc38a;
+  --color-ok: #e7b54a;
+  --color-bad: #ef5d5d;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, monospace;
+
+  /* Nested radii: inner = outer - padding (16 - 8 = 8, 8 - 4 = 4). */
+  --radius-outer: 16px;
+  --radius-inner: 8px;
+  --radius-icon: 4px;
+
+  --animate-flash-good: flash-good 600ms ease-out;
+  --animate-flash-bad: flash-bad 600ms ease-out;
+  --animate-shake: shake 400ms ease-in-out;
+  --animate-rise: rise 240ms ease-out;
+
+  @keyframes flash-good {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-good) 70%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes flash-bad {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-bad) 70%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+  body { min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

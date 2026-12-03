@@ -1,0 +1,3012 @@
+{
+ "patch": "16.23.1",
+ "source": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/en_US/item.json",
+ "items": {
+  "1001": {
+   "name_en": "Boots",
+   "name_de": "Stiefel",
+   "gold": 300,
+   "class": "boots",
+   "from": [],
+   "tags": [
+    "boots"
+   ]
+  },
+  "1004": {
+   "name_en": "Faerie Charm",
+   "name_de": "Feenamulett",
+   "gold": 200,
+   "class": "basic",
+   "from": [],
+   "tags": []
+  },
+  "1006": {
+   "name_en": "Rejuvenation Bead",
+   "name_de": "Perle der Verjüngung",
+   "gold": 300,
+   "class": "basic",
+   "from": [],
+   "tags": []
+  },
+  "1011": {
+   "name_en": "Giant's Belt",
+   "name_de": "Gürtel des Riesen",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1028"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "1018": {
+   "name_en": "Cloak of Agility",
+   "name_de": "Mantel des Geschicks",
+   "gold": 600,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "crit"
+   ]
+  },
+  "1026": {
+   "name_en": "Blasting Wand",
+   "name_de": "Zauberstab",
+   "gold": 850,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ap"
+   ]
+  },
+  "1027": {
+   "name_en": "Sapphire Crystal",
+   "name_de": "Saphirkristall",
+   "gold": 300,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "mana"
+   ]
+  },
+  "1028": {
+   "name_en": "Ruby Crystal",
+   "name_de": "Rubinkristall",
+   "gold": 400,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "hp"
+   ]
+  },
+  "1029": {
+   "name_en": "Cloth Armor",
+   "name_de": "Stoffrüstung",
+   "gold": 300,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "armor"
+   ]
+  },
+  "1031": {
+   "name_en": "Chain Vest",
+   "name_de": "Kettenweste",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1029"
+   ],
+   "tags": [
+    "armor"
+   ]
+  },
+  "1033": {
+   "name_en": "Null-Magic Mantle",
+   "name_de": "Nullmagie-Mantel",
+   "gold": 400,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "mr"
+   ]
+  },
+  "1036": {
+   "name_en": "Long Sword",
+   "name_de": "Langschwert",
+   "gold": 350,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "ad"
+   ]
+  },
+  "1037": {
+   "name_en": "Pickaxe",
+   "name_de": "Spitzhacke",
+   "gold": 875,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ad"
+   ]
+  },
+  "1038": {
+   "name_en": "B. F. Sword",
+   "name_de": "Riesenschwert",
+   "gold": 1300,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ad"
+   ]
+  },
+  "1042": {
+   "name_en": "Dagger",
+   "name_de": "Dolch",
+   "gold": 250,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "attack_speed"
+   ]
+  },
+  "1043": {
+   "name_en": "Recurve Bow",
+   "name_de": "Rekursivbogen",
+   "gold": 700,
+   "class": "epic",
+   "from": [
+    "1042"
+   ],
+   "tags": [
+    "attack_speed",
+    "on_hit"
+   ]
+  },
+  "1052": {
+   "name_en": "Amplifying Tome",
+   "name_de": "Verstärkender Wälzer",
+   "gold": 400,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ap"
+   ]
+  },
+  "1053": {
+   "name_en": "Vampiric Scepter",
+   "name_de": "Vampirisches Zepter",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "lifesteal"
+   ]
+  },
+  "1054": {
+   "name_en": "Doran's Shield",
+   "name_de": "Dorans Schild",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "hp"
+   ]
+  },
+  "1055": {
+   "name_en": "Doran's Blade",
+   "name_de": "Dorans Klinge",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "ad",
+    "hp",
+    "lifesteal",
+    "omnivamp"
+   ]
+  },
+  "1056": {
+   "name_en": "Doran's Ring",
+   "name_de": "Dorans Ring",
+   "gold": 400,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "ap",
+    "hp"
+   ]
+  },
+  "1057": {
+   "name_en": "Negatron Cloak",
+   "name_de": "Negatron-Mantel",
+   "gold": 850,
+   "class": "epic",
+   "from": [
+    "1033"
+   ],
+   "tags": [
+    "mr"
+   ]
+  },
+  "1058": {
+   "name_en": "Needlessly Large Rod",
+   "name_de": "Übergroßer Stab",
+   "gold": 1200,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ap"
+   ]
+  },
+  "1082": {
+   "name_en": "Dark Seal",
+   "name_de": "Dunkles Siegel",
+   "gold": 350,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "ap",
+    "hp"
+   ]
+  },
+  "1083": {
+   "name_en": "Cull",
+   "name_de": "Sichel",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "ad",
+    "on_hit"
+   ]
+  },
+  "1086": {
+   "name_en": "Doran's Bow",
+   "name_de": "Dorans Bogen",
+   "gold": 400,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "ad",
+    "attack_speed",
+    "omnivamp"
+   ]
+  },
+  "1101": {
+   "name_en": "Scorchclaw Pup",
+   "name_de": "Brandklauenwelpe",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": []
+  },
+  "1102": {
+   "name_en": "Gustwalker Hatchling",
+   "name_de": "Windläuferschlüpfling",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": []
+  },
+  "1103": {
+   "name_en": "Mosstomper Seedling",
+   "name_de": "Mooshüpfersetzling",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": []
+  },
+  "1105": {
+   "name_en": "Mosstomper Seedling",
+   "name_de": "Mooshüpfersetzling",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": []
+  },
+  "1106": {
+   "name_en": "Gustwalker Hatchling",
+   "name_de": "Windläuferschlüpfling",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": []
+  },
+  "1107": {
+   "name_en": "Scorchclaw Pup",
+   "name_de": "Brandklauenwelpe",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": []
+  },
+  "1120": {
+   "name_en": "Doran's Helm",
+   "name_de": "Dorans Helm",
+   "gold": 450,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "hp",
+    "armor",
+    "mr"
+   ]
+  },
+  "2003": {
+   "name_en": "Health Potion",
+   "name_de": "Heiltrank",
+   "gold": 50,
+   "class": "consumable",
+   "from": [],
+   "tags": []
+  },
+  "2019": {
+   "name_en": "Steel Sigil",
+   "name_de": "Stahlsiegel",
+   "gold": 1100,
+   "class": "epic",
+   "from": [
+    "1029",
+    "1036",
+    "1029"
+   ],
+   "tags": [
+    "ad",
+    "armor"
+   ]
+  },
+  "2020": {
+   "name_en": "The Brutalizer",
+   "name_de": "Der Brutalisierer",
+   "gold": 1337,
+   "class": "epic",
+   "from": [
+    "2022",
+    "1037"
+   ],
+   "tags": [
+    "ad",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "2021": {
+   "name_en": "Tunneler",
+   "name_de": "Tunnelgräber",
+   "gold": 1150,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1028"
+   ],
+   "tags": [
+    "ad",
+    "hp"
+   ]
+  },
+  "2022": {
+   "name_en": "Glowing Mote",
+   "name_de": "Glühendes Partikel",
+   "gold": 250,
+   "class": "basic",
+   "from": [],
+   "tags": []
+  },
+  "2031": {
+   "name_en": "Refillable Potion",
+   "name_de": "Nachfüllbarer Trank",
+   "gold": 150,
+   "class": "consumable",
+   "from": [],
+   "tags": []
+  },
+  "2051": {
+   "name_en": "Guardian's Horn",
+   "name_de": "Horn des Beschützers",
+   "gold": 950,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "hp"
+   ]
+  },
+  "2055": {
+   "name_en": "Control Ward",
+   "name_de": "Kontroll-Auge",
+   "gold": 75,
+   "class": "consumable",
+   "from": [],
+   "tags": []
+  },
+  "2065": {
+   "name_en": "Shurelya's Battlesong",
+   "name_de": "Shurelyas Kampfhymne",
+   "gold": 2200,
+   "class": "legendary",
+   "from": [
+    "3113",
+    "4642"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste"
+   ]
+  },
+  "2138": {
+   "name_en": "Elixir of Iron",
+   "name_de": "Elixier des Metalls",
+   "gold": 500,
+   "class": "consumable",
+   "from": [],
+   "tags": [
+    "hp",
+    "tenacity"
+   ]
+  },
+  "2139": {
+   "name_en": "Elixir of Sorcery",
+   "name_de": "Elixier der Zauberei",
+   "gold": 500,
+   "class": "consumable",
+   "from": [],
+   "tags": [
+    "ap",
+    "true_damage"
+   ]
+  },
+  "2140": {
+   "name_en": "Elixir of Wrath",
+   "name_de": "Elixier des Zorns",
+   "gold": 500,
+   "class": "consumable",
+   "from": [],
+   "tags": [
+    "ad",
+    "lifesteal",
+    "omnivamp"
+   ]
+  },
+  "2141": {
+   "name_en": "Cappa Juice",
+   "name_de": "Cappa-Trank",
+   "gold": 300,
+   "class": "consumable",
+   "from": [],
+   "tags": [
+    "ad"
+   ]
+  },
+  "2420": {
+   "name_en": "Seeker's Armguard",
+   "name_de": "Armschutz des Suchenden",
+   "gold": 1600,
+   "class": "epic",
+   "from": [
+    "1052",
+    "1029",
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "armor",
+    "stasis"
+   ]
+  },
+  "2501": {
+   "name_en": "Overlord's Bloodmail",
+   "name_de": "Blutpanzer des Gebieters",
+   "gold": 3300,
+   "class": "legendary",
+   "from": [
+    "2021",
+    "2021"
+   ],
+   "tags": [
+    "ad",
+    "hp"
+   ]
+  },
+  "2502": {
+   "name_en": "Unending Despair",
+   "name_de": "Endlose Verzweiflung",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "1031",
+    "3067",
+    "1028"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "ability_haste"
+   ]
+  },
+  "2503": {
+   "name_en": "Blackfire Torch",
+   "name_de": "Schwarzfeuer-Fackel",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "3802",
+    "2508"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "2504": {
+   "name_en": "Kaenic Rookern",
+   "name_de": "Kaenischer Rookern",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3211",
+    "1057"
+   ],
+   "tags": [
+    "hp",
+    "mr",
+    "magic_shield"
+   ]
+  },
+  "2508": {
+   "name_en": "Fated Ashes",
+   "name_de": "Schicksalhafte Asche",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1052"
+   ],
+   "tags": [
+    "ap"
+   ]
+  },
+  "2510": {
+   "name_en": "Dusk and Dawn",
+   "name_de": "Tag und Nacht",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "3057",
+    "1026",
+    "3067",
+    "1042"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "attack_speed",
+    "ability_haste",
+    "on_hit"
+   ]
+  },
+  "2512": {
+   "name_en": "Fiendhunter Bolts",
+   "name_de": "Unholdjägerbolzen",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "3086",
+    "3144"
+   ],
+   "tags": [
+    "attack_speed",
+    "crit",
+    "ability_haste",
+    "true_damage"
+   ]
+  },
+  "2517": {
+   "name_en": "Endless Hunger",
+   "name_de": "Endloser Hunger",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "3133",
+    "1037",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "tenacity",
+    "lifesteal",
+    "omnivamp"
+   ]
+  },
+  "2520": {
+   "name_en": "Bastionbreaker",
+   "name_de": "Bastionsbrecher",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "2020",
+    "3134"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "lethality",
+    "true_damage"
+   ]
+  },
+  "2522": {
+   "name_en": "Actualizer",
+   "name_de": "Verwirklicher",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "3802",
+    "1026"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "2523": {
+   "name_en": "Hexoptics C44",
+   "name_de": "Hexoptik C44",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "1037",
+    "6670",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "crit"
+   ]
+  },
+  "2524": {
+   "name_en": "Bandlepipes",
+   "name_de": "Bandlesack",
+   "gold": 2300,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "mr",
+    "attack_speed",
+    "ability_haste"
+   ]
+  },
+  "2525": {
+   "name_en": "Protoplasm Harness",
+   "name_de": "Protoplasma-Gurt",
+   "gold": 2600,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "1011"
+   ],
+   "tags": [
+    "hp",
+    "ability_haste",
+    "tenacity"
+   ]
+  },
+  "2526": {
+   "name_en": "Whispering Circlet",
+   "name_de": "Flüsterreif",
+   "gold": 2250,
+   "class": "epic",
+   "from": [
+    "3114",
+    "1028",
+    "3070"
+   ],
+   "tags": [
+    "hp",
+    "mana",
+    "heal_power"
+   ]
+  },
+  "3003": {
+   "name_en": "Archangel's Staff",
+   "name_de": "Stab des Erzengels",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3070",
+    "3802",
+    "3108"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "3004": {
+   "name_en": "Manamune",
+   "name_de": "Manamune",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3070",
+    "3133",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "mana",
+    "on_hit"
+   ]
+  },
+  "3006": {
+   "name_en": "Berserker's Greaves",
+   "name_de": "Beinschienen des Berserkers",
+   "gold": 1100,
+   "class": "boots",
+   "from": [
+    "1001",
+    "1042",
+    "1042"
+   ],
+   "tags": [
+    "attack_speed",
+    "boots"
+   ]
+  },
+  "3008": {
+   "name_en": "Gluttonous Greaves",
+   "name_de": "Unersättliche Beinschienen",
+   "gold": 1100,
+   "class": "boots",
+   "from": [
+    "1001"
+   ],
+   "tags": [
+    "lifesteal",
+    "omnivamp",
+    "boots"
+   ]
+  },
+  "3009": {
+   "name_en": "Boots of Swiftness",
+   "name_de": "Stiefel der Wendigkeit",
+   "gold": 1000,
+   "class": "boots",
+   "from": [
+    "1001"
+   ],
+   "tags": [
+    "boots"
+   ]
+  },
+  "3020": {
+   "name_en": "Sorcerer's Shoes",
+   "name_de": "Zaubererschuhe",
+   "gold": 1100,
+   "class": "boots",
+   "from": [
+    "1001"
+   ],
+   "tags": [
+    "magic_pen",
+    "boots"
+   ]
+  },
+  "3024": {
+   "name_en": "Glacial Buckler",
+   "name_de": "Eisiger Faustschild",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1029",
+    "1027",
+    "2022"
+   ],
+   "tags": [
+    "armor",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "3026": {
+   "name_en": "Guardian Angel",
+   "name_de": "Schutzengel",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "2019",
+    "1038"
+   ],
+   "tags": [
+    "ad",
+    "armor",
+    "stasis"
+   ]
+  },
+  "3031": {
+   "name_en": "Infinity Edge",
+   "name_de": "Klinge der Unendlichkeit",
+   "gold": 3500,
+   "class": "legendary",
+   "from": [
+    "1038",
+    "1037",
+    "1018"
+   ],
+   "tags": [
+    "ad",
+    "crit"
+   ]
+  },
+  "3032": {
+   "name_en": "Yun Tal Wildarrows",
+   "name_de": "Yun Tal-Wildpfeile",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1038",
+    "3144",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "attack_speed",
+    "crit"
+   ]
+  },
+  "3033": {
+   "name_en": "Mortal Reminder",
+   "name_de": "Sterbliche Mahnung",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3123",
+    "3035",
+    "1018"
+   ],
+   "tags": [
+    "ad",
+    "crit",
+    "armor_pen",
+    "armor_pen_pct",
+    "antiheal"
+   ]
+  },
+  "3035": {
+   "name_en": "Last Whisper",
+   "name_de": "Letzter Atemzug",
+   "gold": 1450,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "armor_pen",
+    "armor_pen_pct"
+   ]
+  },
+  "3036": {
+   "name_en": "Lord Dominik's Regards",
+   "name_de": "Lord Dominiks Grüße",
+   "gold": 3300,
+   "class": "legendary",
+   "from": [
+    "3035",
+    "6670"
+   ],
+   "tags": [
+    "ad",
+    "crit",
+    "armor_pen",
+    "armor_pen_pct"
+   ]
+  },
+  "3041": {
+   "name_en": "Mejai's Soulstealer",
+   "name_de": "Mejais Seelenstehler",
+   "gold": 1500,
+   "class": "legendary",
+   "from": [
+    "1082"
+   ],
+   "tags": [
+    "ap",
+    "hp"
+   ]
+  },
+  "3044": {
+   "name_en": "Phage",
+   "name_de": "Phage",
+   "gold": 1100,
+   "class": "epic",
+   "from": [
+    "1028",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "hp"
+   ]
+  },
+  "3046": {
+   "name_en": "Phantom Dancer",
+   "name_de": "Phantomtänzer",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "1042",
+    "3086",
+    "1042"
+   ],
+   "tags": [
+    "attack_speed",
+    "crit"
+   ]
+  },
+  "3047": {
+   "name_en": "Plated Steelcaps",
+   "name_de": "Beschichtete Stahlkappen",
+   "gold": 1200,
+   "class": "boots",
+   "from": [
+    "1001",
+    "1029"
+   ],
+   "tags": [
+    "armor",
+    "anti_attack",
+    "boots"
+   ]
+  },
+  "3050": {
+   "name_en": "Zeke's Convergence",
+   "name_de": "Zekes Konvergenz",
+   "gold": 2200,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "mr",
+    "ability_haste"
+   ]
+  },
+  "3051": {
+   "name_en": "Hearthbound Axe",
+   "name_de": "Axt der Herdgebundenen",
+   "gold": 1200,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1042",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "attack_speed"
+   ]
+  },
+  "3053": {
+   "name_en": "Sterak's Gage",
+   "name_de": "Steraks Pegel",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "1037",
+    "2021",
+    "1028"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "tenacity"
+   ]
+  },
+  "3057": {
+   "name_en": "Sheen",
+   "name_de": "Glanz",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "2022"
+   ],
+   "tags": [
+    "ability_haste",
+    "on_hit"
+   ]
+  },
+  "3065": {
+   "name_en": "Spirit Visage",
+   "name_de": "Geistessicht",
+   "gold": 2700,
+   "class": "legendary",
+   "from": [
+    "3211",
+    "3067"
+   ],
+   "tags": [
+    "hp",
+    "mr",
+    "ability_haste"
+   ]
+  },
+  "3066": {
+   "name_en": "Winged Moonplate",
+   "name_de": "Geflügelter Mondpanzer",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1028"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3067": {
+   "name_en": "Kindlegem",
+   "name_de": "Zündjuwel",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1028",
+    "2022"
+   ],
+   "tags": [
+    "hp",
+    "ability_haste"
+   ]
+  },
+  "3068": {
+   "name_en": "Sunfire Aegis",
+   "name_de": "Sonnenfeuer-Ägide",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "6660",
+    "1031",
+    "1028"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "ability_haste"
+   ]
+  },
+  "3070": {
+   "name_en": "Tear of the Goddess",
+   "name_de": "Träne der Göttin",
+   "gold": 400,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "mana"
+   ]
+  },
+  "3071": {
+   "name_en": "Black Cleaver",
+   "name_de": "Schwarzes Beil",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3044",
+    "3067",
+    "1037"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "ability_haste",
+    "on_hit",
+    "armor_pen",
+    "armor_shred"
+   ]
+  },
+  "3072": {
+   "name_en": "Bloodthirster",
+   "name_de": "Blutdürster",
+   "gold": 3400,
+   "class": "legendary",
+   "from": [
+    "1038",
+    "1037",
+    "1053"
+   ],
+   "tags": [
+    "ad",
+    "lifesteal"
+   ]
+  },
+  "3073": {
+   "name_en": "Experimental Hexplate",
+   "name_de": "Experimentelle Hexpanzerung",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "2021",
+    "1042",
+    "3044"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "attack_speed",
+    "ability_haste"
+   ]
+  },
+  "3074": {
+   "name_en": "Ravenous Hydra",
+   "name_de": "Gefräßige Hydra",
+   "gold": 3300,
+   "class": "legendary",
+   "from": [
+    "3077",
+    "1053",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "lifesteal",
+    "on_hit"
+   ]
+  },
+  "3075": {
+   "name_en": "Thornmail",
+   "name_de": "Dornenpanzer",
+   "gold": 2450,
+   "class": "legendary",
+   "from": [
+    "3076",
+    "1031",
+    "1028"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "antiheal"
+   ]
+  },
+  "3076": {
+   "name_en": "Bramble Vest",
+   "name_de": "Dornenweste",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1029",
+    "1029"
+   ],
+   "tags": [
+    "armor",
+    "antiheal"
+   ]
+  },
+  "3077": {
+   "name_en": "Tiamat",
+   "name_de": "Tiamat",
+   "gold": 1200,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "on_hit"
+   ]
+  },
+  "3078": {
+   "name_en": "Trinity Force",
+   "name_de": "Stärke der Dreieinigkeit",
+   "gold": 3333,
+   "class": "legendary",
+   "from": [
+    "3057",
+    "3044",
+    "3051"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "attack_speed",
+    "ability_haste",
+    "on_hit"
+   ]
+  },
+  "3082": {
+   "name_en": "Warden's Mail",
+   "name_de": "Rüstung des Beschützers",
+   "gold": 1000,
+   "class": "epic",
+   "from": [
+    "1029",
+    "1029"
+   ],
+   "tags": [
+    "armor",
+    "anti_attack"
+   ]
+  },
+  "3083": {
+   "name_en": "Warmog's Armor",
+   "name_de": "Warmogs Rüstung",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "1011",
+    "1011",
+    "3801"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3084": {
+   "name_en": "Heartsteel",
+   "name_de": "Herzstahl",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1011",
+    "3801",
+    "1011"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3085": {
+   "name_en": "Runaan's Hurricane",
+   "name_de": "Runaans Wirbelsturm",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "3086",
+    "3144"
+   ],
+   "tags": [
+    "attack_speed",
+    "crit",
+    "on_hit"
+   ]
+  },
+  "3086": {
+   "name_en": "Zeal",
+   "name_de": "Eifer",
+   "gold": 1200,
+   "class": "epic",
+   "from": [
+    "1018",
+    "1042"
+   ],
+   "tags": [
+    "attack_speed",
+    "crit"
+   ]
+  },
+  "3087": {
+   "name_en": "Statikk Shiv",
+   "name_de": "Statikks Stich",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3144",
+    "3113",
+    "1037"
+   ],
+   "tags": [
+    "ap",
+    "ad",
+    "attack_speed",
+    "on_hit"
+   ]
+  },
+  "3089": {
+   "name_en": "Rabadon's Deathcap",
+   "name_de": "Rabadons Todeshaube",
+   "gold": 3500,
+   "class": "legendary",
+   "from": [
+    "1058",
+    "1058"
+   ],
+   "tags": [
+    "ap"
+   ]
+  },
+  "3091": {
+   "name_en": "Wit's End",
+   "name_de": "Ende der Weisheit",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "1043",
+    "1057",
+    "1043"
+   ],
+   "tags": [
+    "mr",
+    "attack_speed",
+    "tenacity",
+    "on_hit"
+   ]
+  },
+  "3094": {
+   "name_en": "Rapid Firecannon",
+   "name_de": "Schnellfeuer-Geschütz",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "3086",
+    "3144"
+   ],
+   "tags": [
+    "attack_speed",
+    "crit"
+   ]
+  },
+  "3095": {
+   "name_en": "Stormrazor",
+   "name_de": "Sturmschneide",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "1038",
+    "1018",
+    "3144"
+   ],
+   "tags": [
+    "ad",
+    "attack_speed",
+    "crit"
+   ]
+  },
+  "3100": {
+   "name_en": "Lich Bane",
+   "name_de": "Fluch des Lichs",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3057",
+    "3113",
+    "1026"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "on_hit"
+   ]
+  },
+  "3102": {
+   "name_en": "Banshee's Veil",
+   "name_de": "Schleier der Todesfee",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1058",
+    "4632"
+   ],
+   "tags": [
+    "ap",
+    "mr",
+    "spellshield"
+   ]
+  },
+  "3107": {
+   "name_en": "Redemption",
+   "name_de": "Befreiungsschlag",
+   "gold": 2300,
+   "class": "legendary",
+   "from": [
+    "3108",
+    "3114"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "heal_power",
+    "ally_heal",
+    "true_damage",
+    "hp_pct_damage"
+   ]
+  },
+  "3108": {
+   "name_en": "Fiendish Codex",
+   "name_de": "Boshafter Kodex",
+   "gold": 850,
+   "class": "epic",
+   "from": [
+    "1052",
+    "2022"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste"
+   ]
+  },
+  "3109": {
+   "name_en": "Knight's Vow",
+   "name_de": "Ritterschwur",
+   "gold": 2300,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "1031",
+    "1006"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "ability_haste",
+    "ally_heal"
+   ]
+  },
+  "3110": {
+   "name_en": "Frozen Heart",
+   "name_de": "Gefrorenes Herz",
+   "gold": 2500,
+   "class": "legendary",
+   "from": [
+    "3082",
+    "3024"
+   ],
+   "tags": [
+    "armor",
+    "ability_haste",
+    "mana",
+    "anti_attack"
+   ]
+  },
+  "3111": {
+   "name_en": "Mercury's Treads",
+   "name_de": "Merkurs Schuhe",
+   "gold": 1250,
+   "class": "boots",
+   "from": [
+    "1001",
+    "1033"
+   ],
+   "tags": [
+    "mr",
+    "tenacity",
+    "boots"
+   ]
+  },
+  "3112": {
+   "name_en": "Guardian's Orb",
+   "name_de": "Kugel des Beschützers",
+   "gold": 950,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ap",
+    "hp"
+   ]
+  },
+  "3113": {
+   "name_en": "Aether Wisp",
+   "name_de": "Ätherhauch",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1052"
+   ],
+   "tags": [
+    "ap"
+   ]
+  },
+  "3114": {
+   "name_en": "Forbidden Idol",
+   "name_de": "Verbotener Götze",
+   "gold": 600,
+   "class": "epic",
+   "from": [
+    "1004"
+   ],
+   "tags": [
+    "heal_power"
+   ]
+  },
+  "3115": {
+   "name_en": "Nashor's Tooth",
+   "name_de": "Nashors Zahn",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "1043",
+    "1026",
+    "3108"
+   ],
+   "tags": [
+    "ap",
+    "attack_speed",
+    "ability_haste",
+    "on_hit"
+   ]
+  },
+  "3116": {
+   "name_en": "Rylai's Crystal Scepter",
+   "name_de": "Rylais Kristallzepter",
+   "gold": 2600,
+   "class": "legendary",
+   "from": [
+    "1026",
+    "1011",
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "slow"
+   ]
+  },
+  "3118": {
+   "name_en": "Malignance",
+   "name_de": "Bösartigkeit",
+   "gold": 2700,
+   "class": "legendary",
+   "from": [
+    "3802",
+    "1026"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "mana",
+    "mr_shred"
+   ]
+  },
+  "3119": {
+   "name_en": "Winter's Approach",
+   "name_de": "Nahender Winter",
+   "gold": 2400,
+   "class": "legendary",
+   "from": [
+    "3070",
+    "1011",
+    "3067"
+   ],
+   "tags": [
+    "hp",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "3123": {
+   "name_en": "Executioner's Calling",
+   "name_de": "Ruf des Henkers",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "antiheal"
+   ]
+  },
+  "3124": {
+   "name_en": "Guinsoo's Rageblade",
+   "name_de": "Guinsoos Wutklinge",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1052",
+    "1043",
+    "1037"
+   ],
+   "tags": [
+    "ap",
+    "ad",
+    "attack_speed",
+    "on_hit"
+   ]
+  },
+  "3133": {
+   "name_en": "Caulfield's Warhammer",
+   "name_de": "Caulfields Kriegshammer",
+   "gold": 1050,
+   "class": "epic",
+   "from": [
+    "1036",
+    "2022",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste"
+   ]
+  },
+  "3134": {
+   "name_en": "Serrated Dirk",
+   "name_de": "Gezackter Langdolch",
+   "gold": 1000,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "3135": {
+   "name_en": "Void Staff",
+   "name_de": "Leerenstab",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "4630",
+    "1026"
+   ],
+   "tags": [
+    "ap",
+    "magic_pen",
+    "magic_pen_pct"
+   ]
+  },
+  "3137": {
+   "name_en": "Cryptbloom",
+   "name_de": "Kryptablume",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "4630",
+    "3108",
+    "3108"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "magic_pen",
+    "magic_pen_pct"
+   ]
+  },
+  "3139": {
+   "name_en": "Mercurial Scimitar",
+   "name_de": "Flinker Krummsäbel",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "3140",
+    "1037",
+    "1053"
+   ],
+   "tags": [
+    "ad",
+    "mr",
+    "tenacity",
+    "lifesteal",
+    "cleanse"
+   ]
+  },
+  "3140": {
+   "name_en": "Quicksilver Sash",
+   "name_de": "Quecksilberschärpe",
+   "gold": 1300,
+   "class": "epic",
+   "from": [
+    "1033"
+   ],
+   "tags": [
+    "mr",
+    "cleanse"
+   ]
+  },
+  "3142": {
+   "name_en": "Youmuu's Ghostblade",
+   "name_de": "Youmus Geistklinge",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "3134",
+    "6690",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "3143": {
+   "name_en": "Randuin's Omen",
+   "name_de": "Randuins Omen",
+   "gold": 2700,
+   "class": "legendary",
+   "from": [
+    "3082",
+    "1011"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "anti_crit",
+    "slow"
+   ]
+  },
+  "3144": {
+   "name_en": "Scout's Slingshot",
+   "name_de": "Schleuder des Spähers",
+   "gold": 600,
+   "class": "epic",
+   "from": [
+    "1042",
+    "1042"
+   ],
+   "tags": [
+    "attack_speed"
+   ]
+  },
+  "3145": {
+   "name_en": "Hextech Alternator",
+   "name_de": "Hextech-Generator",
+   "gold": 1100,
+   "class": "epic",
+   "from": [
+    "1052",
+    "1052"
+   ],
+   "tags": [
+    "ap"
+   ]
+  },
+  "3146": {
+   "name_en": "Hextech Gunblade",
+   "name_de": "Hextech-Gunblade",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1053",
+    "3145",
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "ad",
+    "lifesteal",
+    "omnivamp"
+   ]
+  },
+  "3147": {
+   "name_en": "Haunting Guise",
+   "name_de": "Geisterhafte Erscheinung",
+   "gold": 1300,
+   "class": "epic",
+   "from": [
+    "1052",
+    "1028"
+   ],
+   "tags": [
+    "ap",
+    "hp"
+   ]
+  },
+  "3152": {
+   "name_en": "Hextech Rocketbelt",
+   "name_de": "Hextech-Raketengürtel",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "3145",
+    "3067",
+    "1028"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "ability_haste"
+   ]
+  },
+  "3153": {
+   "name_en": "Blade of The Ruined King",
+   "name_de": "Klinge des gestürzten Königs",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "1053",
+    "1043",
+    "1037"
+   ],
+   "tags": [
+    "ad",
+    "attack_speed",
+    "lifesteal",
+    "on_hit",
+    "hp_pct_damage",
+    "slow"
+   ]
+  },
+  "3155": {
+   "name_en": "Hexdrinker",
+   "name_de": "Hextrinker",
+   "gold": 1300,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1033",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "mr",
+    "magic_shield"
+   ]
+  },
+  "3156": {
+   "name_en": "Maw of Malmortius",
+   "name_de": "Schlund von Malmortius",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "3155",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "mr",
+    "ability_haste",
+    "lifesteal",
+    "omnivamp",
+    "magic_shield"
+   ]
+  },
+  "3157": {
+   "name_en": "Zhonya's Hourglass",
+   "name_de": "Zhonyas Stundenglas",
+   "gold": 3250,
+   "class": "legendary",
+   "from": [
+    "1058",
+    "2420"
+   ],
+   "tags": [
+    "ap",
+    "armor",
+    "stasis"
+   ]
+  },
+  "3158": {
+   "name_en": "Ionian Boots of Lucidity",
+   "name_de": "Ionische Stiefel der Deutlichkeit",
+   "gold": 900,
+   "class": "boots",
+   "from": [
+    "1001",
+    "2022"
+   ],
+   "tags": [
+    "boots"
+   ]
+  },
+  "3161": {
+   "name_en": "Spear of Shojin",
+   "name_de": "Speer von Shojin",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "1037",
+    "2021",
+    "1028"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "ability_haste"
+   ]
+  },
+  "3165": {
+   "name_en": "Morellonomicon",
+   "name_de": "Morellonomikon",
+   "gold": 2850,
+   "class": "legendary",
+   "from": [
+    "3916",
+    "1026",
+    "3067"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "ability_haste",
+    "antiheal"
+   ]
+  },
+  "3168": {
+   "name_en": "Immortal Path",
+   "name_de": "Unsterblicher Pfad",
+   "gold": 1100,
+   "class": "boots_t3",
+   "from": [
+    "3008"
+   ],
+   "tags": [
+    "lifesteal",
+    "omnivamp",
+    "boots",
+    "quest_only"
+   ]
+  },
+  "3170": {
+   "name_en": "Swiftmarch",
+   "name_de": "Schnellmarsch",
+   "gold": 1000,
+   "class": "boots_t3",
+   "from": [
+    "3009"
+   ],
+   "tags": [
+    "boots",
+    "quest_only"
+   ]
+  },
+  "3171": {
+   "name_en": "Crimson Lucidity",
+   "name_de": "Blutrote Erkenntnis",
+   "gold": 900,
+   "class": "boots_t3",
+   "from": [
+    "3158"
+   ],
+   "tags": [
+    "boots",
+    "quest_only"
+   ]
+  },
+  "3172": {
+   "name_en": "Gunmetal Greaves",
+   "name_de": "Waffenmetall-Beinschienen",
+   "gold": 1100,
+   "class": "legendary",
+   "from": [
+    "3006"
+   ],
+   "tags": [
+    "attack_speed",
+    "lifesteal"
+   ]
+  },
+  "3173": {
+   "name_en": "Chainlaced Crushers",
+   "name_de": "Kettenbrecher",
+   "gold": 1250,
+   "class": "boots_t3",
+   "from": [
+    "3111"
+   ],
+   "tags": [
+    "mr",
+    "tenacity",
+    "magic_shield",
+    "boots",
+    "quest_only"
+   ]
+  },
+  "3174": {
+   "name_en": "Armored Advance",
+   "name_de": "Gepanzerter Vormarsch",
+   "gold": 1200,
+   "class": "boots_t3",
+   "from": [
+    "3047"
+   ],
+   "tags": [
+    "armor",
+    "anti_attack",
+    "boots",
+    "quest_only"
+   ]
+  },
+  "3175": {
+   "name_en": "Spellslinger's Shoes",
+   "name_de": "Schuhe des Zauberkünstlers",
+   "gold": 1100,
+   "class": "boots_t3",
+   "from": [
+    "3020"
+   ],
+   "tags": [
+    "magic_pen",
+    "magic_pen_pct",
+    "boots",
+    "quest_only"
+   ]
+  },
+  "3177": {
+   "name_en": "Guardian's Blade",
+   "name_de": "Klinge des Beschützers",
+   "gold": 950,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ad",
+    "hp",
+    "ability_haste"
+   ]
+  },
+  "3179": {
+   "name_en": "Umbral Glaive",
+   "name_de": "Schattengleve",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "3134",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "lethality",
+    "true_damage"
+   ]
+  },
+  "3181": {
+   "name_en": "Hullbreaker",
+   "name_de": "Rumpfbrecher",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "2021",
+    "3066",
+    "1037"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "ally_heal"
+   ]
+  },
+  "3184": {
+   "name_en": "Guardian's Hammer",
+   "name_de": "Hammer des Beschützers",
+   "gold": 950,
+   "class": "basic",
+   "from": [],
+   "tags": [
+    "ad",
+    "hp",
+    "lifesteal"
+   ]
+  },
+  "3190": {
+   "name_en": "Locket of the Iron Solari",
+   "name_de": "Amulett der eisernen Solari",
+   "gold": 2200,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "1029",
+    "1033"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "mr",
+    "ability_haste"
+   ]
+  },
+  "3211": {
+   "name_en": "Spectre's Cowl",
+   "name_de": "Geisterkutte",
+   "gold": 1250,
+   "class": "epic",
+   "from": [
+    "1028",
+    "1033",
+    "1006"
+   ],
+   "tags": [
+    "hp",
+    "mr"
+   ]
+  },
+  "3222": {
+   "name_en": "Mikael's Blessing",
+   "name_de": "Mikaels Segen",
+   "gold": 2300,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "3114"
+   ],
+   "tags": [
+    "hp",
+    "ability_haste",
+    "tenacity",
+    "cleanse",
+    "heal_power",
+    "ally_heal"
+   ]
+  },
+  "3302": {
+   "name_en": "Terminus",
+   "name_de": "Terminus",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3051",
+    "1043"
+   ],
+   "tags": [
+    "ad",
+    "attack_speed",
+    "on_hit",
+    "magic_pen",
+    "armor_pen",
+    "armor_pen_pct"
+   ]
+  },
+  "3340": {
+   "name_en": "Stealth Ward",
+   "name_de": "Getarntes Auge",
+   "gold": 0,
+   "class": "trinket",
+   "from": [],
+   "tags": []
+  },
+  "3363": {
+   "name_en": "Farsight Alteration",
+   "name_de": "Weitsicht-Modifikation",
+   "gold": 0,
+   "class": "trinket",
+   "from": [],
+   "tags": []
+  },
+  "3364": {
+   "name_en": "Oracle Lens",
+   "name_de": "Linse des Orakels",
+   "gold": 0,
+   "class": "trinket",
+   "from": [],
+   "tags": []
+  },
+  "3504": {
+   "name_en": "Ardent Censer",
+   "name_de": "Thymiaterion",
+   "gold": 2200,
+   "class": "legendary",
+   "from": [
+    "3113",
+    "3114"
+   ],
+   "tags": [
+    "ap",
+    "attack_speed",
+    "heal_power",
+    "ally_heal"
+   ]
+  },
+  "3508": {
+   "name_en": "Essence Reaver",
+   "name_de": "Essenzräuber",
+   "gold": 3050,
+   "class": "legendary",
+   "from": [
+    "3057",
+    "3133",
+    "1018"
+   ],
+   "tags": [
+    "ad",
+    "crit",
+    "ability_haste",
+    "on_hit"
+   ]
+  },
+  "3742": {
+   "name_en": "Dead Man's Plate",
+   "name_de": "Panzer des toten Mannes",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3066",
+    "1028",
+    "1031"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "slow"
+   ]
+  },
+  "3748": {
+   "name_en": "Titanic Hydra",
+   "name_de": "Titanische Hydra",
+   "gold": 3300,
+   "class": "legendary",
+   "from": [
+    "3077",
+    "2021",
+    "1011"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "on_hit"
+   ]
+  },
+  "3801": {
+   "name_en": "Crystalline Bracer",
+   "name_de": "Kristalliner Armschutz",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1028",
+    "1006"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3802": {
+   "name_en": "Lost Chapter",
+   "name_de": "Verlorenes Kapitel",
+   "gold": 1200,
+   "class": "epic",
+   "from": [
+    "1052",
+    "1027",
+    "2022"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "3803": {
+   "name_en": "Catalyst of Aeons",
+   "name_de": "Katalysator der Äonen",
+   "gold": 1300,
+   "class": "epic",
+   "from": [
+    "1028",
+    "1028",
+    "1027"
+   ],
+   "tags": [
+    "hp",
+    "mana"
+   ]
+  },
+  "3814": {
+   "name_en": "Edge of Night",
+   "name_de": "Saum der Nacht",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3134",
+    "2021"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "armor_pen",
+    "lethality",
+    "spellshield"
+   ]
+  },
+  "3865": {
+   "name_en": "World Atlas",
+   "name_de": "Weltatlas",
+   "gold": 400,
+   "class": "starter",
+   "from": [],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3869": {
+   "name_en": "Celestial Opposition",
+   "name_de": "Himmlischer Widerstand",
+   "gold": 400,
+   "class": "starter",
+   "from": [
+    "3867"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3870": {
+   "name_en": "Dream Maker",
+   "name_de": "Traumweber",
+   "gold": 400,
+   "class": "starter",
+   "from": [
+    "3867"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3871": {
+   "name_en": "Zaz'Zak's Realmspike",
+   "name_de": "Zaz'Zaks Weltenstachel",
+   "gold": 400,
+   "class": "starter",
+   "from": [
+    "3867"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3876": {
+   "name_en": "Solstice Sleigh",
+   "name_de": "Sonnwendschlitten",
+   "gold": 400,
+   "class": "starter",
+   "from": [
+    "3867"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3877": {
+   "name_en": "Bloodsong",
+   "name_de": "Blutgesang",
+   "gold": 400,
+   "class": "starter",
+   "from": [
+    "3867"
+   ],
+   "tags": [
+    "hp"
+   ]
+  },
+  "3916": {
+   "name_en": "Oblivion Orb",
+   "name_de": "Kugel des Untergangs",
+   "gold": 800,
+   "class": "epic",
+   "from": [
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "antiheal"
+   ]
+  },
+  "4005": {
+   "name_en": "Imperial Mandate",
+   "name_de": "Imperiale Verfügung",
+   "gold": 2400,
+   "class": "legendary",
+   "from": [
+    "1052",
+    "4642",
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste"
+   ]
+  },
+  "4401": {
+   "name_en": "Force of Nature",
+   "name_de": "Naturgewalt",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "1057",
+    "1028",
+    "3066"
+   ],
+   "tags": [
+    "hp",
+    "mr"
+   ]
+  },
+  "4628": {
+   "name_en": "Horizon Focus",
+   "name_de": "Horizontfokus",
+   "gold": 2700,
+   "class": "legendary",
+   "from": [
+    "3108",
+    "3108",
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste"
+   ]
+  },
+  "4629": {
+   "name_en": "Cosmic Drive",
+   "name_de": "Kosmischer Antrieb",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "3113",
+    "3108"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "ability_haste",
+    "true_damage"
+   ]
+  },
+  "4630": {
+   "name_en": "Blighting Jewel",
+   "name_de": "Pestjuwel",
+   "gold": 1100,
+   "class": "epic",
+   "from": [
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "magic_pen",
+    "magic_pen_pct"
+   ]
+  },
+  "4632": {
+   "name_en": "Verdant Barrier",
+   "name_de": "Tiefgrüne Barriere",
+   "gold": 1600,
+   "class": "epic",
+   "from": [
+    "1052",
+    "1033",
+    "1052"
+   ],
+   "tags": [
+    "ap",
+    "mr",
+    "spellshield"
+   ]
+  },
+  "4633": {
+   "name_en": "Riftmaker",
+   "name_de": "Kluftformer",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "3147",
+    "3108"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "omnivamp"
+   ]
+  },
+  "4642": {
+   "name_en": "Bandleglass Mirror",
+   "name_de": "Bandleglas-Spiegel",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1004",
+    "1052",
+    "2022"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste"
+   ]
+  },
+  "4645": {
+   "name_en": "Shadowflame",
+   "name_de": "Schattenflamme",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "3145",
+    "1058"
+   ],
+   "tags": [
+    "ap",
+    "magic_pen"
+   ]
+  },
+  "4646": {
+   "name_en": "Stormsurge",
+   "name_de": "Sturmblitz",
+   "gold": 2800,
+   "class": "starter",
+   "from": [
+    "3145",
+    "3113"
+   ],
+   "tags": [
+    "ap",
+    "magic_pen"
+   ]
+  },
+  "6333": {
+   "name_en": "Death's Dance",
+   "name_de": "Tanz des Todes",
+   "gold": 3300,
+   "class": "legendary",
+   "from": [
+    "2019",
+    "1037",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "armor",
+    "ability_haste"
+   ]
+  },
+  "6609": {
+   "name_en": "Chempunk Chainsword",
+   "name_de": "Chempunk-Kettenschwert",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3123",
+    "1011",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "ability_haste",
+    "antiheal"
+   ]
+  },
+  "6610": {
+   "name_en": "Sundered Sky",
+   "name_de": "Gespaltener Himmel",
+   "gold": 3100,
+   "class": "legendary",
+   "from": [
+    "2021",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "ability_haste"
+   ]
+  },
+  "6616": {
+   "name_en": "Staff of Flowing Water",
+   "name_de": "Stab des fließenden Wassers",
+   "gold": 2250,
+   "class": "legendary",
+   "from": [
+    "3108",
+    "3114"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "heal_power",
+    "ally_heal"
+   ]
+  },
+  "6617": {
+   "name_en": "Moonstone Renewer",
+   "name_de": "Mondstein-Erneuerer",
+   "gold": 2200,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "4642"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "ability_haste",
+    "ally_heal"
+   ]
+  },
+  "6620": {
+   "name_en": "Echoes of Helia",
+   "name_de": "Echos von Helia",
+   "gold": 2200,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "4642"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "ability_haste",
+    "ally_heal"
+   ]
+  },
+  "6621": {
+   "name_en": "Dawncore",
+   "name_de": "Dämmerkern",
+   "gold": 2500,
+   "class": "legendary",
+   "from": [
+    "1026",
+    "3114",
+    "3114"
+   ],
+   "tags": [
+    "ap",
+    "heal_power"
+   ]
+  },
+  "6631": {
+   "name_en": "Stridebreaker",
+   "name_de": "Schikane",
+   "gold": 3300,
+   "class": "legendary",
+   "from": [
+    "3077",
+    "3044",
+    "1042"
+   ],
+   "tags": [
+    "ad",
+    "hp",
+    "attack_speed",
+    "slow"
+   ]
+  },
+  "6653": {
+   "name_en": "Liandry's Torment",
+   "name_de": "Liandrys Qual",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3147",
+    "2508"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "hp_pct_damage"
+   ]
+  },
+  "6655": {
+   "name_en": "Luden's Echo",
+   "name_de": "Ludens Echo",
+   "gold": 2750,
+   "class": "legendary",
+   "from": [
+    "3802",
+    "3145"
+   ],
+   "tags": [
+    "ap",
+    "ability_haste",
+    "mana"
+   ]
+  },
+  "6657": {
+   "name_en": "Rod of Ages",
+   "name_de": "Stab der Zeitalter",
+   "gold": 2600,
+   "class": "legendary",
+   "from": [
+    "1026",
+    "3803"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "mana"
+   ]
+  },
+  "6660": {
+   "name_en": "Bami's Cinder",
+   "name_de": "Bamis Glutstein",
+   "gold": 900,
+   "class": "epic",
+   "from": [
+    "1028",
+    "2022"
+   ],
+   "tags": [
+    "hp",
+    "ability_haste"
+   ]
+  },
+  "6662": {
+   "name_en": "Iceborn Gauntlet",
+   "name_de": "Eisgeborenen-Handschuh",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3057",
+    "1028",
+    "1031"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "ability_haste",
+    "on_hit",
+    "slow"
+   ]
+  },
+  "6664": {
+   "name_en": "Hollow Radiance",
+   "name_de": "Hohler Glanz",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "6660",
+    "3211"
+   ],
+   "tags": [
+    "hp",
+    "mr",
+    "ability_haste"
+   ]
+  },
+  "6665": {
+   "name_en": "Jak'Sho, The Protean",
+   "name_de": "Jak'Sho, der Proteaner",
+   "gold": 3200,
+   "class": "legendary",
+   "from": [
+    "1011",
+    "1031",
+    "1057"
+   ],
+   "tags": [
+    "hp",
+    "armor",
+    "mr"
+   ]
+  },
+  "6670": {
+   "name_en": "Noonquiver",
+   "name_de": "Sonnenköcher",
+   "gold": 1300,
+   "class": "epic",
+   "from": [
+    "1036",
+    "1018"
+   ],
+   "tags": [
+    "ad",
+    "crit"
+   ]
+  },
+  "6672": {
+   "name_en": "Kraken Slayer",
+   "name_de": "Krakenbezwinger",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "6690",
+    "3051",
+    "1043"
+   ],
+   "tags": [
+    "ad",
+    "attack_speed",
+    "on_hit"
+   ]
+  },
+  "6673": {
+   "name_en": "Immortal Shieldbow",
+   "name_de": "Schildbogen der Unsterblichkeit",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1037",
+    "6670"
+   ],
+   "tags": [
+    "ad",
+    "crit"
+   ]
+  },
+  "6675": {
+   "name_en": "Navori Flickerblade",
+   "name_de": "Flimmerklinge der Navori",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "1042",
+    "3086",
+    "1042"
+   ],
+   "tags": [
+    "attack_speed",
+    "crit"
+   ]
+  },
+  "6676": {
+   "name_en": "The Collector",
+   "name_de": "Der Sammler",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "1037",
+    "3134",
+    "1018"
+   ],
+   "tags": [
+    "ad",
+    "crit",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "6690": {
+   "name_en": "Rectrix",
+   "name_de": "Rektrix",
+   "gold": 775,
+   "class": "epic",
+   "from": [
+    "1036"
+   ],
+   "tags": [
+    "ad"
+   ]
+  },
+  "6692": {
+   "name_en": "Eclipse",
+   "name_de": "Eklipse",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3133",
+    "1037",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste"
+   ]
+  },
+  "6694": {
+   "name_en": "Serylda's Grudge",
+   "name_de": "Seryldas Bitterkeit",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "3133",
+    "3035"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "armor_pen_pct"
+   ]
+  },
+  "6695": {
+   "name_en": "Serpent's Fang",
+   "name_de": "Giftzahn der Schlange",
+   "gold": 2500,
+   "class": "legendary",
+   "from": [
+    "3134",
+    "1037"
+   ],
+   "tags": [
+    "ad",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "6696": {
+   "name_en": "Axiom Arc",
+   "name_de": "Axiombogen",
+   "gold": 2750,
+   "class": "legendary",
+   "from": [
+    "2020",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "6697": {
+   "name_en": "Hubris",
+   "name_de": "Überheblichkeit",
+   "gold": 2800,
+   "class": "legendary",
+   "from": [
+    "3134",
+    "3133"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "6698": {
+   "name_en": "Profane Hydra",
+   "name_de": "Gottlose Hydra",
+   "gold": 2850,
+   "class": "legendary",
+   "from": [
+    "3077",
+    "2020"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "lethality"
+   ]
+  },
+  "6699": {
+   "name_en": "Voltaic Cyclosword",
+   "name_de": "Voltaisches Zykloschwert",
+   "gold": 3000,
+   "class": "legendary",
+   "from": [
+    "2020",
+    "1036",
+    "1036"
+   ],
+   "tags": [
+    "ad",
+    "ability_haste",
+    "armor_pen",
+    "lethality",
+    "hp_pct_damage"
+   ]
+  },
+  "8010": {
+   "name_en": "Bloodletter's Curse",
+   "name_de": "Fluch des Aderlassers",
+   "gold": 2900,
+   "class": "legendary",
+   "from": [
+    "3147",
+    "3108"
+   ],
+   "tags": [
+    "ap",
+    "hp",
+    "magic_pen",
+    "mr_shred"
+   ]
+  },
+  "8020": {
+   "name_en": "Abyssal Mask",
+   "name_de": "Höllenmaske",
+   "gold": 2650,
+   "class": "legendary",
+   "from": [
+    "3067",
+    "1057"
+   ],
+   "tags": [
+    "hp",
+    "mr",
+    "ability_haste"
+   ]
+  }
+ }
+}
