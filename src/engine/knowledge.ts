@@ -4,7 +4,7 @@ import enemiesJson from '../../knowledge/enemies.json'
 import rulesJson from '../../knowledge/rules.json'
 import meaningJson from '../../knowledge/item-meaning.json'
 
-export type Me = 'annie' | 'amumu'
+export type Me = 'annie' | 'amumu' | 'ahri' | 'qiyana' | 'ezreal' | 'yunara' | 'kaisa' | 'caitlyn'
 export type Role = 'top' | 'jungle' | 'middle' | 'bottom' | 'support'
 export const ROLES: Role[] = ['top', 'jungle', 'middle', 'bottom', 'support']
 export type Archetype = 'assassin' | 'tank' | 'bruiser' | 'mage' | 'crit_adc' | 'marksman' | 'enchanter'
@@ -81,6 +81,8 @@ export interface Profile {
   fitAnyTag: string[]
   fitNoneTag: string[]
   fitReason_de: string
+  /** Counter-build variant enemies may follow against this champion (enemies.json). */
+  enemyVariant: string
   source: string
   confidence: Confidence
 }
@@ -105,6 +107,6 @@ export function componentsOf(id: string): string[] {
 
 /** What an enemy's item means for me, and whether it is an alarm signal. */
 export function itemMeaning(me: Me, id: string): { alarm: boolean; text: string } {
-  const hit = (meaningJson[me] as { tag: string; alarm: boolean; text_de: string }[]).find((m) => hasTag(id, m.tag))
+  const hit = (meaningJson[me as keyof typeof meaningJson] as { tag: string; alarm: boolean; text_de: string }[]).find((m) => hasTag(id, m.tag))
   return hit ? { alarm: hit.alarm, text: hit.text_de } : { alarm: false, text: 'Kein direkter Einfluss auf deine Itemwahl.' }
 }

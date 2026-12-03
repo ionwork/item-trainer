@@ -1,83 +1,101 @@
-import { useEffect, useState } from 'react'
-import { championSplash } from '../data/ddragon'
-import { CONCEPTS, PROFILES, type Me } from '../engine/knowledge'
+import type { ReactNode } from 'react'
+import { CHAMPIONS, CONCEPTS, PROFILES, type Me } from '../engine/knowledge'
+import { PLAYERS, type Player } from '../engine/players'
 import { loadStats, topConcepts } from '../engine/progress'
-import { Button, ROLE_LABEL } from './common'
+import { ARCHETYPE_LABEL, ChampIcon, ItemIcon, ROLE_LABEL } from './common'
 
-const CHOICES: Me[] = ['annie', 'amumu']
+/** One row of the selection list: round icon, bold name, muted sub line, extra content on the right. */
+function Row({ icon, title, sub, right, onClick }: { icon: ReactNode; title: string; sub: string; right?: ReactNode; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="flex w-full items-center gap-4 px-4 py-3 text-left transition hover:bg-surface-2 focus-visible:bg-surface-2">
+      <span className="shrink-0">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-semibold">{title}</span>
+        <span className="block truncate text-sm text-muted">{sub}</span>
+      </span>
+      {right}
+    </button>
+  )
+}
 
-export function StartScreen({ onRolled }: { onRolled: (me: Me) => void }) {
-  const [rolling, setRolling] = useState(false)
-  const [shown, setShown] = useState<Me | null>(null)
-  const [result, setResult] = useState<Me | null>(null)
-  const weak = topConcepts(Object.entries(loadStats()).flatMap(([c, n]) => Array<string>(n).fill(c)))
+const List = ({ children }: { children: ReactNode }) => (
+  <div className="w-full divide-y divide-line/60 overflow-hidden rounded-[var(--radius-outer)] bg-surface">{children}</div>
+)
 
-  useEffect(() => {
-    if (!rolling) return
-    const final: Me = Math.random() < 0.5 ? 'annie' : 'amumu'
-    let i = 0
-    const tick = setInterval(() => setShown(CHOICES[i++ % 2] as Me), 110)
-    const stop = setTimeout(() => {
-      clearInterval(tick)
-      setShown(final)
-      setResult(final)
-      setRolling(false)
-    }, 1400)
-    return () => {
-      clearInterval(tick)
-      clearTimeout(stop)
-    }
-  }, [rolling])
+const Initial = ({ name }: { name: string }) => (
+  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg font-bold text-accent">{name[0]}</span>
+)
+
+export function PlayerScreen({ onPick }: { onPick: (p: Player) => void }) {
+  return (
+    <div className="mx-auto flex max-w-xl flex-col gap-6 py-6 sm:py-10">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Wer bist du?</h1>
+        <p className="mt-2 text-muted">Jeder Spieler übt seine eigenen Champions. Deine Fehler werden getrennt gespeichert.</p>
+      </div>
+      <List>
+        {PLAYERS.map((p) => (
+          <Row
+            key={p.id}
+            icon={<Initial name={p.name} />}
+            title={p.name}
+            sub={p.champions.map((c) => PROFILES[c].name_de).join(' · ')}
+            right={
+              <span className="hidden gap-1 sm:flex">
+                {p.champions.map((c) => (
+                  <ChampIcon key={c} id={PROFILES[c].championId} size={28} round />
+                ))}
+              </span>
+            }
+            onClick={() => onPick(p)}
+          />
+        ))}
+      </List>
+    </div>
+  )
+}
+
+export function ChampionScreen({ player, onPick, onBack }: { player: Player; onPick: (me: Me) => void; onBack: () => void }) {
+  const weak = topConcepts(Object.entries(loadStats(player.id)).flatMap(([c, n]) => Array<string>(n).fill(c)))
+  const random = () => onPick(player.champions[Math.floor(Math.random() * player.champions.length)] as Me)
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 py-10 text-center">
+    <div className="mx-auto flex max-w-xl flex-col gap-6 py-6 sm:py-10">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight">Welches Item kaufst du jetzt?</h1>
-        <p className="mt-3 text-muted">
-          Du spielst Annie Mid oder Amumu Jungle. Lies den Draft, plane deine Items und reagiere an fünf Checkpoints auf die Builds der Gegner.
-        </p>
+        <button type="button" onClick={onBack} className="text-sm text-muted hover:text-text">
+          ← Spieler wechseln
+        </button>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{player.name}, welchen Champion spielst du?</h1>
+        <p className="mt-2 text-muted">Lies den Draft, plane deine Items und reagiere an fünf Checkpoints auf die Builds der Gegner.</p>
       </div>
-
-      <div className="flex gap-6">
-        {CHOICES.map((me) => {
-          const p = PROFILES[me]
-          const active = shown === me
+      <List>
+        <Row
+          icon={<Initial name="?" />}
+          title="Zufällig"
+          sub={`Einer von ${player.champions.length} Champions`}
+          onClick={random}
+        />
+        {player.champions.map((c) => {
+          const p = PROFILES[c]
           return (
-            <figure
-              key={me}
-              className={`w-44 overflow-hidden rounded-[var(--radius-outer)] bg-surface p-2 transition ${
-                active ? 'ring-2 ring-accent' : shown ? 'opacity-40' : ''
-              }`}
-            >
-              <img src={championSplash(p.championId)} alt={p.name_de} className="aspect-[308/560] w-full rounded-[var(--radius-inner)] object-cover" />
-              <figcaption className="py-2 font-semibold">
-                {p.name_de} <span className="font-normal text-muted">{ROLE_LABEL[p.role]}</span>
-              </figcaption>
-            </figure>
+            <Row
+              key={c}
+              icon={<ChampIcon id={p.championId} size={44} round />}
+              title={p.name_de}
+              sub={`${ROLE_LABEL[p.role]} · ${ARCHETYPE_LABEL[CHAMPIONS[p.championId]?.roles[p.role]?.archetype ?? ''] ?? ''}`}
+              right={
+                <span className="flex gap-1">
+                  {p.core.map((id) => (
+                    <ItemIcon key={id} id={id} size={28} />
+                  ))}
+                </span>
+              }
+              onClick={() => onPick(c)}
+            />
           )
         })}
-      </div>
-
-      {result ? (
-        <div className="flex animate-rise flex-col items-center gap-4">
-          <p className="text-lg">
-            Du spielst <strong>{PROFILES[result].name_de}</strong> {ROLE_LABEL[PROFILES[result].role]}.
-          </p>
-          <Button variant="primary" onClick={() => onRolled(result)}>
-            Zum Draft
-          </Button>
-        </div>
-      ) : (
-        <Button variant="primary" className="px-12 text-lg" disabled={rolling} onClick={() => setRolling(true)}>
-          {rolling ? 'Würfle Rolle …' : 'Play'}
-        </Button>
-      )}
-
-      {weak.length > 0 && (
-        <p className="text-sm text-muted">
-          Diese Runde übt öfter: {weak.map(([c]) => CONCEPTS[c] ?? c).join(', ')}
-        </p>
-      )}
+      </List>
+      {weak.length > 0 && <p className="text-sm text-muted">Diese Runde übt öfter: {weak.map(([c]) => CONCEPTS[c] ?? c).join(', ')}</p>}
     </div>
   )
 }

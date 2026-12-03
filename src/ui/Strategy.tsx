@@ -41,7 +41,7 @@ export function StrategyScreen({ draft, onDone }: { draft: Draft; onDone: (f: St
     <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_18rem]">
       <div className="flex flex-col gap-6">
         <div>
-          <h1 className="text-3xl font-bold">Strategie: Plane Fokus, Start und Core</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Strategie: Plane Fokus, Start und Core</h1>
           <p className="mt-1 text-muted">Wähle, worauf du achten musst. Danach legst du Start-Items und die Reihenfolge deiner ersten drei Items fest.</p>
         </div>
 

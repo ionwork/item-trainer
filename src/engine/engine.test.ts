@@ -140,7 +140,7 @@ describe('Draft und Simulation', () => {
   })
 
   it('Draft: gleicher Seed gleicher Draft, 5 Gegner, 4 Mitspieler, kein Champion doppelt', () => {
-    for (const me of ['annie', 'amumu'] as const) {
+    for (const me of Object.keys(PROFILES) as Me[]) {
       const d1 = generateDraft(me, 7), d2 = generateDraft(me, 7)
       expect(d1.enemies.map((s) => s.champ.id)).toEqual(d2.enemies.map((s) => s.champ.id))
       expect(d1.enemies).toHaveLength(5)
@@ -149,7 +149,7 @@ describe('Draft und Simulation', () => {
       expect(new Set(ids).size).toBe(9)
       expect(ids).not.toContain(PROFILES[me].championId)
       expect(d1.allies.map((s) => s.role)).not.toContain(PROFILES[me].role)
-      for (const s of d1.enemies) expect(s.variant).not.toBe(me === 'annie' ? 'vs_amumu' : 'vs_annie')
+      for (const s of d1.enemies) expect(['standard', 'tank', PROFILES[me].enemyVariant]).toContain(s.variant)
     }
   })
 
@@ -192,5 +192,84 @@ describe('Fehler-Wiederholung', () => {
     expect(w(CHAMPIONS.Zed!, 'middle')).toBeGreaterThan(1)
     expect(w(CHAMPIONS.Soraka!, 'support')).toBe(1)
     expect(topConcepts(['a', 'b', 'a', 'c', 'a', 'b'])).toEqual([['a', 3], ['b', 2], ['c', 1]])
+  })
+})
+
+describe('Justin und Fadi: neue Champions', () => {
+  const quietTeam: [string, Role, string[]][] = [
+    ['Garen', 'top', []], ['Viego', 'jungle', []], ['Orianna', 'middle', []], ['Jinx', 'bottom', []], ['Lulu', 'support', []],
+  ]
+
+  it("Caitlyn gegen 3 Armor-Items → Lord Dominik's optimal, Bloodthirster falsch", () => {
+    const ctx: Context = {
+      me: 'caitlyn',
+      enemies: enemies('caitlyn', [
+        ['Malphite', 'top', ['3075']], ['Sejuani', 'jungle', ['3143']], ['Orianna', 'middle', []], ['Jinx', 'bottom', []], ['Braum', 'support', ['3110']],
+      ]),
+      myItems: ['6676', '3031'],
+    }
+    expect(evaluate('3036', ctx).tier).toBe('optimal')
+    const bt = evaluate('3072', ctx)
+    expect(bt.tier).toBe('falsch')
+    expect(bt.betterItem).toBe('3036')
+    expect(bt.reason).toMatch(/Malphite \(Thornmail\)/)
+  })
+
+  it("Kai'Sa gegen 2 Assassinen → Zhonya's", () => {
+    const ctx: Context = {
+      me: 'kaisa',
+      enemies: enemies('kaisa', [['Garen', 'top', []], ['Khazix', 'jungle', []], ['Zed', 'middle', []], ['Jinx', 'bottom', []], ['Lulu', 'support', []]]),
+      myItems: ['6672', '3124'],
+    }
+    expect(recommendations(ctx)[0]).toBe(ID.zhonya)
+    expect(evaluate(ID.zhonya, ctx).tier).toBe('optimal')
+  })
+
+  it('Ahri gegen Darius + Soraka → Antiheal', () => {
+    const team: [string, Role, string[]][] = [
+      ['Darius', 'top', []], ['Sejuani', 'jungle', []], ['Orianna', 'middle', []], ['Caitlyn', 'bottom', []], ['Soraka', 'support', []],
+    ]
+    const ctx: Context = { me: 'ahri', enemies: enemies('ahri', team), myItems: ['2503'] }
+    expect([ID.oblivionOrb, ID.morello]).toContain(recommendations(ctx)[0])
+  })
+
+  it("Qiyana gegen einen Enchanter → Serpent's Fang", () => {
+    const ctx: Context = { me: 'qiyana', enemies: enemies('qiyana', quietTeam), myItems: ['6699', '3158'] }
+    expect(evaluate('6695', ctx).ruleId).toBe('qiyana-anti-shield')
+  })
+
+  it('Fit: Caitlyn mit Rabadon ist falsch, Ezreal mit Frozen Heart (Build-Option) nicht', () => {
+    const cait: Context = { me: 'caitlyn', enemies: enemies('caitlyn', quietTeam), myItems: [] }
+    expect(evaluate(ID.rabadon, cait).concept).toBe('fit')
+    const ez: Context = { me: 'ezreal', enemies: enemies('ezreal', quietTeam), myItems: ['3078', '3004', '3008'] }
+    expect(evaluate('3110', ez).concept).not.toBe('fit')
+  })
+
+  it('jede Runde läuft für alle Champions: jede Bewertung hat Begründung und gültiges Ersatz-Item', () => {
+    for (const me of Object.keys(PROFILES) as Me[]) {
+      const p = PROFILES[me]
+      for (let seed = 1; seed <= 15; seed++) {
+        const draft = generateDraft(me, seed)
+        const mine: string[] = []
+        for (let cp = 0; cp < 5; cp++) {
+          const ctx: Context = { me, enemies: enemiesAt(draft, cp), myItems: mine }
+          for (const id of [...p.core, ...p.options]) {
+            const v = evaluate(id, ctx)
+            expect(v.reason.length, `${me} ${id}`).toBeGreaterThan(20)
+            if (v.tier !== 'optimal') expect(ITEMS[v.betterItem ?? ''], `${me} ${seed} ${id}`).toBeDefined()
+          }
+          mine.push(recommendations(ctx)[0] ?? '')
+        }
+      }
+    }
+  })
+
+  it('Matchups und Item-Bedeutung gibt es für jeden Champion', async () => {
+    const { MATCHUPS, THREAT, itemMeaning } = await import('./knowledge')
+    for (const me of Object.keys(PROFILES) as Me[]) {
+      expect(MATCHUPS[me]?.hard.length, me).toBeGreaterThan(0)
+      expect(THREAT[me]?.assassin, me).toBeDefined()
+      expect(itemMeaning(me, '3075').text, me).not.toMatch(/Kein direkter/)
+    }
   })
 })

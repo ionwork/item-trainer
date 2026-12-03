@@ -1,22 +1,23 @@
 import { RULES, hasTag, type Champion, type Me, type Role, type Trigger } from './knowledge'
 
-/** Mistake counts per concept, kept across rounds. */
+/** Mistake counts per concept, kept across rounds, one set per player. */
 export type Stats = Record<string, number>
-const KEY = 'item-trainer-mistakes-v1'
+// Robert's stats predate the player menu and keep the original key.
+const keyFor = (player: string) => (player === 'robert' ? 'item-trainer-mistakes-v1' : `item-trainer-mistakes-v1-${player}`)
 
-export function loadStats(): Stats {
+export function loadStats(player: string): Stats {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? '{}') as Stats
+    return JSON.parse(localStorage.getItem(keyFor(player)) ?? '{}') as Stats
   } catch {
     return {}
   }
 }
 
-export function saveMistakes(concepts: string[]): Stats {
-  const stats = loadStats()
+export function saveMistakes(player: string, concepts: string[]): Stats {
+  const stats = loadStats(player)
   for (const c of concepts) stats[c] = (stats[c] ?? 0) + 1
   try {
-    localStorage.setItem(KEY, JSON.stringify(stats))
+    localStorage.setItem(keyFor(player), JSON.stringify(stats))
   } catch {
     // Storage blocked: the round still works, only repetition is lost.
   }

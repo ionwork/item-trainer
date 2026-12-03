@@ -3,10 +3,11 @@ import { loadDDragon, type DDData } from './data/ddragon'
 import { DATA_PATCH, type Me } from './engine/knowledge'
 import { generateDraft, type Draft } from './engine/draft'
 import { loadStats, weightFor } from './engine/progress'
+import { loadPlayer, savePlayer, type Player } from './engine/players'
 import type { StrategyFeedback } from './engine/strategy'
 import type { Verdict } from './engine/evaluate'
 import { Button, DDContext } from './ui/common'
-import { StartScreen } from './ui/Start'
+import { ChampionScreen, PlayerScreen } from './ui/Start'
 import { DraftScreen } from './ui/Draft'
 import { StrategyScreen } from './ui/Strategy'
 import { SimScreen } from './ui/Sim'
@@ -19,12 +20,13 @@ export interface Pick {
 }
 
 export interface Run {
+  player: string
   draft: Draft
   strategy?: StrategyFeedback
   picks: Pick[]
 }
 
-type Phase = 'start' | 'draft' | 'strategy' | 'sim' | 'end'
+type Phase = 'menu' | 'draft' | 'strategy' | 'sim' | 'end'
 
 /** Data Dragon 16.23.1 → in-game patch 26.23. */
 const gamePatch = (v: string) => {
@@ -35,7 +37,8 @@ const gamePatch = (v: string) => {
 export default function App() {
   const [dd, setDD] = useState<DDData | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [phase, setPhase] = useState<Phase>('start')
+  const [phase, setPhase] = useState<Phase>('menu')
+  const [player, setPlayer] = useState<Player | null>(loadPlayer)
   const [run, setRun] = useState<Run | null>(null)
 
   const load = () => {
@@ -44,9 +47,14 @@ export default function App() {
   }
   useEffect(load, [])
 
-  const startRun = (me: Me) => {
+  const pickPlayer = (p: Player | null) => {
+    savePlayer(p)
+    setPlayer(p)
+  }
+
+  const startRun = (p: Player, me: Me) => {
     const seed = Math.floor(Math.random() * 2 ** 31)
-    setRun({ draft: generateDraft(me, seed, weightFor(me, loadStats())), picks: [] })
+    setRun({ player: p.id, draft: generateDraft(me, seed, weightFor(me, loadStats(p.id))), picks: [] })
     setPhase('draft')
   }
 
@@ -69,7 +77,9 @@ export default function App() {
         <p className="mt-4 text-muted">Lade Items und Champions von Data Dragon …</p>
       </div>
     )
-  else if (phase === 'start' || !run) body = <StartScreen onRolled={startRun} />
+  else if (!player) body = <PlayerScreen onPick={pickPlayer} />
+  else if (phase === 'menu' || !run)
+    body = <ChampionScreen player={player} onPick={(me) => startRun(player, me)} onBack={() => pickPlayer(null)} />
   else if (phase === 'draft') body = <DraftScreen draft={run.draft} onNext={() => setPhase('strategy')} />
   else if (phase === 'strategy')
     body = (
@@ -91,13 +101,15 @@ export default function App() {
         }}
       />
     )
-  else body = <EndScreen run={run} onAgain={() => setPhase('start')} />
+  else body = <EndScreen run={run} onAgain={() => setPhase('menu')} />
 
   return (
     <DDContext.Provider value={dd}>
       <div className="flex min-h-dvh flex-col">
-        <header className="flex items-center justify-between px-6 py-4">
-          <span className="font-semibold">Item-Trainer</span>
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-4 sm:px-6">
+          <button type="button" className="font-semibold" onClick={() => setPhase('menu')}>
+            Item-Trainer
+          </button>
           {dd && (
             <span className="text-sm text-muted">
               Patch <span className="num">{gamePatch(dd.version)}</span> · Data Dragon <span className="num">{dd.version}</span>
@@ -109,8 +121,8 @@ export default function App() {
             </span>
           )}
         </header>
-        <main className="flex-1 px-6 pb-10">{body}</main>
-        <footer className="px-6 py-6 text-xs leading-relaxed text-muted">
+        <main className="flex-1 px-4 pb-10 sm:px-6">{body}</main>
+        <footer className="px-4 py-6 sm:px-6 text-xs leading-relaxed text-muted">
           Item-Trainer is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in
           producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot
           Games, Inc. Nicht-kommerzielles Fanprojekt. Daten: Riot Data Dragon, Builds: lolalytics.com.

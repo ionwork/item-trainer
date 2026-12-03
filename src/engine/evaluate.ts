@@ -116,6 +116,8 @@ export function activeRules(ctx: Context, opts: { ignoreFromItem?: boolean } = {
 
 const fits = (me: Me, id: string) =>
   ITEMS[id]?.class.startsWith('boots') ||
+  PROFILES[me].core.includes(id) ||
+  PROFILES[me].options.includes(id) ||
   (PROFILES[me].fitAnyTag.some((t) => hasTag(id, t)) && !PROFILES[me].fitNoneTag.some((t) => hasTag(id, t)))
 
 /** Standard build as a rule: next core item, then the options. Any fitting legendary is acceptable. */

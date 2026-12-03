@@ -6,6 +6,7 @@ import type { Draft } from './draft'
 export const FOCUS_TAGS = [
   'antiheal', 'magic_pen', 'anti_tank', 'anti_burst', 'spellshield', 'full_ap', 'tenacity',
   'armor', 'mr', 'mixed', 'anti_crit', 'anti_attack', 'hp_vs_resist', 'utility',
+  'armor_pen', 'anti_shield', 'lethality',
 ] as const
 
 export interface ConceptFeedback {

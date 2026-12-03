@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { championSplash } from '../data/ddragon'
+import { championIcon, championSplash } from '../data/ddragon'
 import { MATCHUPS, PROFILES, ROLES, THREAT, itemName, type Me } from '../engine/knowledge'
 import type { Draft, Slot } from '../engine/draft'
 import { ARCHETYPE_LABEL, Button, ConfidenceNote, DAMAGE_LABEL, ROLE_LABEL, useDD } from './common'
@@ -17,20 +17,21 @@ function Card({ slot, me, active, onSelect }: { slot: Slot; me?: boolean; active
   const name = dd.champions[slot.champ.id]?.name_de ?? slot.champ.name_en
   const content = (
     <>
-      <img src={championSplash(slot.champ.id)} alt="" className="aspect-[308/400] w-full rounded-[var(--radius-inner)] object-cover object-top" />
-      <span className="mt-2 block truncate font-semibold">{me ? 'Du' : name}</span>
-      <span className="block text-sm text-muted">{me ? `${name} · ${ROLE_LABEL[slot.role]}` : ROLE_LABEL[slot.role]}</span>
+      <img src={championSplash(slot.champ.id)} alt="" className="hidden aspect-[308/400] w-full rounded-[var(--radius-inner)] object-cover object-top sm:block" />
+      <img src={championIcon(dd.version, slot.champ.id)} alt="" className="aspect-square w-full rounded-[var(--radius-inner)] sm:hidden" />
+      <span className="mt-1.5 block truncate text-xs font-semibold sm:mt-2 sm:text-base">{me ? 'Du' : name}</span>
+      <span className="block truncate text-xs text-muted sm:text-sm">{me ? `${name} · ${ROLE_LABEL[slot.role]}` : ROLE_LABEL[slot.role]}</span>
     </>
   )
   const ring = me ? 'ring-2 ring-accent' : active ? 'ring-2 ring-text' : ''
-  if (!onSelect) return <div className={`rounded-[var(--radius-outer)] bg-surface p-2 text-center ${ring}`}>{content}</div>
+  if (!onSelect) return <div className={`rounded-[var(--radius-outer)] bg-surface p-1.5 text-center sm:p-2 ${ring}`}>{content}</div>
   return (
     <button
       type="button"
       onClick={onSelect}
       onMouseEnter={onSelect}
       onFocus={onSelect}
-      className={`rounded-[var(--radius-outer)] bg-surface p-2 text-center transition hover:bg-surface-2 ${ring}`}
+      className={`rounded-[var(--radius-outer)] bg-surface p-1.5 text-center transition sm:p-2 hover:bg-surface-2 ${ring}`}
     >
       {content}
     </button>
@@ -59,7 +60,7 @@ export function EnemyInfo({ me, slot }: { me: Me; slot: Slot }) {
         <h3 className="text-xl font-semibold">
           {dd.champions[champ.id]?.name_de ?? champ.name_en} <span className="font-normal text-muted">{ROLE_LABEL[slot.role]}</span>
         </h3>
-        <dl className="mt-3 grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2 text-sm">
+        <dl className="mt-3 grid grid-cols-[6.5rem_1fr] sm:grid-cols-[8rem_1fr] gap-x-4 gap-y-2 text-sm">
           {rows.map(([k, v, kit]) => (
             <div key={k} className="contents">
               <dt className="text-muted">{k}</dt>
@@ -107,7 +108,7 @@ export function DraftScreen({ draft, onNext }: { draft: Draft; onNext: () => voi
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Draft: Wer steht dir gegenüber?</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Draft: Wer steht dir gegenüber?</h1>
           <p className="mt-1 text-muted">Fahre über die Gegner. Präge dir Schadenstyp, Heilung und Bedrohung ein: Danach planst du deine Items.</p>
         </div>
         <Button variant="primary" onClick={onNext}>
@@ -117,7 +118,7 @@ export function DraftScreen({ draft, onNext }: { draft: Draft; onNext: () => voi
 
       <div>
         <h2 className="mb-2 text-sm text-muted">Dein Team</h2>
-        <div className="grid grid-cols-5 gap-3">
+        <div className="grid grid-cols-5 gap-1.5 sm:gap-3">
           {myTeam.map((s) => (
             <Card key={s.role} slot={s} me={s === mySlot} />
           ))}
@@ -126,7 +127,7 @@ export function DraftScreen({ draft, onNext }: { draft: Draft; onNext: () => voi
 
       <div>
         <h2 className="mb-2 text-sm text-muted">Gegnerteam</h2>
-        <div className="grid grid-cols-5 gap-3">
+        <div className="grid grid-cols-5 gap-1.5 sm:gap-3">
           {draft.enemies.map((s, i) => (
             <Card key={s.role} slot={s} active={i === selected} onSelect={() => setSelected(i)} />
           ))}
@@ -134,7 +135,7 @@ export function DraftScreen({ draft, onNext }: { draft: Draft; onNext: () => voi
       </div>
 
       {enemy && (
-        <section className="rounded-[var(--radius-outer)] bg-surface p-6" aria-live="polite">
+        <section className="rounded-[var(--radius-outer)] bg-surface p-4 sm:p-6" aria-live="polite">
           <EnemyInfo me={me} slot={enemy} />
         </section>
       )}

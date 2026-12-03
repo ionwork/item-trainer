@@ -67,7 +67,7 @@ export function EndScreen({ run, onAgain }: { run: Run; onAgain: () => void }) {
   useEffect(() => {
     if (saved.current) return
     saved.current = true
-    saveMistakes(wrongConcepts)
+    saveMistakes(run.player, wrongConcepts)
   }, [wrongConcepts])
   const pct = max ? Math.round((score / max) * 100) : 0
 
@@ -75,7 +75,7 @@ export function EndScreen({ run, onAgain }: { run: Run; onAgain: () => void }) {
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Auswertung: {PROFILES[run.draft.me].name_de}</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Auswertung: {PROFILES[run.draft.me].name_de}</h1>
           <p className="mt-1 text-muted">
             <span className="num text-4xl font-bold text-text">{score}</span>
             <span className="num"> / {max}</span> Punkte · <span className="num">{pct}</span> %

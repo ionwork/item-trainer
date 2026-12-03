@@ -17,10 +17,10 @@ export interface Draft {
   enemies: Slot[]
 }
 
-/** Variant weights: standard twice as likely; the counter-variant against the other champion never shows up. */
+/** Variant weights: standard twice as likely; only the counter-variant against my champion shows up. */
 function variantWeight(name: string, me: Me) {
   if (name === 'standard') return 2
-  if (name.startsWith('vs_')) return name === `vs_${me}` ? 1.5 : 0
+  if (name.startsWith('vs_')) return name === PROFILES[me].enemyVariant ? 1.5 : 0
   return 1
 }
 

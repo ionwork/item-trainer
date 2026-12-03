@@ -66,8 +66,10 @@ function damage(arch, info, ids) {
 // Variant = core first, then the preferred items from this champion's own lolalytics list, then the rest.
 const VARIANT_PREFS = {
   tank: ['armor', 'mr'],
-  vs_annie: ['mr', 'spellshield', 'stasis', 'cleanse', 'magic_shield'],
-  vs_amumu: ['antiheal', 'armor_pen_pct', 'hp_pct_damage', 'true_damage', 'mr_shred', 'magic_pen_pct', 'armor_shred'],
+  // Counter-builds, chosen per player profile (rules.json profiles.*.enemyVariant).
+  vs_ap: ['mr', 'spellshield', 'stasis', 'cleanse', 'magic_shield'],
+  vs_tank: ['antiheal', 'armor_pen_pct', 'hp_pct_damage', 'true_damage', 'mr_shred', 'magic_pen_pct', 'armor_shred'],
+  vs_ad: ['armor', 'anti_crit', 'anti_attack', 'stasis'],
 }
 
 const champions = {}

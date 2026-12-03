@@ -66,7 +66,7 @@ export function ItemIcon({
   )
 }
 
-export function ChampIcon({ id, size = 40 }: { id: string; size?: number }) {
+export function ChampIcon({ id, size = 40, round }: { id: string; size?: number; round?: boolean }) {
   const dd = useDD()
   return (
     <img
@@ -74,7 +74,7 @@ export function ChampIcon({ id, size = 40 }: { id: string; size?: number }) {
       alt={dd.champions[id]?.name_de ?? id}
       width={size}
       height={size}
-      className="block rounded-[var(--radius-inner)]"
+      className={`block ${round ? 'rounded-full' : 'rounded-[var(--radius-inner)]'}`}
     />
   )
 }

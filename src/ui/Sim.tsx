@@ -94,13 +94,13 @@ export function SimScreen({ draft, onDone }: { draft: Draft; onDone: (picks: Pic
   }
 
   const row = (champ: string, label: string, sub: string, items: string[], enemy: boolean, key: string) => (
-    <div key={key} className="flex items-center gap-4 py-2">
-      <ChampIcon id={champ} size={44} />
-      <div className="w-36 min-w-0">
+    <div key={key} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2">
+      <ChampIcon id={champ} size={44} round />
+      <div className="min-w-0 flex-1 sm:w-36 sm:flex-none">
         <div className="truncate font-semibold">{label}</div>
-        <div className="text-sm text-muted">{sub}</div>
+        <div className="truncate text-sm text-muted">{sub}</div>
       </div>
-      <div className="flex gap-1.5">
+      <div className="order-last flex w-full gap-1.5 sm:order-none sm:w-auto">
         {Array.from({ length: 6 }, (_, i) => {
           const id = items[i] ?? null
           const sel = focus?.kind === 'enemy' && focus.champ === champ && focus.item === id
@@ -126,7 +126,7 @@ export function SimScreen({ draft, onDone }: { draft: Draft; onDone: (picks: Pic
     <div className="mx-auto flex max-w-6xl flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">
+          <h1 className="text-2xl font-bold sm:text-3xl">
             Minute <span className="num">{minute}</span>: Was kaufst du?
           </h1>
           <p className="mt-1 text-muted">
@@ -137,7 +137,7 @@ export function SimScreen({ draft, onDone }: { draft: Draft; onDone: (picks: Pic
         </div>
       </div>
 
-      <Panel className="p-6">
+      <Panel className="sm:p-6">
         <h2 className="text-sm text-muted">Scoreboard</h2>
         <div className="mt-2">
           {row(PROFILES[me].championId, 'Du', `${PROFILES[me].name_de} · ${ROLE_LABEL[draft.myRole]}`, shownMine, false, 'me')}
@@ -159,7 +159,7 @@ export function SimScreen({ draft, onDone }: { draft: Draft; onDone: (picks: Pic
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Item suchen (deutsch oder englisch)"
               aria-label="Item suchen"
-              className="min-w-56 flex-1 rounded-[var(--radius-inner)] bg-surface-2 px-3 py-2 text-sm outline-none placeholder:text-muted focus:ring-2 focus:ring-accent"
+              className="w-full min-w-0 flex-1 rounded-[var(--radius-inner)] sm:min-w-56 bg-surface-2 px-3 py-2 text-sm outline-none placeholder:text-muted focus:ring-2 focus:ring-accent"
             />
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
