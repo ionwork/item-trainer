@@ -10,6 +10,7 @@ export const PLAYERS: Player[] = [
   { id: 'robert', name: 'Robert', champions: ['annie', 'amumu'] },
   { id: 'justin', name: 'Justin', champions: ['ezreal', 'yunara', 'ahri', 'kaisa'] },
   { id: 'fadi', name: 'Fadi', champions: ['qiyana', 'caitlyn', 'ahri', 'kaisa'] },
+  { id: 'susi', name: 'Susi', champions: ['caitlyn', 'ezreal'] },
 ]
 
 const KEY = 'item-trainer-player'

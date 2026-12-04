@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from './common'
 
 // ponytail: client-side gate only. The hash is public in the bundle, so this keeps casual visitors out, not attackers.
-const HASH = '37a682f5f72194d1e8bf840305a05c404c45558408dcff00bb05d42b72f29959'
+const HASH = '005859a3d7e57b18e3d1382785d0e0346217cc1c4bb457c0112880020b227084'
 const KEY = 'item-trainer-unlocked'
 
 async function sha256(text: string) {

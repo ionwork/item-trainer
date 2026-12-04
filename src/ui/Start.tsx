@@ -110,7 +110,7 @@ export function PlayerScreen({ onPick }: { onPick: (p: Player) => void }) {
             <p className="mt-3 text-muted">Jeder Spieler übt seine eigenen Champions. Fehler werden getrennt gespeichert.</p>
           </div>
 
-          <div className="grid w-full gap-4 sm:grid-cols-3 sm:gap-5">
+          <div className="grid w-full gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {PLAYERS.map((p, i) => {
               const on = active === p
               const faded = chosen && chosen !== p
