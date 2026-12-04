@@ -10,6 +10,7 @@ import { Button, DDContext } from './ui/common'
 import { AO3, loadSusiStep, saveSusiStep, type SusiStep } from './engine/susi'
 import { SusiScreen } from './ui/Susi'
 import { Cafe } from './ui/Cafe'
+import { Simulation } from './ui/Simulation'
 import { ChampionScreen, Intro, PlayerScreen, wantsIntro } from './ui/Start'
 import { DraftScreen } from './ui/Draft'
 import { StrategyScreen } from './ui/Strategy'
@@ -47,6 +48,8 @@ export default function App() {
   const endIntro = useCallback(() => setIntro(false), [])
   const [run, setRun] = useState<Run | null>(null)
   const [cafe, setCafe] = useState(false)
+  const [secret, setSecret] = useState(false)
+  const closeSecret = useCallback(() => setSecret(false), [])
 
   const load = () => {
     setError(null)
@@ -127,7 +130,7 @@ export default function App() {
       />
     )
   else if (cafe) body = <Cafe />
-  else if (!player) body = <PlayerScreen onPick={pickPlayer} onCafe={() => setCafe(true)} />
+  else if (!player) body = <PlayerScreen onPick={pickPlayer} onCafe={() => setCafe(true)} onSecret={() => setSecret(true)} />
   else if (phase === 'menu' || !run)
     body = <ChampionScreen player={player} onPick={(me) => startRun(player, me)} />
   else if (phase === 'draft') body = <DraftScreen draft={run.draft} onNext={() => setPhase('strategy')} />
@@ -182,6 +185,7 @@ export default function App() {
             </span>
           )}
         </header>
+        {secret && <Simulation onExit={closeSecret} />}
         <main className="flex-1 px-4 pb-10 sm:px-6">{body}</main>
         <footer className="px-4 py-6 sm:px-6 text-xs leading-relaxed text-muted">
           Item-Trainer is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in

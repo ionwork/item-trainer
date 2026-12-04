@@ -167,3 +167,36 @@
   30% { opacity: 1; }
   100% { opacity: 0; transform: translate(36px, -70px) scale(1.2); }
 }
+
+/* Simulation: tilting, depth-layered, waving, rolling text and the speed banners. */
+@keyframes mx-tilt {
+  0% { transform: rotateX(16deg) rotateY(-14deg); }
+  100% { transform: rotateX(-12deg) rotateY(14deg); }
+}
+@keyframes mx-roll {
+  0%, 100% { transform: rotateZ(-7deg) scale(1); }
+  50% { transform: rotateZ(7deg) scale(1.06); }
+}
+@keyframes mx-depth {
+  0%, 100% { transform: translateZ(var(--z, 0px)); }
+  50% { transform: translateZ(calc(var(--z, 0px) * -1)); }
+}
+@keyframes mx-wave {
+  0%, 100% { transform: translateY(-0.14em); }
+  50% { transform: translateY(0.14em); }
+}
+@keyframes mx-cursor {
+  50% { opacity: 0; }
+}
+@keyframes mx-shake {
+  0%, 100% { transform: translate(0); }
+  25% { transform: translate(-7px, 2px); }
+  50% { transform: translate(6px, -3px); }
+  75% { transform: translate(-3px, -2px); }
+}
+@keyframes mx-banner {
+  0% { opacity: 0; letter-spacing: 1.2em; filter: blur(10px); }
+  20% { opacity: 1; letter-spacing: 0.5em; filter: none; }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.4); filter: blur(6px); letter-spacing: 0.7em; }
+}

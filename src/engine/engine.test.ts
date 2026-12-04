@@ -285,3 +285,45 @@ describe('Susi-Regler', () => {
     expect(compare(1.76, 1.75)).toBe(1)
   })
 })
+
+import { nextPhrase, PHRASES, pickFirst, press, ROUNDS, startState, tier, tierFor, wpm } from './typing'
+
+describe('Code-Simulation (Typeracer)', () => {
+  it('Tippen: richtige Taste rückt vor, falsche hält fest und bricht die Combo', () => {
+    let s = startState()
+    s = press('Grün', s, 'G').state
+    s = press('Grün', s, 'r').state
+    const miss = press('Grün', s, 'u')
+    expect(miss.hit).toBe(false)
+    expect(miss.state).toEqual({ pos: 2, errors: 1, combo: 0 })
+    const umlaut = press('Grün', miss.state, 'ü')
+    expect(umlaut.state.pos).toBe(3)
+    expect(press('Grün', umlaut.state, 'n').done).toBe(true)
+  })
+
+  it('jeder Schwierigkeitsgrad hat genug Sätze für eine Runde', () => {
+    for (const t of [0, 1, 2]) expect(PHRASES.filter((p) => tier(p) === t).length).toBeGreaterThanOrEqual(15)
+  })
+
+  it('Kette: nächster Satz beginnt mit einem Buchstaben des aktuellen, keine Wiederholung', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      let x = seed
+      const rand = () => ((x = (x * 16807) % 2147483647) / 2147483647)
+      let cur = pickFirst(rand)
+      const used = new Set([cur])
+      for (let level = 1; level < ROUNDS; level++) {
+        const { phrase, pivot } = nextPhrase(cur, used, level, rand)
+        expect(used.has(phrase)).toBe(false)
+        expect(cur[pivot]!.toLowerCase()).toBe(phrase[0]!.toLowerCase())
+        expect(tier(phrase)).toBe(tierFor(level))
+        used.add(phrase)
+        cur = phrase
+      }
+    }
+  })
+
+  it('WPM: 5 Zeichen = 1 Wort', () => {
+    expect(wpm(250, 60000)).toBe(50)
+    expect(wpm(10, 0)).toBe(0)
+  })
+})

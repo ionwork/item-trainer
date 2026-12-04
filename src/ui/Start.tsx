@@ -89,7 +89,7 @@ function Backdrop({ ids, active }: { ids: string[]; active: string | null }) {
 
 const splash = (id: string) => `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${id}_0.jpg`
 
-export function PlayerScreen({ onPick, onCafe }: { onPick: (p: Player) => void; onCafe: () => void }) {
+export function PlayerScreen({ onPick, onCafe, onSecret }: { onPick: (p: Player) => void; onCafe: () => void; onSecret: () => void }) {
   const [hover, setHover] = useState<Player | null>(null)
   const [goddess, setGoddess] = useState(false)
   const [chosen, setChosen] = useState<Player | null>(null)
@@ -171,6 +171,8 @@ export function PlayerScreen({ onPick, onCafe }: { onPick: (p: Player) => void; 
           </div>
           <AnnikaBlock onClick={() => setGoddess(true)} />
         </div>
+      {/* Hidden door: invisible, only the pointer cursor gives it away. */}
+      <button type="button" aria-label="Geheimer Zugang" onClick={onSecret} className="fixed bottom-0 right-0 z-40 h-20 w-20 cursor-pointer opacity-0" />
       {goddess && (
         <Goddess
           onClose={() => setGoddess(false)}
