@@ -1,22 +1,44 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { DODGE_CHANCE, DODGE_PRESSES, findTarget, MAX_HP, pickText, rank, WAVE_KILLS, wpm } from '../engine/typing'
+import { DODGE_CHANCE, DODGE_PRESSES, findTarget, MAX_HP, pickText, rank, runSpeed, WAVE_KILLS, wpm, zoneAt } from '../engine/typing'
 import { loadTrack, saveTrack } from './trackStore'
 
 const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ012345789Z:."=*+-<>|'
 const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]!
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
+/** Stable pseudo-random per world segment, so walls keep their look while they pass by. */
+const hash = (n: number) => {
+  let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b)
+  x ^= x >>> 13
+  x = Math.imul(x, 0xc2b2ae35)
+  return (x ^ (x >>> 16)) >>> 0
+}
 const GREEN = '#00ff66'
 const MONO = '"Courier New", Courier, ui-monospace, monospace'
+const KANA = '"MS Gothic", "Hiragino Kaku Gothic Pro", monospace'
 
 // World
 const FAR = 70
-const GROUND = 1.3
 const SPAWN_Z = 30
 const STOP_Z = 3.4
 const AGENT_H = 1.85
 const DODGE_MS = 1700
+const WALL_X = 2.4
+const ROOM_H = 3
+const SEG = 3
+const ROOM_EVERY = 15
+const DOOR = 0.85
+
+/** Zones in running order. ground: how far below the eye the floor is; roll: camera roll. */
+const ZONES = [
+  { name: 'STRASSE', ground: 1.3, roll: 0, walls: 0 },
+  { name: 'DURCHS GEBÄUDE', ground: 1.3, roll: 0, walls: 1 },
+  { name: 'HIMMEL · ALLES STEHT KOPF', ground: 12, roll: Math.PI, walls: 0 },
+  { name: 'DIE WAND IST DER BODEN', ground: 1.3, roll: -Math.PI / 2, walls: 0 },
+] as const
+const SKY = 2
 
 // ---------------------------------------------------------------------------------------------
 // Sprites: towers and agents are shapes filled with glyphs.
@@ -40,7 +62,7 @@ function makeFace() {
   c.width = FACE_W * CELL
   c.height = FACE_H * CELL
   const g = c.getContext('2d')!
-  g.font = `${CELL - 1}px "MS Gothic", monospace`
+  g.font = `${CELL - 1}px ${KANA}`
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   for (let y = 0; y < FACE_H; y++) for (let x = 0; x < FACE_W; x++) paintCell(g, x, y)
@@ -89,7 +111,7 @@ function makeAgent(frame: number) {
   g.fillStyle = '#004d1c'
   g.fillRect(0, 0, SPR_W, SPR_H)
   g.globalCompositeOperation = 'source-atop'
-  g.font = '7px "MS Gothic", monospace'
+  g.font = `7px ${KANA}`
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   for (let y = 0; y < SPR_H; y += 7)
@@ -131,7 +153,6 @@ function makeAgent(frame: number) {
 // ---------------------------------------------------------------------------------------------
 
 interface Agent {
-  id: number
   x: number
   z: number
   text: string
@@ -142,9 +163,19 @@ interface Agent {
   walk: number
   fireIn: number
   variant: number
+  /** Jetpack agents hover at y (below the eye is positive) instead of standing on the floor. */
+  fly: boolean
+  y: number
+  /** Last drawn screen position: chest, head and height in px. */
+  sx: number
+  sy: number
+  hx: number
+  hy: number
+  sh: number
 }
 interface Bullet {
   x0: number
+  y0: number
   z0: number
   xEnd: number
   p: number
@@ -181,6 +212,14 @@ interface Game {
   dodgeResult: { ok: boolean; at: number } | null
   dying: number
   keyTimes: number[]
+  liveWpm: number
+  speed: number
+  boost: number
+  speedTier: number
+  dist: number
+  zone: number
+  breach: number
+  breachGlyphs: string[]
 }
 const newGame = (): Game => ({
   agents: [],
@@ -204,11 +243,17 @@ const newGame = (): Game => ({
   dodgeResult: null,
   dying: 0,
   keyTimes: [],
+  liveWpm: 0,
+  speed: 4,
+  boost: 0,
+  speedTier: 0,
+  dist: 0,
+  zone: 0,
+  breach: 0,
+  breachGlyphs: [],
 })
 
 type Phase = 'title' | 'play' | 'dying' | 'end'
-
-let agentId = 0
 
 interface Hud {
   hp: number
@@ -216,6 +261,9 @@ interface Hud {
   wave: number
   combo: number
   wpm: number
+  speed: number
+  dist: number
+  zone: number
   dodge: { got: number; left: number } | null
   dodgeResult: boolean | null
 }
@@ -228,10 +276,10 @@ export function Simulation({ onExit }: { onExit: () => void }) {
   const game = useRef<Game>(newGame())
   const phaseRef = useRef<Phase>('title')
   const [phase, setPhaseState] = useState<Phase>('title')
-  const [hud, setHud] = useState<Hud>({ hp: MAX_HP, kills: 0, wave: 0, combo: 0, wpm: 0, dodge: null, dodgeResult: null })
+  const [hud, setHud] = useState<Hud>({ hp: MAX_HP, kills: 0, wave: 0, combo: 0, wpm: 0, speed: 0, dist: 0, zone: 0, dodge: null, dodgeResult: null })
   const [banner, setBanner] = useState<{ text: string; n: number } | null>(null)
   const [track, setTrack] = useState<File | null>(null)
-  const [final, setFinal] = useState({ kills: 0, wave: 0, wpm: 0, acc: 100, secs: 0, best: 0 })
+  const [final, setFinal] = useState({ kills: 0, wave: 0, wpm: 0, acc: 100, secs: 0, best: 0, dist: 0 })
   const audio = useRef<{ el: HTMLAudioElement; ctx: AudioContext; gain: GainNode; filter: BiquadFilterNode } | null>(null)
 
   const setPhase = useCallback((p: Phase) => {
@@ -266,7 +314,8 @@ export function Simulation({ onExit }: { onExit: () => void }) {
 
     const faces = Array.from({ length: 6 }, makeFace)
     const agentSprites = Array.from({ length: 3 }, () => Array.from({ length: 5 }, (_, f) => makeAgent(f)))
-    const towers = Array.from({ length: 48 }, (_, i) => tower(1 + (i * FAR) / 48))
+    const towers = Array.from({ length: 48 }, (_, i) => tower(1 + (i * FAR) / 48, false))
+    const clouds = Array.from({ length: 140 }, () => ({ x: rand(-26, 26), y: rand(-4, 10), z: rand(1, FAR), ch: glyph() }))
     const streaks = Array.from({ length: 160 }, () => ({ a: Math.random() * Math.PI * 2, r: Math.random(), v: 0.4 + Math.random() }))
     const FS = 16
     let W = 0
@@ -288,6 +337,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
     resize()
     window.addEventListener('resize', resize)
 
+    const cam = { ground: 1.3, roll: 0, walls: 0 }
     let travel = 0
     let runPhase = 0
     let prev = performance.now()
@@ -299,6 +349,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
       g.hitFlash = 1
       g.glitchUntil = now + 650
       g.combo = 0
+      g.boost = 0
       if (g.hp <= 0 && phaseRef.current === 'play') {
         g.dying = now
         g.target = null
@@ -319,6 +370,47 @@ export function Simulation({ onExit }: { onExit: () => void }) {
       g.hitFlash = Math.max(0, g.hitFlash - realDt * 2.5)
       const corr = g.corruption
 
+      // ---- Speed: the faster you type, the faster you run ----
+      g.boost = Math.max(0, g.boost - realDt * 1.2)
+      const want = playing ? runSpeed(g.liveWpm, g.wave, g.boost) : phase === 'title' ? 4 : phase === 'dying' ? 0.6 : 1.5
+      g.speed += (want - g.speed) * Math.min(1, realDt * 1.5)
+      const v = g.speed * slow
+      travel += v * realDt
+      if (playing) {
+        g.dist += v * realDt
+        const tier = g.speed > 24 ? 3 : g.speed > 18 ? 2 : g.speed > 12 ? 1 : 0
+        if (tier > g.speedTier) say(['', 'SCHNELLER', 'NOCH SCHNELLER', 'LICHTGESCHWINDIGKEIT'][tier]!)
+        g.speedTier = tier
+        const zone = zoneAt(g.dist, ZONES.length)
+        if (zone !== g.zone) {
+          // Break through into the next zone.
+          g.zone = zone
+          g.breach = now
+          g.breachGlyphs = Array.from({ length: 10 }, glyph)
+          g.glitchUntil = now + 300
+          say(ZONES[zone]!.name)
+          for (let k = 0; k < 110; k++) {
+            const ang = Math.random() * Math.PI * 2
+            const sp = rand(250, 1100)
+            g.bits.push({ x: W / 2, y: H / 2, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, ch: glyph(), life: rand(0.5, 1.2) })
+          }
+          for (const a of g.agents) {
+            a.fly = zone === SKY
+            a.y = rand(0.1, 1.2)
+            if (zone === 1) a.x = clamp(a.x, -1.4, 1.4)
+          }
+        }
+      }
+
+      // ---- Camera follows the zone: up into the sky, upside down, onto the wall ----
+      const zt = ZONES[phase === 'title' ? 0 : g.zone]!
+      cam.ground += (zt.ground - cam.ground) * Math.min(1, realDt * 1.1)
+      cam.roll += (zt.roll - cam.roll) * Math.min(1, realDt * 1.3)
+      cam.walls += (zt.walls - cam.walls) * Math.min(1, realDt * 2.5)
+      const deathT = phase === 'dying' || phase === 'end' ? Math.min(4, (now - g.dying) / 1000) : 0
+      const roll = cam.roll + (g.zone === SKY && playing ? Math.sin(now / 1400) * 0.2 : 0) + deathT * deathT * 0.8
+      const flying = clamp01((cam.ground - 2) / 6)
+
       // ---- Simulation step ----
       if (playing) {
         g.spawnIn -= dt
@@ -326,9 +418,9 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         const maxAlive = Math.min(6, 2 + Math.floor(g.wave / 2))
         if (g.spawnIn <= 0 && alive.length < maxAlive) {
           const taken = new Set(alive.map((a) => a.text[0]!))
+          const span = g.zone === 1 ? 1.4 : g.zone === SKY ? 2.8 : 2.1
           g.agents.push({
-            id: agentId++,
-            x: rand(-2.1, 2.1),
+            x: rand(-span, span),
             z: SPAWN_Z + rand(-3, 3),
             text: pickText(g.wave, taken),
             typed: 0,
@@ -338,6 +430,13 @@ export function Simulation({ onExit }: { onExit: () => void }) {
             walk: Math.random(),
             fireIn: 0,
             variant: Math.floor(Math.random() * 3),
+            fly: g.zone === SKY,
+            y: rand(0.1, 1.2),
+            sx: 0,
+            sy: 0,
+            hx: 0,
+            hy: 0,
+            sh: 0,
           })
           g.spawnIn = Math.max(1.1, 3.6 - g.wave * 0.3) + rand(0, 1)
         }
@@ -359,7 +458,8 @@ export function Simulation({ onExit }: { onExit: () => void }) {
               // 25 % luck: time slows down and you get a chance to dodge.
               const lucky = !!g.dodge || Math.random() < DODGE_CHANCE
               if (lucky && !g.dodge) g.dodge = { until: now + DODGE_MS, got: 0 }
-              g.bullets.push({ x0: a.x + 0.12, z0: a.z, xEnd: rand(-0.35, 0.35), p: 0, dodgeable: lucky, dodged: false })
+              const feet = a.fly ? a.y : cam.ground
+              g.bullets.push({ x0: a.x + 0.12, y0: feet - AGENT_H * 0.62, z0: a.z, xEnd: rand(-0.35, 0.35), p: 0, dodgeable: lucky, dodged: false })
               a.fireIn = Math.max(1.4, 2.8 - g.wave * 0.15)
             }
           }
@@ -396,96 +496,275 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           acc: g.correct + g.errors ? Math.round((g.correct / (g.correct + g.errors)) * 100) : 100,
           secs: Math.round(ms / 1000),
           best: g.best,
+          dist: Math.round(g.dist),
         })
         setPhase('end')
       }
 
-      // ---- Render: city ----
-      const run = phase === 'title' ? 3 : phase === 'end' ? 1.5 : phase === 'dying' ? 0.5 : 6 + g.wave * 0.4
-      const v = run * slow
-      travel += v * realDt
-      runPhase += realDt * (phase === 'play' ? 9 : 3) * slow
-      const fl = H * 0.9
-      const shake = corr * 10 + g.hitFlash * 18
+      // ---- Projection ----
+      const speedK = clamp01((g.speed - 5) / 20)
+      const bt = g.breach ? clamp01((now - g.breach) / 900) : 1
+      const punch = bt < 1 ? Math.sin(bt * Math.PI) : 0
+      const fl = (Math.min(H * 0.9, W * 0.8) / (1 + speedK * 0.5)) * (1 - punch * 0.55)
+      runPhase += realDt * (4 + g.speed * 0.6) * slow
+      const bob = (phase === 'play' ? 7 : 2) * (1 - flying * 0.7)
       const cx = W / 2 + Math.sin(runPhase / 2) * 4
-      const cy = H * 0.42 + Math.abs(Math.sin(runPhase)) * (phase === 'play' ? 7 : 2)
+      const cy = H * 0.42 + Math.abs(Math.sin(runPhase)) * bob
       const sx = (x: number, z: number) => cx + (x * fl) / z
       const sy = (y: number, z: number) => cy + (y * fl) / z
+      const rc = Math.cos(roll)
+      const rs = Math.sin(roll)
+      const rot = (x: number, y: number): [number, number] => [W / 2 + (x - W / 2) * rc - (y - H / 2) * rs, H / 2 + (x - W / 2) * rs + (y - H / 2) * rc]
+      const ground = cam.ground
 
       const bg = g1.createLinearGradient(0, 0, 0, H)
       bg.addColorStop(0, '#000')
-      bg.addColorStop(1, '#001407')
+      bg.addColorStop(1, flying > 0.5 ? '#000a04' : '#001407')
       g1.fillStyle = bg
       g1.fillRect(0, 0, W, H)
+
+      // Everything in the world is drawn through the rolled camera.
+      g1.save()
+      g1.translate(W / 2, H / 2)
+      g1.rotate(roll)
+      g1.translate(-W / 2, -H / 2)
+
       g1.lineWidth = 1
+      const span = Math.max(W, H)
       for (let k = 0; k < 36; k++) {
         const z = 1 + k * 2 - (travel % 2)
         if (z < 0.6) continue
         g1.strokeStyle = `rgba(0,255,102,${0.18 * (1 - z / 72)})`
-        const y = sy(GROUND, z)
         g1.beginPath()
-        g1.moveTo(0, y)
-        g1.lineTo(W, y)
+        g1.moveTo(-span, sy(ground, z))
+        g1.lineTo(W + span, sy(ground, z))
         g1.stroke()
       }
       for (let x = -12; x <= 12; x += 2) {
         g1.strokeStyle = 'rgba(0,255,102,.07)'
         g1.beginPath()
-        g1.moveTo(sx(x, 0.6), sy(GROUND, 0.6))
-        g1.lineTo(sx(x, FAR), sy(GROUND, FAR))
+        g1.moveTo(sx(x, 0.6), sy(ground, 0.6))
+        g1.lineTo(sx(x, FAR), sy(ground, FAR))
         g1.stroke()
       }
-      for (const t of towers) {
-        t.z -= v * realDt
-        if (t.z + t.d < 0.35) Object.assign(t, tower(t.z + FAR))
+
+      // Glyph clouds: you fly through them in the sky.
+      if (flying > 0.02) {
+        g1.textAlign = 'center'
+        for (const c of clouds) {
+          c.z -= v * realDt
+          if (c.z < 0.5) {
+            c.z += FAR
+            c.x = rand(-26, 26)
+            c.ch = glyph()
+          }
+          const a = flying * clamp01(1 - c.z / FAR) * 0.8
+          const size = Math.min(60, (0.35 * fl) / c.z)
+          if (size < 4) continue
+          g1.font = `${Math.round(size)}px ${KANA}`
+          g1.fillStyle = `rgba(160,255,200,${a})`
+          g1.fillText(c.ch, sx(c.x, c.z), sy(c.y, c.z))
+        }
       }
 
-      // Towers and agents share one depth order.
-      const list: { z: number; draw: () => void }[] = []
+      for (const t of towers) {
+        t.z -= v * realDt
+        if (t.z + t.d < 0.35) Object.assign(t, tower(t.z + FAR, g.zone === SKY))
+      }
+      towers.sort((a, b) => b.z - a.z)
       for (const t of towers) {
         if (t.z < 0.35) continue
-        list.push({
-          z: t.z,
-          draw: () => {
-            const z0 = t.z
-            const z1 = t.z + t.d
-            const fog = clamp01(1 - z0 / FAR)
-            g1.globalAlpha = fog * fog
-            const inner = t.x > 0 ? t.x - t.hw : t.x + t.hw
-            const outer = t.x > 0 ? t.x + t.hw : t.x - t.hw
-            g1.fillStyle = '#021a0b'
-            g1.strokeStyle = 'rgba(0,255,102,.4)'
-            g1.beginPath()
-            g1.moveTo(sx(inner, z0), sy(GROUND - t.h, z0))
-            g1.lineTo(sx(inner, z1), sy(GROUND - t.h, z1))
-            g1.lineTo(sx(inner, z1), sy(GROUND, z1))
-            g1.lineTo(sx(inner, z0), sy(GROUND, z0))
-            g1.closePath()
+        const z0 = t.z
+        const z1 = t.z + t.d
+        const fog = clamp01(1 - z0 / FAR)
+        g1.globalAlpha = fog * fog
+        const inner = t.x > 0 ? t.x - t.hw : t.x + t.hw
+        const outer = t.x > 0 ? t.x + t.hw : t.x - t.hw
+        g1.fillStyle = '#021a0b'
+        g1.strokeStyle = 'rgba(0,255,102,.4)'
+        g1.beginPath()
+        g1.moveTo(sx(inner, z0), sy(ground - t.h, z0))
+        g1.lineTo(sx(inner, z1), sy(ground - t.h, z1))
+        g1.lineTo(sx(inner, z1), sy(ground, z1))
+        g1.lineTo(sx(inner, z0), sy(ground, z0))
+        g1.closePath()
+        g1.fill()
+        g1.stroke()
+        // Roof, seen from above in the sky.
+        if (flying > 0.1) {
+          g1.fillStyle = '#03260f'
+          g1.beginPath()
+          g1.moveTo(sx(inner, z0), sy(ground - t.h, z0))
+          g1.lineTo(sx(outer, z0), sy(ground - t.h, z0))
+          g1.lineTo(sx(outer, z1), sy(ground - t.h, z1))
+          g1.lineTo(sx(inner, z1), sy(ground - t.h, z1))
+          g1.closePath()
+          g1.fill()
+          g1.stroke()
+        }
+        const l = sx(Math.min(inner, outer), z0)
+        const r = sx(Math.max(inner, outer), z0)
+        const top = sy(ground - t.h, z0)
+        const bot = sy(ground, z0)
+        g1.drawImage(faces[t.face]!, l, top, r - l, bot - top)
+        g1.strokeStyle = 'rgba(140,255,180,.55)'
+        g1.strokeRect(l, top, r - l, bot - top)
+        g1.globalAlpha = 1
+      }
+
+      // ---- Inside a building: corridor walls, windows, rooms with doors ----
+      const list: { z: number; draw: () => void }[] = []
+      const wa = cam.walls
+      if (wa > 0.02) {
+        const ceil = ground - ROOM_H
+        const ZN = 0.45
+        const ZF = 60
+        const quad = (pts: [number, number, number][]) => {
+          g1.beginPath()
+          pts.forEach(([x, y, z], i) => (i ? g1.lineTo(sx(x, z), sy(y, z)) : g1.moveTo(sx(x, z), sy(y, z))))
+          g1.closePath()
+        }
+        g1.globalAlpha = wa
+        g1.fillStyle = '#020f07'
+        for (const side of [-1, 1]) {
+          quad([
+            [side * WALL_X, ceil, ZN],
+            [side * WALL_X, ceil, ZF],
+            [side * WALL_X, ground, ZF],
+            [side * WALL_X, ground, ZN],
+          ])
+          g1.fill()
+        }
+        g1.fillStyle = '#010a04'
+        quad([
+          [-WALL_X, ceil, ZN],
+          [WALL_X, ceil, ZN],
+          [WALL_X, ceil, ZF],
+          [-WALL_X, ceil, ZF],
+        ])
+        g1.fill()
+        g1.textAlign = 'center'
+        const off = travel % SEG
+        for (let k = 0; k < 20; k++) {
+          const z = k * SEG + (SEG - off)
+          if (z < ZN || z > ZF) continue
+          const id = Math.round((travel + z) / SEG)
+          const fog = clamp01(1 - z / ZF)
+          g1.globalAlpha = wa * fog
+          g1.strokeStyle = 'rgba(0,255,102,.45)'
+          quad([
+            [-WALL_X, ceil, z],
+            [WALL_X, ceil, z],
+            [WALL_X, ground, z],
+            [-WALL_X, ground, z],
+          ])
+          g1.stroke()
+          // Windows with the code rain outside, flickering ceiling lights.
+          if (hash(id) % 3 === 0) {
+            const side = hash(id + 9) % 2 ? 1 : -1
+            g1.fillStyle = `rgba(120,255,170,${0.1 + (hash(id + Math.floor(now / 90)) % 10) / 100})`
+            quad([
+              [side * WALL_X, ground - 2.3, z + 0.4],
+              [side * WALL_X, ground - 2.3, z + 2],
+              [side * WALL_X, ground - 0.9, z + 2],
+              [side * WALL_X, ground - 0.9, z + 0.4],
+            ])
             g1.fill()
             g1.stroke()
-            const l = sx(Math.min(inner, outer), z0)
-            const r = sx(Math.max(inner, outer), z0)
-            const top = sy(GROUND - t.h, z0)
-            const bot = sy(GROUND, z0)
-            g1.drawImage(faces[t.face]!, l, top, r - l, bot - top)
-            g1.strokeStyle = 'rgba(140,255,180,.55)'
-            g1.strokeRect(l, top, r - l, bot - top)
-            g1.globalAlpha = 1
-          },
-        })
+          }
+          if (hash(id + 3) % 4 === 0 && hash(id + Math.floor(now / 120)) % 6) {
+            g1.fillStyle = 'rgba(210,255,225,.55)'
+            quad([
+              [-0.5, ceil, z + 1],
+              [0.5, ceil, z + 1],
+              [0.5, ceil, z + 1.6],
+              [-0.5, ceil, z + 1.6],
+            ])
+            g1.fill()
+          }
+          // Code written on the walls.
+          for (let j = 0; j < 4; j++) {
+            const zz = z + ((hash(id * 13 + j) % 100) / 100) * SEG
+            const yy = ceil + 0.4 + ((hash(id * 7 + j) % 100) / 100) * (ROOM_H - 0.8)
+            const side = j % 2 ? 1 : -1
+            const size = Math.min(60, (0.3 * fl) / zz)
+            if (size < 4) continue
+            g1.font = `${Math.round(size)}px ${KANA}`
+            g1.fillStyle = 'rgba(0,255,102,.55)'
+            g1.fillText(GLYPHS[(hash(id * 31 + j) + Math.floor(now / 400)) % GLYPHS.length]!, sx(side * WALL_X * 0.97, zz), sy(yy, zz))
+          }
+        }
+        // Room walls with a door you run through.
+        const roomOff = travel % ROOM_EVERY
+        for (let k = 0; k < 4; k++) {
+          const z = k * ROOM_EVERY + (ROOM_EVERY - roomOff)
+          if (z < ZN || z > ZF) continue
+          const id = Math.round((travel + z) / ROOM_EVERY)
+          list.push({
+            z,
+            draw: () => {
+              g1.globalAlpha = wa * clamp01(1.2 - z / ZF)
+              const face = faces[id % faces.length]!
+              const doorTop = ground - 2.2
+              for (const [x0, y0, x1, y1] of [
+                [-WALL_X, ceil, -DOOR, ground],
+                [DOOR, ceil, WALL_X, ground],
+                [-DOOR, ceil, DOOR, doorTop],
+              ] as const) {
+                g1.drawImage(face, sx(x0, z), sy(y0, z), sx(x1, z) - sx(x0, z), sy(y1, z) - sy(y0, z))
+              }
+              g1.strokeStyle = '#b8ffd0'
+              g1.lineWidth = 2
+              g1.shadowColor = GREEN
+              g1.shadowBlur = 12
+              g1.strokeRect(sx(-DOOR, z), sy(doorTop, z), sx(DOOR, z) - sx(-DOOR, z), sy(ground, z) - sy(doorTop, z))
+              g1.shadowBlur = 0
+              g1.lineWidth = 1
+              g1.globalAlpha = 1
+            },
+          })
+        }
+        g1.globalAlpha = 1
       }
-      const labels: (() => void)[] = []
-      g.agents.forEach((a, i) => {
+
+      // ---- Agents ----
+      g.agents.forEach((a) => {
         if (a.state === 'dead') return
         list.push({
           z: a.z,
           draw: () => {
+            const feet = a.fly ? a.y + Math.sin(now / 380 + a.walk * 3) * 0.12 : ground
             const h = (AGENT_H * fl) / a.z
             const w = h * 0.4
             const x = sx(a.x, a.z) - w / 2
-            const y = sy(GROUND, a.z) - h
-            const spr = agentSprites[(a.variant + Math.floor(now / 180)) % 3]![a.state === 'aim' ? 4 : Math.floor(a.walk * 4) % 4]!
+            const y = sy(feet, a.z) - h
+            ;[a.sx, a.sy] = rot(x + w / 2, y + h * 0.35)
+            ;[a.hx, a.hy] = rot(x + w / 2, y)
+            a.sh = h
+            const pose = a.state === 'aim' ? 4 : a.fly ? 0 : Math.floor(a.walk * 4) % 4
+            const spr = agentSprites[(a.variant + Math.floor(now / 180)) % 3]![pose]!
             g1.globalAlpha = clamp01(1.25 - a.z / FAR)
+            if (a.fly) {
+              // Jetpack: two thrusters behind the shoulders, flames of code below.
+              g1.fillStyle = '#0b3318'
+              g1.fillRect(x + w * 0.04, y + h * 0.24, w * 0.18, h * 0.26)
+              g1.fillRect(x + w * 0.78, y + h * 0.24, w * 0.18, h * 0.26)
+              for (const nx of [x + w * 0.13, x + w * 0.87]) {
+                const ny = y + h * 0.5
+                const len = h * rand(0.3, 0.5)
+                const fg = g1.createLinearGradient(nx, ny, nx, ny + len)
+                fg.addColorStop(0, '#ffffff')
+                fg.addColorStop(0.3, 'rgba(140,255,190,.85)')
+                fg.addColorStop(1, 'rgba(0,255,102,0)')
+                g1.fillStyle = fg
+                g1.beginPath()
+                g1.moveTo(nx - w * 0.09, ny)
+                g1.lineTo(nx + w * 0.09, ny)
+                g1.lineTo(nx, ny + len)
+                g1.closePath()
+                g1.fill()
+              }
+            }
             g1.shadowColor = GREEN
             g1.shadowBlur = 14
             if (a.state === 'spawn') {
@@ -495,7 +774,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
               g1.shadowBlur = 0
               g1.fillStyle = '#dcffe8'
               g1.fillRect(x - 4, y + h * p - 1, w + 8, 2)
-              g1.font = '12px "MS Gothic", monospace'
+              g1.font = `12px ${KANA}`
               for (let k = 0; k < 6; k++) g1.fillText(glyph(), x + Math.random() * w, y + h * p + Math.random() * h * (1 - p))
             } else g1.drawImage(spr, x, y, w, h)
             g1.shadowBlur = 0
@@ -506,61 +785,92 @@ export function Simulation({ onExit }: { onExit: () => void }) {
               g1.arc(x + w * 0.55, y + h * 0.36, Math.max(2, w * 0.08), 0, Math.PI * 2)
               g1.fill()
             }
-            if (a.state === 'spawn') return
-            labels.push(() => {
-              const size = Math.round(Math.min(26, Math.max(14, 12 + 34 / a.z)))
-              g1.font = `bold ${size}px ${MONO}`
-              const done = a.text.slice(0, a.typed)
-              const rest = a.text.slice(a.typed)
-              const tw = g1.measureText(a.text).width
-              const lx = sx(a.x, a.z) - tw / 2
-              const ly = y - size * 0.9
-              const targeted = g.target === i
-              g1.globalAlpha = clamp01(1.4 - a.z / 26)
-              g1.fillStyle = 'rgba(0,0,0,.78)'
-              g1.strokeStyle = targeted ? '#ffffff' : 'rgba(0,255,102,.55)'
-              g1.lineWidth = targeted ? 2 : 1
-              g1.beginPath()
-              g1.roundRect(lx - 8, ly - size, tw + 16, size * 1.45, 6)
-              g1.fill()
-              g1.stroke()
-              g1.textBaseline = 'alphabetic'
-              g1.fillStyle = '#ffffff'
-              g1.shadowColor = GREEN
-              g1.shadowBlur = targeted ? 10 : 0
-              // Corruption scrambles a letter for a frame, more often the worse it gets.
-              const shown = corr > 0.2 && Math.random() < corr * 0.06 ? rest.replace(/./, glyph()) : rest
-              g1.fillText(done, lx, ly)
-              g1.fillStyle = targeted ? '#b8ffd0' : GREEN
-              g1.fillText(shown, lx + g1.measureText(done).width, ly)
-              g1.shadowBlur = 0
-              g1.globalAlpha = 1
-              if (targeted) {
-                const rx = sx(a.x, a.z)
-                const ry = y + h * 0.35
-                const rr = Math.max(14, w * 0.7)
-                g1.strokeStyle = '#ffffff'
-                g1.lineWidth = 1.5
-                g1.beginPath()
-                g1.arc(rx, ry, rr, 0, Math.PI * 2)
-                g1.moveTo(rx - rr - 6, ry)
-                g1.lineTo(rx - rr + 6, ry)
-                g1.moveTo(rx + rr - 6, ry)
-                g1.lineTo(rx + rr + 6, ry)
-                g1.stroke()
-              }
-            })
           },
         })
       })
       list.sort((a, b) => b.z - a.z).forEach((d) => d.draw())
-      labels.forEach((l) => l())
+
+      // Bullets: rippling in slow motion, bending away when dodged.
+      for (const b of g.bullets) {
+        const p = Math.min(b.p, 1.4)
+        const z = Math.max(0.35, b.z0 + (0.35 - b.z0) * Math.min(p, 1))
+        let x = b.x0 + (b.xEnd - b.x0) * Math.min(p, 1)
+        if (b.dodged) x += (p - 0.6) * (p - 0.6) * 6 * Math.sign(b.xEnd || 1)
+        const y = b.y0 + (0.15 - b.y0) * Math.min(p, 1)
+        const px = sx(x, z)
+        const py = sy(y, z)
+        const r = Math.min(40, Math.max(2, (0.03 * fl) / z))
+        if (g.dodge || b.dodged) {
+          for (let k = 1; k <= 4; k++) {
+            g1.strokeStyle = `rgba(200,255,220,${0.35 / k})`
+            g1.lineWidth = 1.5
+            g1.beginPath()
+            g1.ellipse(px, py, r * (1 + k * 0.9), r * (1 + k * 0.9) * 0.8, 0, 0, Math.PI * 2)
+            g1.stroke()
+          }
+        }
+        g1.fillStyle = '#ffffff'
+        g1.shadowColor = '#ffffff'
+        g1.shadowBlur = 16
+        g1.beginPath()
+        g1.arc(px, py, r, 0, Math.PI * 2)
+        g1.fill()
+        g1.shadowBlur = 0
+      }
+      g1.restore()
+
+      // ---- Screen space: labels stay upright and readable, whatever the camera does ----
+      g1.textAlign = 'start'
+      g.agents.forEach((a, i) => {
+        if (a.state !== 'walk' && a.state !== 'aim') return
+        const size = Math.round(Math.min(26, Math.max(14, 12 + 34 / a.z)))
+        g1.font = `bold ${size}px ${MONO}`
+        const done = a.text.slice(0, a.typed)
+        const rest = a.text.slice(a.typed)
+        const tw = g1.measureText(a.text).width
+        // Beyond the head, whichever way the camera has turned the agent.
+        const dl = Math.hypot(a.hx - a.sx, a.hy - a.sy) || 1
+        const lx = clamp(a.hx + ((a.hx - a.sx) / dl) * size * 1.2 - tw / 2, 10, W - tw - 10)
+        const ly = clamp(a.hy + ((a.hy - a.sy) / dl) * size * 1.2 + size * 0.35, size + 10, H - 70)
+        const targeted = g.target === i
+        g1.globalAlpha = clamp01(1.4 - a.z / 26)
+        g1.fillStyle = 'rgba(0,0,0,.78)'
+        g1.strokeStyle = targeted ? '#ffffff' : 'rgba(0,255,102,.55)'
+        g1.lineWidth = targeted ? 2 : 1
+        g1.beginPath()
+        g1.roundRect(lx - 8, ly - size, tw + 16, size * 1.45, 6)
+        g1.fill()
+        g1.stroke()
+        g1.textBaseline = 'alphabetic'
+        g1.fillStyle = '#ffffff'
+        g1.shadowColor = GREEN
+        g1.shadowBlur = targeted ? 10 : 0
+        // Corruption scrambles a letter for a frame, more often the worse it gets.
+        const shown = corr > 0.2 && Math.random() < corr * 0.06 ? rest.replace(/./, glyph()) : rest
+        g1.fillText(done, lx, ly)
+        g1.fillStyle = targeted ? '#b8ffd0' : GREEN
+        g1.fillText(shown, lx + g1.measureText(done).width, ly)
+        g1.shadowBlur = 0
+        g1.globalAlpha = 1
+        if (targeted) {
+          const rr = Math.max(14, a.sh * 0.28)
+          g1.strokeStyle = '#ffffff'
+          g1.lineWidth = 1.5
+          g1.beginPath()
+          g1.arc(a.sx, a.sy, rr, 0, Math.PI * 2)
+          g1.moveTo(a.sx - rr - 6, a.sy)
+          g1.lineTo(a.sx - rr + 6, a.sy)
+          g1.moveTo(a.sx + rr - 6, a.sy)
+          g1.lineTo(a.sx + rr + 6, a.sy)
+          g1.stroke()
+        }
+      })
       const face = faces[Math.floor(Math.random() * faces.length)]!
       const fg = face.getContext('2d')!
       for (let i = 0; i < 8; i++) paintCell(fg, Math.floor(Math.random() * FACE_W), Math.floor(Math.random() * FACE_H))
 
-      // Glyph shards of destroyed agents.
-      g1.font = '14px "MS Gothic", monospace'
+      // Glyph shards of destroyed agents and broken walls.
+      g1.font = `14px ${KANA}`
       for (const b of g.bits) {
         b.x += b.vx * realDt
         b.y += b.vy * realDt
@@ -589,36 +899,9 @@ export function Simulation({ onExit }: { onExit: () => void }) {
       }
       g.tracers = g.tracers.filter((t) => t.t < 0.18)
 
-      // Bullets: rippling in slow motion, bending away when dodged.
-      for (const b of g.bullets) {
-        const p = Math.min(b.p, 1.4)
-        const z = Math.max(0.35, b.z0 + (0.35 - b.z0) * Math.min(p, 1))
-        let x = b.x0 + (b.xEnd - b.x0) * Math.min(p, 1)
-        if (b.dodged) x += (p - 0.6) * (p - 0.6) * 6 * Math.sign(b.xEnd || 1)
-        const y = GROUND - 1.25 + (0.15 - (GROUND - 1.25)) * Math.min(p, 1)
-        const px = sx(x, z)
-        const py = sy(y, z)
-        const r = Math.min(40, Math.max(2, (0.03 * fl) / z))
-        if (g.dodge || b.dodged) {
-          for (let k = 1; k <= 4; k++) {
-            g1.strokeStyle = `rgba(200,255,220,${0.35 / k})`
-            g1.lineWidth = 1.5
-            g1.beginPath()
-            g1.ellipse(px, py, r * (1 + k * 0.9), r * (1 + k * 0.9) * 0.8, 0, 0, Math.PI * 2)
-            g1.stroke()
-          }
-        }
-        g1.fillStyle = '#ffffff'
-        g1.shadowColor = '#ffffff'
-        g1.shadowBlur = 16
-        g1.beginPath()
-        g1.arc(px, py, r, 0, Math.PI * 2)
-        g1.fill()
-        g1.shadowBlur = 0
-      }
-
-      // Speed streaks while running.
-      const I = phase === 'play' ? 0.25 + g.wave * 0.05 : 0.1
+      // Speed streaks: they grow with your typing speed.
+      const [scx, scy] = rot(cx, cy)
+      const I = phase === 'play' ? 0.15 + speedK * 0.9 + punch : 0.1
       const m = Math.min(W, H)
       const maxR = Math.hypot(W, H) / 2
       g1.lineCap = 'round'
@@ -629,13 +912,37 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           s.a = Math.random() * Math.PI * 2
         }
         const r0 = s.r * maxR
-        const len = (0.02 + I * 0.2) * m * (s.r + 0.15)
-        g1.strokeStyle = `rgba(150,255,190,${I * (s.r + 0.1) * 0.7})`
-        g1.lineWidth = 1
+        const len = (0.02 + I * 0.25) * m * (s.r + 0.15)
+        g1.strokeStyle = `rgba(150,255,190,${Math.min(0.8, I * (s.r + 0.1) * 0.7)})`
+        g1.lineWidth = 1 + speedK
         g1.beginPath()
-        g1.moveTo(cx + Math.cos(s.a) * r0, cy + Math.sin(s.a) * r0)
-        g1.lineTo(cx + Math.cos(s.a) * (r0 + len), cy + Math.sin(s.a) * (r0 + len))
+        g1.moveTo(scx + Math.cos(s.a) * r0, scy + Math.sin(s.a) * r0)
+        g1.lineTo(scx + Math.cos(s.a) * (r0 + len), scy + Math.sin(s.a) * (r0 + len))
         g1.stroke()
+      }
+      if (speedK > 0.3) {
+        const vg = g1.createRadialGradient(W / 2, H / 2, m * 0.3, W / 2, H / 2, maxR)
+        vg.addColorStop(0, 'rgba(0,255,102,0)')
+        vg.addColorStop(1, `rgba(0,255,102,${(speedK - 0.3) * 0.3})`)
+        g1.fillStyle = vg
+        g1.fillRect(0, 0, W, H)
+      }
+
+      // Breakthrough into a new zone: flash, warp, giant glyphs flying past.
+      if (bt < 1) {
+        g1.fillStyle = `rgba(200,255,220,${(1 - bt) ** 2 * 0.7})`
+        g1.fillRect(0, 0, W, H)
+        g1.textAlign = 'center'
+        g1.textBaseline = 'middle'
+        g.breachGlyphs.forEach((ch, i) => {
+          const ang = (i / g.breachGlyphs.length) * Math.PI * 2 + bt * 1.5
+          const d = bt * bt * maxR * 1.1
+          g1.font = `${Math.round(40 + bt * bt * 800)}px ${KANA}`
+          g1.fillStyle = `rgba(220,255,230,${1 - bt})`
+          g1.fillText(ch, W / 2 + Math.cos(ang) * d, H / 2 + Math.sin(ang) * d)
+        })
+        g1.textAlign = 'start'
+        g1.textBaseline = 'alphabetic'
       }
 
       if (g.dodge) {
@@ -663,7 +970,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           g1.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.85)' : `rgba(0,255,102,${0.15 + level * 0.3})`
           g1.fillRect(Math.random() * W, Math.random() * H, rand(20, 40 + level * 220), rand(4, 10 + level * 60))
         }
-        g1.font = `${Math.round(rand(14, 40))}px "MS Gothic", monospace`
+        g1.font = `${Math.round(rand(14, 40))}px ${KANA}`
         g1.fillStyle = 'rgba(220,255,230,.8)'
         for (let i = 0; i < Math.floor(level * 20); i++) g1.fillText(glyph(), Math.random() * W, Math.random() * H)
       }
@@ -676,16 +983,16 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         g1.fillRect(0, 0, W, H)
       }
 
-      // ---- Rain layer ----
+      // ---- Rain layer: rolls with the camera, so it falls upwards when the world is upside down ----
       g2.globalCompositeOperation = 'destination-out'
       g2.fillStyle = 'rgba(0,0,0,.06)'
       g2.fillRect(0, 0, W, H)
       g2.globalCompositeOperation = 'source-over'
-      g2.font = `${FS}px "MS Gothic", "Hiragino Kaku Gothic Pro", monospace`
+      g2.font = `${FS}px ${KANA}`
       g2.textAlign = 'center'
       g2.globalAlpha = phase === 'play' ? 0.3 : 0.9
       cols.forEach((c, i) => {
-        c.acc += c.v * (1 + level) * realDt * slow
+        c.acc += c.v * (1 + level + speedK) * realDt * slow
         if (level > 0.3 && Math.random() < level * 0.01) c.y += Math.floor(rand(-8, 8))
         while (c.acc >= 1) {
           c.acc -= 1
@@ -700,11 +1007,12 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         }
       })
       g2.globalAlpha = 1
+      rain.style.transform = `rotate(${roll}rad) scale(${1.05 + Math.abs(rs) * (Math.max(W, H) / Math.min(W, H) - 0.05)})`
 
       // Whole screen: turns red with corruption, shakes on hits.
       const root = shakeRef.current
       if (root) {
-        const s = shake + storm * 14
+        const s = corr * 10 + g.hitFlash * 18 + storm * 14 + punch * 10
         root.style.transform = s > 0.5 ? `translate(${(Math.random() - 0.5) * s}px, ${(Math.random() - 0.5) * s}px)` : ''
         root.style.filter =
           corr > 0.01 || storm ? `hue-rotate(${-Math.min(1, corr) * 130}deg) saturate(${1 + corr * 0.8}) contrast(${1 + corr * 0.35 + storm * 0.3})` : ''
@@ -717,20 +1025,24 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         const prog = phase === 'play' ? clamp01((now - g.started) / 150000) : phase === 'title' ? 0 : 1
         au.gain.gain.setTargetAtTime(Math.min(1, 0.18 + prog * 0.55 + g.wave * 0.04 + corr * 0.15), t, 0.5)
         au.filter.frequency.setTargetAtTime(phase === 'end' ? 900 : 18000 * (1 - corr * 0.85) ** 2 + 400, t, 0.3)
-        au.el.playbackRate = phase === 'dying' ? Math.max(0.5, 1 - (now - g.dying) / 4000) : g.dodge ? 0.8 : 1
+        au.el.playbackRate = phase === 'dying' ? Math.max(0.5, 1 - (now - g.dying) / 4000) : g.dodge ? 0.8 : 1 + speedK * 0.08
       }
 
       // ---- HUD, ~7 times a second ----
       if (now - hudAt > 140) {
         hudAt = now
         g.keyTimes = g.keyTimes.filter((k) => now - k < 6000)
+        g.liveWpm = wpm(g.keyTimes.length, 6000)
         if (g.dodgeResult && now - g.dodgeResult.at > 1200) g.dodgeResult = null
         setHud({
           hp: g.hp,
           kills: g.kills,
           wave: g.wave,
           combo: g.combo,
-          wpm: wpm(g.keyTimes.length, 6000),
+          wpm: g.liveWpm,
+          speed: Math.round(g.speed * 12),
+          dist: Math.round(g.dist),
+          zone: g.zone,
           dodge: g.dodge ? { got: g.dodge.got, left: Math.max(0, g.dodge.until - now) } : null,
           dodgeResult: g.dodgeResult ? g.dodgeResult.ok : null,
         })
@@ -781,18 +1093,14 @@ export function Simulation({ onExit }: { onExit: () => void }) {
     g.best = Math.max(g.best, g.combo)
     g.keyTimes.push(performance.now())
     if (a.typed < a.text.length) return
-    // Shot: the agent bursts into glyphs.
+    // Shot: the agent bursts into glyphs and you surge forward.
     a.state = 'dead'
     g.target = null
     g.kills++
-    const H = window.innerHeight
-    const fl = H * 0.9
-    const px = window.innerWidth / 2 + (a.x * fl) / a.z
-    const top = H * 0.42 + ((GROUND - AGENT_H) * fl) / a.z
-    const hh = (AGENT_H * fl) / a.z
-    g.tracers.push({ x: px, y: top + hh * 0.35, t: 0 })
+    g.boost = Math.min(8, g.boost + 2.5)
+    g.tracers.push({ x: a.sx, y: a.sy, t: 0 })
     for (let k = 0; k < 46; k++)
-      g.bits.push({ x: px + rand(-0.2, 0.2) * hh, y: top + Math.random() * hh, vx: rand(-160, 160), vy: rand(-260, 40), ch: glyph(), life: rand(0.6, 1.3) })
+      g.bits.push({ x: a.sx + rand(-0.2, 0.2) * a.sh, y: a.sy + rand(-0.35, 0.65) * a.sh, vx: rand(-160, 160), vy: rand(-260, 40), ch: glyph(), life: rand(0.6, 1.3) })
     g.agents = g.agents.filter((x) => x.state !== 'dead')
     if (g.combo === 25) say('SAUBER')
     if (g.combo === 60) say('UNAUFHALTSAM')
@@ -843,9 +1151,11 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           className="fixed left-0 top-0 h-px w-px opacity-0"
           onKeyDown={(e) => {
             // Wrong target picked: Backspace lets it go.
-            if (e.key === 'Backspace' && game.current.target !== null) {
-              game.current.agents[game.current.target]!.typed = 0
-              game.current.target = null
+            const g = game.current
+            if (e.key === 'Backspace' && g.target !== null) {
+              const a = g.agents[g.target]
+              if (a) a.typed = 0
+              g.target = null
             }
           }}
           onInput={(e) => {
@@ -870,9 +1180,9 @@ export function Simulation({ onExit }: { onExit: () => void }) {
             </h1>
             <div className="max-w-lg space-y-2 rounded bg-black/70 p-4 text-sm leading-relaxed text-[#9dffc0] [animation:fade-in_1s_ease-out_.8s_both]">
               <p>Du rennst durch die Stadt aus Code. Agenten tauchen aus der Schrift auf und kommen auf dich zu.</p>
-              <p>Tippe das Wort über einem Agenten, um ihn abzuschießen. Der erste Buchstabe wählt das Ziel.</p>
-              <p>Bist du zu langsam, schießen sie zurück. Mit 25 % Glück kommt die Zeitlupe: dann LEERTASTE hämmern, um auszuweichen.</p>
-              <p>Jeder Treffer zerfrisst die Simulation, bis alles rot ist und zerbricht.</p>
+              <p>Tippe das Wort über einem Agenten, um ihn abzuschießen. Der erste Buchstabe wählt das Ziel, Backspace löst es wieder.</p>
+              <p>Je schneller du tippst, desto schneller rennst du: durch Gebäude, durch Zimmer, hoch in den Himmel, wo alles Kopf steht.</p>
+              <p>Bist du zu langsam, schießen sie zurück. Mit 25 % Glück kommt die Zeitlupe: LEERTASTE hämmern. Jeder Treffer zerfrisst die Simulation, bis alles rot ist und zerbricht.</p>
             </div>
             <div className="flex flex-col items-center gap-2 text-xs text-[#9dffc0]/80 [animation:fade-in_1s_ease-out_1.2s_both]">
               <span>{track ? `♪ ${track.name}` : 'Keine Musik geladen. Die MP3 bleibt nur in diesem Browser.'}</span>
@@ -904,7 +1214,9 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         {(phase === 'play' || phase === 'dying') && (
           <>
             <div className="num pointer-events-none absolute left-0 top-0 z-10 flex flex-col gap-2 p-4 pt-16 text-xs tracking-[0.2em] sm:pt-4 sm:text-sm">
-              <span>WELLE {String(hud.wave + 1).padStart(2, '0')}</span>
+              <span>
+                WELLE {String(hud.wave + 1).padStart(2, '0')} · {ZONES[hud.zone]!.name}
+              </span>
               <span className="flex items-center gap-2">
                 INTEGRITÄT
                 <span className="flex gap-1">
@@ -913,13 +1225,17 @@ export function Simulation({ onExit }: { onExit: () => void }) {
                   ))}
                 </span>
               </span>
+              <span>STRECKE {hud.dist} M</span>
             </div>
-            <div className="num pointer-events-none absolute bottom-0 left-0 z-10 flex gap-6 p-4 text-xs tracking-[0.2em] sm:text-sm">
+            <div className="num pointer-events-none absolute bottom-0 left-0 z-10 flex flex-wrap gap-x-6 gap-y-1 p-4 text-xs tracking-[0.2em] sm:text-sm">
               <span>
                 <span className="text-2xl font-bold text-white [text-shadow:0_0_12px_#00ff66] sm:text-3xl">{hud.kills}</span> AGENTEN
               </span>
               <span>
                 <span className="text-2xl font-bold text-white sm:text-3xl">{String(hud.wpm).padStart(3, '0')}</span> WPM
+              </span>
+              <span>
+                <span className="text-2xl font-bold text-white sm:text-3xl">{hud.speed}</span> KM/H
               </span>
               <span>
                 <span className="text-2xl font-bold text-white sm:text-3xl">{hud.combo}</span> COMBO
@@ -931,7 +1247,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         {banner && phase === 'play' && (
           <div
             key={banner.n}
-            className="pointer-events-none absolute inset-x-0 top-[14%] z-10 text-center text-2xl font-bold text-white [animation:mx-banner_1400ms_ease-out_both] [text-shadow:0_0_20px_#00ff66,0_0_50px_#00ff66] sm:text-5xl">
+            className="pointer-events-none absolute inset-x-0 top-[14%] z-10 px-4 text-center text-2xl font-bold text-white [animation:mx-banner_1400ms_ease-out_both] [text-shadow:0_0_20px_#00ff66,0_0_50px_#00ff66] sm:text-5xl">
             {banner.text}
           </div>
         )}
@@ -968,10 +1284,11 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 bg-black/60 px-6 text-center">
             <h2 className="text-2xl font-bold tracking-[0.2em] [text-shadow:0_0_18px_#00ff66] sm:text-5xl">DU WURDEST GELÖSCHT</h2>
             <p className="text-xl tracking-[0.3em] text-white [text-shadow:0_0_14px_#00ff66] sm:text-3xl">{rank(final.kills).toUpperCase()}</p>
-            <div className="num grid grid-cols-2 gap-x-10 gap-y-4 text-left text-sm tracking-[0.2em] sm:grid-cols-3">
+            <div className="num grid grid-cols-2 gap-x-10 gap-y-4 text-left text-sm tracking-[0.2em] sm:grid-cols-4">
               {[
                 ['AGENTEN', String(final.kills)],
                 ['WELLE', String(final.wave)],
+                ['STRECKE', `${final.dist} m`],
                 ['WPM', String(final.wpm)],
                 ['GENAUIGKEIT', `${final.acc} %`],
                 ['BESTE COMBO', String(final.best)],
@@ -1007,9 +1324,10 @@ interface Tower {
   z: number
   face: number
 }
-/** Towers keep a free street in the middle for the agents. */
-function tower(z: number): Tower {
+/** Towers keep a free street in the middle; in the sky you fly over the whole city. */
+function tower(z: number, sky: boolean): Tower {
   const side = Math.random() < 0.5 ? -1 : 1
   const hw = 0.5 + Math.random() * 1.1
-  return { x: side * (3.4 + hw + Math.random() * 8), hw, h: 3 + Math.random() * 11, d: 1 + Math.random() * 3, z, face: Math.floor(Math.random() * 6) }
+  const x = sky ? rand(-18, 18) : side * (3.4 + hw + Math.random() * 8)
+  return { x, hw, h: 3 + Math.random() * (sky ? 7 : 11), d: 1 + Math.random() * 3, z, face: Math.floor(Math.random() * 6) }
 }

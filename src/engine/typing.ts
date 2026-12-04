@@ -66,3 +66,10 @@ export function rank(kills: number) {
   if (kills < 50) return 'Operator'
   return 'Du bist der Code'
 }
+
+/** World units per zone: street, building, sky, wall. Faster typing reaches the next one sooner. */
+export const ZONE_LEN = 240
+export const zoneAt = (dist: number, count: number) => Math.floor(dist / ZONE_LEN) % count
+
+/** Run speed: typing speed drives it, waves and kill boosts add on top. */
+export const runSpeed = (wpm: number, wave: number, boost: number) => Math.min(30, 5 + wpm * 0.11 + wave * 0.35 + boost)

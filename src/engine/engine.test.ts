@@ -286,7 +286,7 @@ describe('Susi-Regler', () => {
   })
 })
 
-import { findTarget, pickText, TEXTS, wpm } from './typing'
+import { findTarget, pickText, runSpeed, TEXTS, wpm, ZONE_LEN, zoneAt } from './typing'
 
 describe('Code-Simulation (Agenten-Shooter)', () => {
   it('lebende Agenten haben nie denselben Anfangsbuchstaben', () => {
@@ -318,5 +318,16 @@ describe('Code-Simulation (Agenten-Shooter)', () => {
   it('WPM: 5 Zeichen = 1 Wort', () => {
     expect(wpm(250, 60000)).toBe(50)
     expect(wpm(10, 0)).toBe(0)
+  })
+
+  it('schneller tippen = schneller laufen, mit Obergrenze', () => {
+    expect(runSpeed(80, 0, 0)).toBeGreaterThan(runSpeed(30, 0, 0))
+    expect(runSpeed(1000, 20, 10)).toBe(30)
+  })
+
+  it('Zonen wechseln nach Strecke und fangen wieder von vorn an', () => {
+    expect(zoneAt(0, 4)).toBe(0)
+    expect(zoneAt(ZONE_LEN, 4)).toBe(1)
+    expect(zoneAt(ZONE_LEN * 4 + 1, 4)).toBe(0)
   })
 })
