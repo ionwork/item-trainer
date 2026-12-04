@@ -102,3 +102,47 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Annika: goddess entrance and the pink cafe. */
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes rays-spin {
+  to { transform: rotate(1turn); }
+}
+@keyframes halo {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes halo-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.8; }
+}
+@keyframes goddess-rise {
+  from { opacity: 0; transform: translateY(30px) scale(0.85); filter: blur(12px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+@keyframes rise-up {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.1); }
+}
+@keyframes float-heart {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
+  15% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -72px) scale(0.8); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes squish {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15, 0.85); }
+  60% { transform: scale(0.93, 1.08); }
+  100% { transform: scale(1); }
+}

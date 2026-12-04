@@ -3,6 +3,7 @@ import { championSplash } from '../data/ddragon'
 import { CHAMPIONS, CONCEPTS, PROFILES, type Me } from '../engine/knowledge'
 import { PLAYERS, type Player } from '../engine/players'
 import { loadStats, topConcepts } from '../engine/progress'
+import { AnnikaBlock, Goddess } from './Annika'
 import { ARCHETYPE_LABEL, ChampIcon, ItemIcon, ROLE_LABEL } from './common'
 
 /** One row of the selection list: round icon, bold name, muted sub line, extra content on the right. */
@@ -88,8 +89,9 @@ function Backdrop({ ids, active }: { ids: string[]; active: string | null }) {
 
 const splash = (id: string) => `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${id}_0.jpg`
 
-export function PlayerScreen({ onPick }: { onPick: (p: Player) => void }) {
+export function PlayerScreen({ onPick, onCafe }: { onPick: (p: Player) => void; onCafe: () => void }) {
   const [hover, setHover] = useState<Player | null>(null)
+  const [goddess, setGoddess] = useState(false)
   const [chosen, setChosen] = useState<Player | null>(null)
   const featured = (p: Player) => PROFILES[p.champions[0] as Me].championId
   const active = chosen ?? hover
@@ -167,7 +169,18 @@ export function PlayerScreen({ onPick }: { onPick: (p: Player) => void }) {
               )
             })}
           </div>
+          <AnnikaBlock onClick={() => setGoddess(true)} />
         </div>
+      {goddess && (
+        <Goddess
+          onClose={() => setGoddess(false)}
+          onCafe={onCafe}
+          onSusi={() => {
+            const susi = PLAYERS.find((p) => p.id === 'susi')
+            if (susi) onPick(susi)
+          }}
+        />
+      )}
     </>
   )
 }

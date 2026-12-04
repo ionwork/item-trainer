@@ -9,6 +9,7 @@ import type { Verdict } from './engine/evaluate'
 import { Button, DDContext } from './ui/common'
 import { AO3, loadSusiStep, saveSusiStep, type SusiStep } from './engine/susi'
 import { SusiScreen } from './ui/Susi'
+import { Cafe } from './ui/Cafe'
 import { ChampionScreen, Intro, PlayerScreen, wantsIntro } from './ui/Start'
 import { DraftScreen } from './ui/Draft'
 import { StrategyScreen } from './ui/Strategy'
@@ -45,6 +46,7 @@ export default function App() {
   const [intro, setIntro] = useState(() => !loadSusiStep() && wantsIntro())
   const endIntro = useCallback(() => setIntro(false), [])
   const [run, setRun] = useState<Run | null>(null)
+  const [cafe, setCafe] = useState(false)
 
   const load = () => {
     setError(null)
@@ -117,7 +119,8 @@ export default function App() {
         }}
       />
     )
-  else if (!player) body = <PlayerScreen onPick={pickPlayer} />
+  else if (cafe) body = <Cafe onBack={() => setCafe(false)} />
+  else if (!player) body = <PlayerScreen onPick={pickPlayer} onCafe={() => setCafe(true)} />
   else if (phase === 'menu' || !run)
     body = <ChampionScreen player={player} onPick={(me) => startRun(player, me)} onBack={() => pickPlayer(null)} />
   else if (phase === 'draft') body = <DraftScreen draft={run.draft} onNext={() => setPhase('strategy')} />
