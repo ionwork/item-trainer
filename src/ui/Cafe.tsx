@@ -130,7 +130,7 @@ const makeGuest = (atDoor: boolean, kind?: Kind): Guest => ({
   hearts: [],
 })
 
-export function Cafe({ onBack }: { onBack: () => void }) {
+export function Cafe() {
   const [guests, setGuests] = useState<Guest[]>(() => [makeGuest(false, 'cat'), makeGuest(false, 'poro'), makeGuest(false, 'cat')])
   const [pets, setPets] = useState(0)
   useEffect(() => {
@@ -195,10 +195,7 @@ export function Cafe({ onBack }: { onBack: () => void }) {
     <div className="mx-auto flex max-w-5xl flex-col gap-4 py-4 [animation:card-in_500ms_cubic-bezier(.2,.8,.2,1)_both]">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <button type="button" onClick={onBack} className="text-sm text-muted hover:text-text">
-            ← Zurück
-          </button>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#ff9cc2] sm:text-3xl">Annikas Poro & Kitty Café</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#ff9cc2] sm:text-3xl">Annikas Poro & Kitty Café</h1>
         </div>
         <div className="flex items-center gap-4 rounded-full bg-[#ff5c93]/15 px-4 py-2 text-sm font-semibold text-[#ffb3cf]">
           <span className="flex items-center gap-1.5">

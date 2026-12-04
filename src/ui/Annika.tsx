@@ -10,6 +10,22 @@ const FLOATERS = Array.from({ length: 12 }, (_, i) => ({ left: 4 + ((i * 37) % 9
 /** Sparkles of the entrance, spread over the screen. */
 const SPARKS = Array.from({ length: 34 }, (_, i) => ({ x: (i * 37 + 11) % 100, y: (i * 61 + 7) % 100, d: (i * 0.29) % 2.6, s: 8 + ((i * 7) % 12) }))
 
+/** Poros and kitties that pop out around the bar on hover: on top, underneath and at both ends. */
+type Spot = { side: 'top' | 'bottom' | 'left' | 'right'; at: number }
+const CROWD: (Spot & { kind: 'poro' | 'cat'; coat: number; tilt: number })[] = [
+  ...[4, 14, 25, 36, 47, 58, 69, 80, 91].map((at) => ({ side: 'top' as const, at })),
+  ...[9, 20, 31, 42, 53, 64, 75, 86, 96].map((at) => ({ side: 'bottom' as const, at })),
+  { side: 'left' as const, at: 50 },
+  { side: 'right' as const, at: 50 },
+].map((s, i) => ({ ...s, kind: i % 2 ? ('cat' as const) : ('poro' as const), coat: (i * 3) % 5, tilt: ((i * 7) % 5) * 4 - 8 }))
+
+const SPOT_CLASS: Record<Spot['side'], string> = {
+  top: 'bottom-full -translate-x-1/2 translate-y-[22%] origin-bottom',
+  bottom: 'top-full -translate-x-1/2 -translate-y-[14%] origin-top',
+  left: 'right-full top-1/2 -translate-y-1/2 translate-x-[30%] origin-right w-16 sm:w-20',
+  right: 'left-full top-1/2 -translate-y-1/2 -translate-x-[30%] origin-left w-16 sm:w-20',
+}
+
 const Sparkle = ({ size, className = '' }: { size: number; className?: string }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} className={className} aria-hidden>
     <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="#fff1c7" />
@@ -21,7 +37,7 @@ export function AnnikaBlock({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="group relative w-full rounded-[var(--radius-outer)] p-[1.5px] text-left [animation:card-in_600ms_cubic-bezier(.2,.8,.2,1)_600ms_both] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_70px_-10px_color-mix(in_srgb,var(--color-accent)_75%,transparent)] focus-visible:-translate-y-1">
+      className="group relative my-6 w-full rounded-[var(--radius-outer)] p-[1.5px] hover:z-10 text-left [animation:card-in_600ms_cubic-bezier(.2,.8,.2,1)_600ms_both] transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_70px_-10px_color-mix(in_srgb,var(--color-accent)_75%,transparent)] focus-visible:-translate-y-1">
       <span className={`absolute inset-0 rounded-[var(--radius-outer)] ${GOLD} [animation:shimmer_5s_linear_infinite] group-hover:[animation-duration:1.6s]`} />
       <span className="relative flex items-center justify-between gap-4 overflow-hidden rounded-[calc(var(--radius-outer)-1.5px)] bg-[radial-gradient(ellipse_at_left,#6b4e1a,#2a1f0c_75%)] px-5 py-4 sm:px-8">
         <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-accent)_30%,transparent),transparent_70%)] opacity-0 transition duration-500 group-hover:opacity-100" />
@@ -30,10 +46,10 @@ export function AnnikaBlock({ onClick }: { onClick: () => void }) {
           <span className="gold-text block text-3xl font-black uppercase tracking-wide [animation:shimmer_3s_linear_infinite] sm:text-4xl">Annika</span>
         </span>
         <span className="relative flex items-end">
-          <span className="w-16 translate-y-3 opacity-80 transition duration-500 group-hover:-translate-y-1 group-hover:-rotate-6 group-hover:scale-110 group-hover:opacity-100 sm:w-20">
+          <span className="w-16 translate-y-full opacity-0 transition duration-500 group-hover:-translate-y-1 group-hover:-rotate-6 group-hover:scale-110 group-hover:opacity-100 sm:w-20">
             <Critter kind="poro" happy />
           </span>
-          <span className="-ml-2 w-14 translate-y-4 opacity-80 transition delay-75 duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:scale-110 group-hover:opacity-100 sm:w-16">
+          <span className="-ml-2 w-14 translate-y-full opacity-0 transition delay-75 duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:scale-110 group-hover:opacity-100 sm:w-16">
             <Critter kind="cat" coat={0} happy />
           </span>
         </span>
@@ -46,6 +62,17 @@ export function AnnikaBlock({ onClick }: { onClick: () => void }) {
           </span>
         ))}
       </span>
+      {CROWD.map((c, i) => (
+        <span
+          key={i}
+          aria-hidden
+          className={`pointer-events-none absolute w-11 scale-0 opacity-0 transition-[scale,opacity] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:scale-100 group-hover:opacity-100 sm:w-14 ${SPOT_CLASS[c.side]}`}
+          style={{ left: c.side === 'top' || c.side === 'bottom' ? `${c.at}%` : undefined, transitionDelay: `${(i % 10) * 40}ms`, rotate: `${c.tilt}deg` }}>
+          <span className="block [animation:bob_1.6s_ease-in-out_infinite]" style={{ animationDelay: `${-i * 0.17}s` }}>
+            <Critter kind={c.kind} coat={c.coat} happy={i % 3 === 0} />
+          </span>
+        </span>
+      ))}
     </button>
   )
 }

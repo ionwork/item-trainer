@@ -75,6 +75,13 @@ export default function App() {
     setPlayer(p)
   }
 
+  const backToSelect = () => {
+    setCafe(false)
+    setRun(null)
+    setPhase('menu')
+    pickPlayer(null)
+  }
+
   const startRun = (p: Player, me: Me) => {
     const seed = Math.floor(Math.random() * 2 ** 31)
     setRun({ player: p.id, draft: generateDraft(me, seed, weightFor(me, loadStats(p.id))), picks: [] })
@@ -119,10 +126,10 @@ export default function App() {
         }}
       />
     )
-  else if (cafe) body = <Cafe onBack={() => setCafe(false)} />
+  else if (cafe) body = <Cafe />
   else if (!player) body = <PlayerScreen onPick={pickPlayer} onCafe={() => setCafe(true)} />
   else if (phase === 'menu' || !run)
-    body = <ChampionScreen player={player} onPick={(me) => startRun(player, me)} onBack={() => pickPlayer(null)} />
+    body = <ChampionScreen player={player} onPick={(me) => startRun(player, me)} />
   else if (phase === 'draft') body = <DraftScreen draft={run.draft} onNext={() => setPhase('strategy')} />
   else if (phase === 'strategy')
     body = (
@@ -148,11 +155,22 @@ export default function App() {
 
   return (
     <DDContext.Provider value={dd}>
-      <div className="flex min-h-dvh flex-col">
+      <div className="flex min-h-dvh flex-col overflow-x-clip">
         <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-4 sm:px-6">
-          <button type="button" className="font-semibold" onClick={() => setPhase('menu')}>
-            Item-Trainer
-          </button>
+          <span className="flex items-center gap-3">
+            <button type="button" className="font-semibold" onClick={() => setPhase('menu')}>
+              Item-Trainer
+            </button>
+            {/* Every page but Susi's gauntlet and the select itself gets a way back to "Wer bist du?". */}
+            {dd && !susi && (player || cafe) && (
+              <button
+                type="button"
+                onClick={backToSelect}
+                className="rounded-full bg-surface-2 px-3 py-1 text-sm text-muted ring-1 ring-line transition hover:text-text hover:ring-accent">
+                ← Zurück zur Auswahl
+              </button>
+            )}
+          </span>
           {dd && (
             <span className="text-sm text-muted">
               Patch <span className="num">{gamePatch(dd.version)}</span> · Data Dragon <span className="num">{dd.version}</span>

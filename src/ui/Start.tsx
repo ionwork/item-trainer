@@ -185,7 +185,7 @@ export function PlayerScreen({ onPick, onCafe }: { onPick: (p: Player) => void; 
   )
 }
 
-export function ChampionScreen({ player, onPick, onBack }: { player: Player; onPick: (me: Me) => void; onBack: () => void }) {
+export function ChampionScreen({ player, onPick }: { player: Player; onPick: (me: Me) => void }) {
   const weak = topConcepts(Object.entries(loadStats(player.id)).flatMap(([c, n]) => Array<string>(n).fill(c)))
   const [hover, setHover] = useState<string | null>(null)
   const random = () => onPick(player.champions[Math.floor(Math.random() * player.champions.length)] as Me)
@@ -194,10 +194,7 @@ export function ChampionScreen({ player, onPick, onBack }: { player: Player; onP
     <div className="mx-auto flex max-w-xl flex-col gap-6 py-6 sm:py-10">
       <Backdrop ids={player.champions.map((c) => PROFILES[c].championId)} active={hover} />
       <div className="[animation:rise_400ms_ease-out_both]">
-        <button type="button" onClick={onBack} className="text-sm text-muted hover:text-text">
-          ← Spieler wechseln
-        </button>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{player.name}, welchen Champion spielst du?</h1>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{player.name}, welchen Champion spielst du?</h1>
         <p className="mt-2 text-muted">Lies den Draft, plane deine Items und reagiere an fünf Checkpoints auf die Builds der Gegner.</p>
       </div>
       <List>
