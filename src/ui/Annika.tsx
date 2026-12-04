@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { Critter, Heart } from './Cafe'
+import { Critter, Heart } from './critters'
 import { ChampIcon } from './common'
 
 const GOLD = 'bg-[linear-gradient(100deg,#9c7433,#d9b56c,#fff6dc,#f3dfa6,#d9b56c,#9c7433)] bg-[length:200%_100%]'

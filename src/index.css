@@ -146,3 +146,24 @@
   60% { transform: scale(0.93, 1.08); }
   100% { transform: scale(1); }
 }
+
+/* Cafe minigames: camera flash, "Cuteeee!!!", heart burst, sleepy Zzz. */
+@keyframes flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(1.15) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+@keyframes burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot)); }
+}
+@keyframes zzz {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(36px, -70px) scale(1.2); }
+}

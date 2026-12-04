@@ -1,106 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-
-type Kind = 'poro' | 'cat'
-
-const CAT_COATS = [
-  { fur: '#f6a85f', light: '#ffdcb5' },
-  { fur: '#c9c3d6', light: '#eeebf4' },
-  { fur: '#fffaf6', light: '#ffffff' },
-  { fur: '#4a4152', light: '#776c84' },
-  { fur: '#e9c9a0', light: '#fbecd8' },
-]
-const INK = '#2a1f24'
-const LINE = 'rgba(80,40,70,.22)'
-
-function Eyes({ happy, l, r, y, big }: { happy: boolean; l: number; r: number; y: number; big: number }) {
-  if (happy)
-    return (
-      <g stroke={INK} strokeWidth="2.6" fill="none" strokeLinecap="round">
-        <path d={`M${l - 5} ${y + 1}q5-6 10 0`} />
-        <path d={`M${r - 5} ${y + 1}q5-6 10 0`} />
-      </g>
-    )
-  return (
-    <g>
-      <ellipse cx={l} cy={y} rx={big * 0.8} ry={big} fill={INK} />
-      <ellipse cx={r} cy={y} rx={big * 0.8} ry={big} fill={INK} />
-      <circle cx={l + 1.4} cy={y - 1.8} r={big * 0.35} fill="#fff" />
-      <circle cx={r + 1.4} cy={y - 1.8} r={big * 0.35} fill="#fff" />
-    </g>
-  )
-}
-
-const PORO_FLUFF: [number, number, number][] = [
-  [22, 56, 10], [27, 43, 11], [38, 36, 12], [52, 34, 12], [65, 38, 11], [75, 47, 10], [80, 61, 9], [20, 68, 9], [79, 72, 8],
-]
-
-function Poro({ happy }: { happy: boolean }) {
-  const shapes = (
-    <>
-      {PORO_FLUFF.map(([x, y, r]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
-      ))}
-      <ellipse cx="50" cy="65" rx="33" ry="26" />
-    </>
-  )
-  return (
-    <svg viewBox="0 0 100 100" width="100%" aria-hidden className="overflow-visible">
-      <ellipse cx="50" cy="93" rx="30" ry="5" fill="#000" opacity=".12" />
-      <path d="M49 34c-6-8 0-16 6-16-3 6 0 11 2 15z" fill="#fff" stroke={LINE} strokeWidth="1.2" />
-      <g fill="#fff" stroke={LINE} strokeWidth="2.4">{shapes}</g>
-      <g fill="#fff">{shapes}</g>
-      <g fill="#a8744c" stroke="#7d5235" strokeWidth="1.2" strokeLinejoin="round">
-        <path d="M31 45C24 30 7 29 4 43c-1 6 3 11 8 9 0-8 7-10 15-4z" />
-        <path d="M69 45c7-15 24-16 27-2 1 6-3 11-8 9 0-8-7-10-15-4z" />
-      </g>
-      <path d="M10 38c3-4 8-5 12-3M90 38c-3-4-8-5-12-3" stroke="#c99a72" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <ellipse cx="36" cy="88" rx="6.5" ry="4" fill="#ece5f1" />
-      <ellipse cx="64" cy="88" rx="6.5" ry="4" fill="#ece5f1" />
-      <ellipse cx="28" cy="66" rx="5" ry="3" fill="#ffadc6" opacity=".6" />
-      <ellipse cx="72" cy="66" rx="5" ry="3" fill="#ffadc6" opacity=".6" />
-      <Eyes happy={happy} l={38} r={62} y={57} big={5.4} />
-      <path d="M42 69c5 3 11 3 16 0 2 10-2 18-8 18s-10-8-8-18z" fill="#ff6f9c" />
-      <path d="M50 72v9" stroke="#e0507d" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M41 69c6 4 12 4 18 0" stroke={INK} strokeWidth="1.6" fill="none" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function Cat({ happy, coat }: { happy: boolean; coat: number }) {
-  const { fur, light } = CAT_COATS[coat % CAT_COATS.length] ?? CAT_COATS[0]!
-  return (
-    <svg viewBox="0 0 100 100" width="100%" aria-hidden className="overflow-visible">
-      <ellipse cx="50" cy="93" rx="26" ry="4.5" fill="#000" opacity=".12" />
-      <path d="M67 85c17 2 23-11 17-23-2-4-8-3-6 1 4 9-2 15-12 14z" fill={fur} stroke={LINE} strokeWidth="1.2" />
-      <ellipse cx="50" cy="74" rx="22" ry="17" fill={fur} stroke={LINE} strokeWidth="1.2" />
-      <ellipse cx="50" cy="78" rx="12" ry="11" fill={light} />
-      <ellipse cx="41" cy="89" rx="6" ry="3.8" fill={light} stroke={LINE} />
-      <ellipse cx="59" cy="89" rx="6" ry="3.8" fill={light} stroke={LINE} />
-      <path d="M28 41l2-24 16 13zM72 41l-2-24-16 13z" fill={fur} stroke={LINE} strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M31.5 35l1-12 9 8zM68.5 35l-1-12-9 8z" fill="#ffb6c8" />
-      <ellipse cx="50" cy="46" rx="25" ry="21" fill={fur} stroke={LINE} strokeWidth="1.2" />
-      <ellipse cx="50" cy="55" rx="9.5" ry="6.5" fill={light} />
-      <ellipse cx="34" cy="54" rx="4" ry="2.4" fill="#ff9fb8" opacity=".55" />
-      <ellipse cx="66" cy="54" rx="4" ry="2.4" fill="#ff9fb8" opacity=".55" />
-      <Eyes happy={happy} l={40} r={60} y={46} big={4.6} />
-      <path d="M47.5 51.5h5l-2.5 3z" fill="#ff8fae" />
-      <path d="M50 54.5q-2 3-4.5 1.5M50 54.5q2 3 4.5 1.5" stroke={INK} strokeWidth="1.3" fill="none" strokeLinecap="round" />
-      <g stroke={INK} strokeWidth=".9" opacity=".35" strokeLinecap="round">
-        <path d="M37 54l-13-2M37 56.5l-13 2.5M63 54l13-2M63 56.5l13 2.5" />
-      </g>
-    </svg>
-  )
-}
-
-export function Critter({ kind, coat = 0, happy = false }: { kind: Kind; coat?: number; happy?: boolean }) {
-  return kind === 'poro' ? <Poro happy={happy} /> : <Cat happy={happy} coat={coat} />
-}
-
-export const Heart = ({ className = '', style }: { className?: string; style?: CSSProperties }) => (
-  <svg viewBox="0 0 24 24" className={className} style={style} aria-hidden>
-    <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5c93" stroke="#fff" strokeWidth="1.5" />
-  </svg>
-)
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { CAT_COATS, Critter, Heart, type Kind } from './critters'
+import { Nails } from './Nails'
+import { Cuddle } from './Cuddle'
 
 interface Guest {
   id: number
@@ -133,6 +34,8 @@ const makeGuest = (atDoor: boolean, kind?: Kind): Guest => ({
 export function Cafe() {
   const [guests, setGuests] = useState<Guest[]>(() => [makeGuest(false, 'cat'), makeGuest(false, 'poro'), makeGuest(false, 'cat')])
   const [pets, setPets] = useState(0)
+  const [mode, setMode] = useState<'cafe' | 'nails' | 'cuddle'>('cafe')
+  const backToCafe = useCallback(() => setMode('cafe'), [])
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -191,6 +94,12 @@ export function Cafe() {
     setTimeout(() => update(id, (g) => ({ ...g, hearts: g.hearts.filter((h) => h !== heart) })), 1300)
   }
 
+  if (mode === 'nails') return <Nails onDone={backToCafe} />
+  if (mode === 'cuddle') return <Cuddle onDone={backToCafe} />
+
+  const sign =
+    'absolute top-[43%] z-[160] flex -translate-y-1/2 items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-black text-[#d0457a] shadow-[0_8px_24px_-8px_#ff5c93] ring-2 ring-[#ff9cc2] transition hover:scale-105 hover:ring-[#ff5c93] active:scale-95 sm:px-4 sm:text-sm'
+
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-4 py-4 [animation:card-in_500ms_cubic-bezier(.2,.8,.2,1)_both]">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -236,6 +145,20 @@ export function Cafe() {
         {/* Floor: checkered tiles and a round rug. */}
         <div className="absolute inset-x-0 bottom-0 h-[55%] bg-[conic-gradient(#ffe1ec_25%,#fff7fa_0_50%,#ffe1ec_0_75%,#fff7fa_0)] bg-[length:72px_72px]" />
         <div className="absolute bottom-[10%] left-1/2 h-[26%] w-[56%] -translate-x-1/2 rounded-[50%] bg-[#ffb3cf]/70 shadow-[inset_0_0_0_8px_#ffc9dd]" />
+
+        {/* Minigames: nail salon on the left, cuddling on the right. */}
+        <button type="button" onClick={() => setMode('nails')} className={`${sign} left-[3%]`}>
+          <svg viewBox="0 0 28 40" className="h-6 w-4" aria-hidden>
+            <rect x="9" y="1" width="10" height="13" rx="2.5" fill="#3a2a35" />
+            <rect x="3" y="15" width="22" height="24" rx="7" fill="#ff5c93" />
+            <rect x="6.5" y="18" width="4" height="12" rx="2" fill="#fff" opacity=".55" />
+          </svg>
+          Poro Nägelmeisterin
+        </button>
+        <button type="button" onClick={() => setMode('cuddle')} className={`${sign} right-[3%]`}>
+          <Heart className="h-5 w-5 [animation:bob_1.4s_ease-in-out_infinite]" />
+          Poro oder Kitty cuddlen
+        </button>
 
         {pets === 0 && (
           <p className="pointer-events-none absolute bottom-4 left-1/2 z-[200] -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-[#d0457a] shadow [animation:bob_1.6s_ease-in-out_infinite]">
