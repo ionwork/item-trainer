@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { DODGE_CHANCE, DODGE_PRESSES, findTarget, MAX_HP, pickText, rank, runSpeed, WAVE_KILLS, wpm, zoneAt } from '../engine/typing'
+import { bossLines, DODGE_CHANCE, DODGE_PRESSES, findTarget, MAX_HP, pickRow, pickText, rank, runSpeed, WAVE_KILLS, wpm, ZONE_LEN } from '../engine/typing'
 import { loadTrack, saveTrack } from './trackStore'
 
 const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ012345789Z:."=*+-<>|'
@@ -30,14 +30,41 @@ const ROOM_H = 3
 const SEG = 3
 const ROOM_EVERY = 15
 const DOOR = 0.85
+const BOSS_SCALE = 2.3
+const BOSS_STOP_Z = 7
 
 /** Zones in running order. ground: how far below the eye the floor is; roll: camera roll. */
 const ZONES = [
-  { name: 'STRASSE', ground: 1.3, roll: 0, walls: 0 },
-  { name: 'DURCHS GEBÄUDE', ground: 1.3, roll: 0, walls: 1 },
-  { name: 'HIMMEL · ALLES STEHT KOPF', ground: 12, roll: Math.PI, walls: 0 },
-  { name: 'DIE WAND IST DER BODEN', ground: 1.3, roll: -Math.PI / 2, walls: 0 },
+  { name: 'STRASSE', boss: 'WÄCHTER DER STRASSE', ground: 1.3, roll: 0, walls: 0 },
+  { name: 'DURCHS GEBÄUDE', boss: 'WÄCHTER DER FLURE', ground: 1.3, roll: 0, walls: 1 },
+  { name: 'HIMMEL · ALLES STEHT KOPF', boss: 'WÄCHTER DES HIMMELS', ground: 12, roll: Math.PI, walls: 0 },
+  { name: 'DIE WAND IST DER BODEN', boss: 'WÄCHTER DER WAND', ground: 1.3, roll: -Math.PI / 2, walls: 0 },
 ] as const
+
+/** Letter dive between zones, in ms: lift the letter, fall into it, turn to see the row, then wait for the missing letter. */
+const DIVE_LIFT = 900
+const DIVE_IN = 1700
+const DIVE_TURN = 3000
+const DIVE_OUT = 700
+
+/** A tile of glyphs: giant letters are filled with it, so every letter is made of letters. */
+function makeTile() {
+  const c = document.createElement('canvas')
+  c.width = 120
+  c.height = 120
+  const g = c.getContext('2d')!
+  g.fillStyle = '#012a10'
+  g.fillRect(0, 0, 120, 120)
+  g.font = `11px ${KANA}`
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  for (let y = 0; y < 10; y++)
+    for (let x = 0; x < 10; x++) {
+      g.fillStyle = Math.random() < 0.1 ? '#e0ffe8' : `rgba(0,${170 + Math.floor(Math.random() * 85)},80,${0.5 + Math.random() * 0.5})`
+      g.fillText(glyph(), x * 12 + 6, y * 12 + 6)
+    }
+  return c
+}
 const SKY = 2
 
 // ---------------------------------------------------------------------------------------------
@@ -172,6 +199,18 @@ interface Agent {
   hx: number
   hy: number
   sh: number
+  /** Guardians carry more sentences: each one typed is a hit. */
+  boss?: { lines: string[]; max: number }
+}
+interface Dive {
+  t0: number
+  word: string
+  missing: number
+  /** Where the letter was plucked from: the guardian or a building. */
+  sx: number
+  sy: number
+  solvedAt: number
+  wrongAt: number
 }
 interface Bullet {
   x0: number
@@ -220,6 +259,11 @@ interface Game {
   zone: number
   breach: number
   breachGlyphs: string[]
+  zoneDist: number
+  loop: number
+  bossOn: boolean
+  bosses: number
+  dive: Dive | null
 }
 const newGame = (): Game => ({
   agents: [],
@@ -251,6 +295,11 @@ const newGame = (): Game => ({
   zone: 0,
   breach: 0,
   breachGlyphs: [],
+  zoneDist: 0,
+  loop: 0,
+  bossOn: false,
+  bosses: 0,
+  dive: null,
 })
 
 type Phase = 'title' | 'play' | 'dying' | 'end'
@@ -266,6 +315,8 @@ interface Hud {
   zone: number
   dodge: { got: number; left: number } | null
   dodgeResult: boolean | null
+  boss: { hp: number; max: number } | null
+  dive: 'fly' | 'type' | null
 }
 
 export function Simulation({ onExit }: { onExit: () => void }) {
@@ -276,10 +327,10 @@ export function Simulation({ onExit }: { onExit: () => void }) {
   const game = useRef<Game>(newGame())
   const phaseRef = useRef<Phase>('title')
   const [phase, setPhaseState] = useState<Phase>('title')
-  const [hud, setHud] = useState<Hud>({ hp: MAX_HP, kills: 0, wave: 0, combo: 0, wpm: 0, speed: 0, dist: 0, zone: 0, dodge: null, dodgeResult: null })
+  const [hud, setHud] = useState<Hud>({ hp: MAX_HP, kills: 0, wave: 0, combo: 0, wpm: 0, speed: 0, dist: 0, zone: 0, dodge: null, dodgeResult: null, boss: null, dive: null })
   const [banner, setBanner] = useState<{ text: string; n: number } | null>(null)
   const [track, setTrack] = useState<File | null>(null)
-  const [final, setFinal] = useState({ kills: 0, wave: 0, wpm: 0, acc: 100, secs: 0, best: 0, dist: 0 })
+  const [final, setFinal] = useState({ kills: 0, wave: 0, wpm: 0, acc: 100, secs: 0, best: 0, dist: 0, bosses: 0 })
   const audio = useRef<{ el: HTMLAudioElement; ctx: AudioContext; gain: GainNode; filter: BiquadFilterNode } | null>(null)
 
   const setPhase = useCallback((p: Phase) => {
@@ -317,6 +368,10 @@ export function Simulation({ onExit }: { onExit: () => void }) {
     const towers = Array.from({ length: 48 }, (_, i) => tower(1 + (i * FAR) / 48, false))
     const clouds = Array.from({ length: 140 }, () => ({ x: rand(-26, 26), y: rand(-4, 10), z: rand(1, FAR), ch: glyph() }))
     const streaks = Array.from({ length: 160 }, () => ({ a: Math.random() * Math.PI * 2, r: Math.random(), v: 0.4 + Math.random() }))
+    const field = Array.from({ length: 170 }, () => ({ x: rand(-16, 22), y: rand(-7, 7), z: rand(-8, 14), ch: glyph() }))
+    let tile = makeTile()
+    let pattern = g1.createPattern(tile, 'repeat')!
+    let tileAt = 0
     const FS = 16
     let W = 0
     let H = 0
@@ -381,10 +436,45 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         const tier = g.speed > 24 ? 3 : g.speed > 18 ? 2 : g.speed > 12 ? 1 : 0
         if (tier > g.speedTier) say(['', 'SCHNELLER', 'NOCH SCHNELLER', 'LICHTGESCHWINDIGKEIT'][tier]!)
         g.speedTier = tier
-        const zone = zoneAt(g.dist, ZONES.length)
-        if (zone !== g.zone) {
-          // Break through into the next zone.
+        if (!g.bossOn && !g.dive) g.zoneDist += v * realDt
+        // End of the zone: the guardian steps out of the code.
+        if (!g.bossOn && !g.dive && g.zoneDist >= ZONE_LEN) {
+          const lines = bossLines(3 + Math.min(2, g.loop))
+          const taken = new Set(g.agents.map((a) => a.text[0]!))
+          const first = Math.max(0, lines.findIndex((l) => !taken.has(l[0]!)))
+          const text = lines.splice(first, 1)[0]!
+          g.bossOn = true
+          g.agents.push({
+            x: 0,
+            z: 24,
+            text,
+            typed: 0,
+            speed: 2.4,
+            state: 'spawn',
+            t: 0,
+            walk: 0,
+            fireIn: 0,
+            variant: 0,
+            fly: g.zone === SKY,
+            y: 0.9,
+            sx: 0,
+            sy: 0,
+            hx: 0,
+            hy: 0,
+            sh: 0,
+            boss: { lines, max: lines.length + 1 },
+          })
+          g.glitchUntil = now + 500
+          say(ZONES[g.zone]!.boss)
+        }
+        // The missing letter is typed: fall into it and come out in the next zone.
+        if (g.dive && g.dive.solvedAt && now - g.dive.solvedAt > DIVE_OUT) {
+          g.dive = null
+          const zone = (g.zone + 1) % ZONES.length
+          if (zone === 0) g.loop++
           g.zone = zone
+          g.zoneDist = 0
+          g.spawnIn = 1.5
           g.breach = now
           g.breachGlyphs = Array.from({ length: 10 }, glyph)
           g.glitchUntil = now + 300
@@ -416,7 +506,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         g.spawnIn -= dt
         const alive = g.agents.filter((a) => a.state !== 'dead')
         const maxAlive = Math.min(6, 2 + Math.floor(g.wave / 2))
-        if (g.spawnIn <= 0 && alive.length < maxAlive) {
+        if (g.spawnIn <= 0 && alive.length < maxAlive && !g.bossOn && !g.dive) {
           const taken = new Set(alive.map((a) => a.text[0]!))
           const span = g.zone === 1 ? 1.4 : g.zone === SKY ? 2.8 : 2.1
           g.agents.push({
@@ -448,9 +538,9 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           } else if (a.state === 'walk') {
             a.z -= a.speed * dt
             a.walk += dt * (1.2 + a.speed * 0.4)
-            if (a.z <= STOP_Z) {
+            if (a.z <= (a.boss ? BOSS_STOP_Z : STOP_Z)) {
               a.state = 'aim'
-              a.fireIn = 1.1
+              a.fireIn = a.boss ? 1.6 : 1.1
             }
           } else if (a.state === 'aim') {
             a.fireIn -= dt
@@ -459,8 +549,9 @@ export function Simulation({ onExit }: { onExit: () => void }) {
               const lucky = !!g.dodge || Math.random() < DODGE_CHANCE
               if (lucky && !g.dodge) g.dodge = { until: now + DODGE_MS, got: 0 }
               const feet = a.fly ? a.y : cam.ground
-              g.bullets.push({ x0: a.x + 0.12, y0: feet - AGENT_H * 0.62, z0: a.z, xEnd: rand(-0.35, 0.35), p: 0, dodgeable: lucky, dodged: false })
-              a.fireIn = Math.max(1.4, 2.8 - g.wave * 0.15)
+              const scale = a.boss ? BOSS_SCALE : 1
+              g.bullets.push({ x0: a.x + 0.12 * scale, y0: feet - AGENT_H * scale * 0.62, z0: a.z, xEnd: rand(-0.35, 0.35), p: 0, dodgeable: lucky, dodged: false })
+              a.fireIn = a.boss ? Math.max(1.8, 3.2 - g.loop * 0.3) : Math.max(1.4, 2.8 - g.wave * 0.15)
             }
           }
         }
@@ -497,6 +588,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           secs: Math.round(ms / 1000),
           best: g.best,
           dist: Math.round(g.dist),
+          bosses: g.bosses,
         })
         setPhase('end')
       }
@@ -734,7 +826,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           z: a.z,
           draw: () => {
             const feet = a.fly ? a.y + Math.sin(now / 380 + a.walk * 3) * 0.12 : ground
-            const h = (AGENT_H * fl) / a.z
+            const h = (AGENT_H * (a.boss ? BOSS_SCALE : 1) * fl) / a.z
             const w = h * 0.4
             const x = sx(a.x, a.z) - w / 2
             const y = sy(feet, a.z) - h
@@ -776,7 +868,18 @@ export function Simulation({ onExit }: { onExit: () => void }) {
               g1.fillRect(x - 4, y + h * p - 1, w + 8, 2)
               g1.font = `12px ${KANA}`
               for (let k = 0; k < 6; k++) g1.fillText(glyph(), x + Math.random() * w, y + h * p + Math.random() * h * (1 - p))
-            } else g1.drawImage(spr, x, y, w, h)
+            } else {
+              if (a.boss) {
+                // The guardian never quite holds still: ghost copies tear off to the sides.
+                g1.shadowBlur = 40
+                g1.globalAlpha = 0.35
+                const j = Math.sin(now / 90) * w * 0.12
+                g1.drawImage(spr, x - j - w * 0.06, y, w, h)
+                g1.drawImage(spr, x + j + w * 0.06, y + Math.cos(now / 120) * h * 0.02, w, h)
+                g1.globalAlpha = 1
+              }
+              g1.drawImage(spr, x, y, w, h)
+            }
             g1.shadowBlur = 0
             g1.globalAlpha = 1
             if (a.state === 'aim' && a.fireIn < 0.45 && Math.floor(now / 70) % 2) {
@@ -823,34 +926,57 @@ export function Simulation({ onExit }: { onExit: () => void }) {
       g1.textAlign = 'start'
       g.agents.forEach((a, i) => {
         if (a.state !== 'walk' && a.state !== 'aim') return
-        const size = Math.round(Math.min(26, Math.max(14, 12 + 34 / a.z)))
+        const targeted = g.target === i
+        // The guardian's sentence is long: it sits large above the HUD instead of over its head.
+        const size = a.boss
+          ? Math.round(Math.min(34, Math.max(16, (W - 60) / (a.text.length * 0.62))))
+          : Math.round(Math.min(26, Math.max(14, 12 + 34 / a.z)))
         g1.font = `bold ${size}px ${MONO}`
         const done = a.text.slice(0, a.typed)
-        const rest = a.text.slice(a.typed)
+        const next = a.text[a.typed] ?? ''
+        // Corruption scrambles a letter for a frame, more often the worse it gets.
+        const rest0 = a.text.slice(a.typed + 1)
+        const rest = corr > 0.2 && Math.random() < corr * 0.06 ? rest0.replace(/./, glyph()) : rest0
         const tw = g1.measureText(a.text).width
-        // Beyond the head, whichever way the camera has turned the agent.
-        const dl = Math.hypot(a.hx - a.sx, a.hy - a.sy) || 1
-        const lx = clamp(a.hx + ((a.hx - a.sx) / dl) * size * 1.2 - tw / 2, 10, W - tw - 10)
-        const ly = clamp(a.hy + ((a.hy - a.sy) / dl) * size * 1.2 + size * 0.35, size + 10, H - 70)
-        const targeted = g.target === i
-        g1.globalAlpha = clamp01(1.4 - a.z / 26)
-        g1.fillStyle = 'rgba(0,0,0,.78)'
-        g1.strokeStyle = targeted ? '#ffffff' : 'rgba(0,255,102,.55)'
+        let lx: number
+        let ly: number
+        if (a.boss) {
+          lx = (W - tw) / 2
+          ly = H - 96
+        } else {
+          // Beyond the head, whichever way the camera has turned the agent.
+          const dl = Math.hypot(a.hx - a.sx, a.hy - a.sy) || 1
+          lx = clamp(a.hx + ((a.hx - a.sx) / dl) * size * 1.2 - tw / 2, 10, W - tw - 10)
+          ly = clamp(a.hy + ((a.hy - a.sy) / dl) * size * 1.2 + size * 0.35, size + 10, H - 70)
+        }
+        g1.globalAlpha = a.boss ? 1 : clamp01(1.4 - a.z / 26)
+        g1.fillStyle = 'rgba(0,0,0,.82)'
+        g1.strokeStyle = targeted || a.boss ? '#ffffff' : 'rgba(0,255,102,.55)'
         g1.lineWidth = targeted ? 2 : 1
         g1.beginPath()
-        g1.roundRect(lx - 8, ly - size, tw + 16, size * 1.45, 6)
+        g1.roundRect(lx - 10, ly - size, tw + 20, size * 1.5, 6)
         g1.fill()
         g1.stroke()
         g1.textBaseline = 'alphabetic'
-        g1.fillStyle = '#ffffff'
-        g1.shadowColor = GREEN
-        g1.shadowBlur = targeted ? 10 : 0
-        // Corruption scrambles a letter for a frame, more often the worse it gets.
-        const shown = corr > 0.2 && Math.random() < corr * 0.06 ? rest.replace(/./, glyph()) : rest
+        const wDone = g1.measureText(done).width
+        const wNext = g1.measureText(next).width
+        // Typed part fades back, the letter you need next sits in a bright box, the rest waits in white.
+        g1.fillStyle = 'rgba(0,255,102,.45)'
         g1.fillText(done, lx, ly)
-        g1.fillStyle = targeted ? '#b8ffd0' : GREEN
-        g1.fillText(shown, lx + g1.measureText(done).width, ly)
+        const blink = targeted ? 0.75 + Math.sin(now / 90) * 0.25 : 0.55
+        g1.fillStyle = targeted ? `rgba(220,255,232,${blink})` : 'rgba(0,255,102,.35)'
+        g1.shadowColor = GREEN
+        g1.shadowBlur = targeted ? 16 : 0
+        g1.fillRect(lx + wDone - 1, ly - size * 0.85, wNext + 2, size * 1.1)
         g1.shadowBlur = 0
+        g1.fillStyle = targeted ? '#000' : '#ffffff'
+        g1.fillText(next, lx + wDone, ly)
+        if (targeted) {
+          g1.fillStyle = '#ffffff'
+          g1.fillRect(lx + wDone - 1, ly + size * 0.3, wNext + 2, 3)
+        }
+        g1.fillStyle = targeted ? '#ffffff' : '#c8ffd8'
+        g1.fillText(rest, lx + wDone + wNext, ly)
         g1.globalAlpha = 1
         if (targeted) {
           const rr = Math.max(14, a.sh * 0.28)
@@ -926,6 +1052,150 @@ export function Simulation({ onExit }: { onExit: () => void }) {
         vg.addColorStop(1, `rgba(0,255,102,${(speedK - 0.3) * 0.3})`)
         g1.fillStyle = vg
         g1.fillRect(0, 0, W, H)
+      }
+
+      // ---- Letter dive between zones: into a letter, inside it a whole row, one letter missing ----
+      const d = g.dive
+      if (d && phase !== 'title') {
+        const t = now - d.t0
+        if (now - tileAt > 120) {
+          tileAt = now
+          tile = makeTile()
+          pattern = g1.createPattern(tile, 'repeat')!
+        }
+        const ease = (p: number) => p * p * (3 - 2 * p)
+        const first = d.word[0]!.toUpperCase()
+        /** A letter made of letters, glowing at the edges. sxk squeezes it like it turns in 3D. */
+        const bigLetter = (ch: string, x: number, y: number, s: number, alpha: number, sxk = 1) => {
+          if (s < 3) return
+          g1.save()
+          g1.translate(x, y)
+          g1.scale(sxk, 1)
+          g1.font = `900 ${Math.min(6000, s)}px ${MONO}`
+          g1.textAlign = 'center'
+          g1.textBaseline = 'middle'
+          pattern.setTransform(new DOMMatrix().scale(Math.max(0.3, s / 300)))
+          g1.globalAlpha = alpha
+          g1.fillStyle = pattern
+          g1.fillText(ch, 0, 0)
+          g1.lineWidth = Math.max(1, s / 90)
+          g1.strokeStyle = '#dcffe8'
+          g1.shadowColor = GREEN
+          g1.shadowBlur = Math.min(40, s / 8)
+          g1.strokeText(ch, 0, 0)
+          g1.restore()
+        }
+        if (t < DIVE_IN) {
+          // Lift the letter out of the guardian or the wall, spin it through dimensions, fall into it.
+          const lift = ease(clamp01(t / DIVE_LIFT))
+          const fall = clamp01((t - DIVE_LIFT) / (DIVE_IN - DIVE_LIFT))
+          g1.fillStyle = `rgba(0,0,0,${0.75 * lift + 0.25 * fall})`
+          g1.fillRect(0, 0, W, H)
+          const x = d.sx + (W / 2 - d.sx) * lift
+          const y = d.sy + (H / 2 - d.sy) * lift
+          const s = (40 + lift * lift * H * 0.75) * (1 + fall ** 3 * 14)
+          for (let j = 3; j >= 1; j--)
+            bigLetter(first, x + Math.cos(t / 150 + j) * j * 14 * lift, y + Math.sin(t / 170 + j) * j * 10 * lift, s * (1 + j * 0.14 * lift), 0.2, Math.cos(t / 260 + j * 1.3))
+          bigLetter(first, x, y, s, 1, 0.7 + 0.3 * Math.cos(t / 240))
+          if (fall > 0.55) {
+            // Inside the letter: nothing but code.
+            pattern.setTransform(new DOMMatrix().scale(2 + fall * 4))
+            g1.globalAlpha = (fall - 0.55) / 0.45
+            g1.fillStyle = pattern
+            g1.fillRect(0, 0, W, H)
+            g1.globalAlpha = 1
+          }
+        } else {
+          // The camera turns: the one letter was only the front of a whole row.
+          g1.fillStyle = 'rgba(0,0,0,.93)'
+          g1.fillRect(0, 0, W, H)
+          g1.save()
+          g1.translate(-((t / 30) % 120), 0)
+          pattern.setTransform(new DOMMatrix().scale(3))
+          g1.globalAlpha = 0.07
+          g1.fillStyle = pattern
+          g1.fillRect(0, 0, W + 120, H)
+          g1.restore()
+          g1.globalAlpha = 1
+          const turn = ease(clamp01((t - DIVE_IN) / (DIVE_TURN - DIVE_IN)))
+          const phi = (Math.PI / 2) * (1 - turn) + turn * (0.55 + Math.sin(t / 1600) * 0.12)
+          const n = d.word.length
+          const S = 1.35
+          const D = 9
+          const mid = ((n - 1) * S) / 2
+          const piv = mid * (1 - Math.sin(phi))
+          const F = Math.min(H * 0.9, (W * 0.86 * D) / (n * S))
+          const cP = Math.cos(phi)
+          const sP = Math.sin(phi)
+          const view = (x: number, y: number, z: number) => {
+            const X = x - piv
+            return { x: X * cP - z * sP, y, z: D + X * sP + z * cP }
+          }
+          // Solved: fly into the letter you typed.
+          const out = d.solvedAt ? ease(clamp01((now - d.solvedAt) / DIVE_OUT)) : 0
+          const m = view(d.missing * S, 0, 0)
+          const cam3 = (p: { x: number; y: number; z: number }) => ({ x: p.x - m.x * out, y: p.y, z: p.z - (m.z - 0.3) * out })
+          const items: { z: number; draw: () => void }[] = []
+          for (const f of field) {
+            const p = cam3(view(f.x, f.y, f.z))
+            if (p.z < 0.3) continue
+            items.push({
+              z: p.z,
+              draw: () => {
+                const s = (0.35 * F) / p.z
+                if (s < 4) return
+                g1.font = `${Math.round(Math.min(200, s))}px ${KANA}`
+                g1.fillStyle = `rgba(0,255,102,${clamp01(1 - p.z / 30) * 0.7})`
+                g1.fillText(f.ch, W / 2 + (p.x * F) / p.z, H / 2 + (p.y * F) / p.z)
+              },
+            })
+          }
+          for (let i = 0; i < n; i++) {
+            const p = cam3(view(i * S, 0, 0))
+            if (p.z < 0.3) continue
+            items.push({
+              z: p.z,
+              draw: () => {
+                const s = (1.15 * F) / p.z
+                const px = W / 2 + (p.x * F) / p.z
+                const py = H / 2 + (p.y * F) / p.z
+                const fog = clamp01(1.3 - p.z / 30)
+                if (i !== d.missing) return bigLetter(d.word[i]!.toUpperCase(), px, py, s, fog)
+                if (d.solvedAt) {
+                  bigLetter(d.word[i]!.toUpperCase(), px, py, s * (1 + Math.max(0, 0.3 - (now - d.solvedAt) / 1000)), 1)
+                  return
+                }
+                // The gap: a glowing empty slot with a blinking cursor and a beam pointing at it.
+                const wrong = now - d.wrongAt < 400
+                const jx = wrong ? Math.sin(now / 20) * 8 : 0
+                const bw = s * 0.62
+                const bh = s * 0.86
+                const beam = g1.createLinearGradient(0, 0, 0, py - bh / 2)
+                beam.addColorStop(0, 'rgba(0,255,102,0)')
+                beam.addColorStop(1, 'rgba(200,255,220,.35)')
+                g1.fillStyle = beam
+                g1.fillRect(px - bw / 2 + jx, 0, bw, py - bh / 2)
+                g1.fillStyle = 'rgba(0,255,102,.1)'
+                g1.strokeStyle = wrong ? '#ff3355' : `rgba(230,255,240,${0.6 + Math.sin(now / 120) * 0.4})`
+                g1.lineWidth = Math.max(2, s / 50)
+                g1.shadowColor = wrong ? '#ff3355' : GREEN
+                g1.shadowBlur = 30
+                g1.beginPath()
+                g1.roundRect(px - bw / 2 + jx, py - bh / 2, bw, bh, s / 20)
+                g1.fill()
+                g1.stroke()
+                g1.shadowBlur = 0
+                if (Math.floor(now / 350) % 2) {
+                  g1.fillStyle = '#ffffff'
+                  g1.fillRect(px - bw * 0.3 + jx, py + bh * 0.3, bw * 0.6, Math.max(3, s / 30))
+                }
+              },
+            })
+          }
+          items.sort((a, b) => b.z - a.z).forEach((it) => it.draw())
+          g1.textAlign = 'start'
+          g1.textBaseline = 'alphabetic'
+        }
       }
 
       // Breakthrough into a new zone: flash, warp, giant glyphs flying past.
@@ -1045,6 +1315,11 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           zone: g.zone,
           dodge: g.dodge ? { got: g.dodge.got, left: Math.max(0, g.dodge.until - now) } : null,
           dodgeResult: g.dodgeResult ? g.dodgeResult.ok : null,
+          boss: (() => {
+            const b = g.agents.find((a) => a.boss)?.boss
+            return b ? { hp: b.lines.length + 1, max: b.max } : null
+          })(),
+          dive: g.dive ? (now - g.dive.t0 >= DIVE_TURN && !g.dive.solvedAt ? 'type' : 'fly') : null,
         })
       }
       raf = requestAnimationFrame(frame)
@@ -1071,6 +1346,21 @@ export function Simulation({ onExit }: { onExit: () => void }) {
       g.combo = 0
       g.glitchUntil = performance.now() + 140
     }
+    // Between zones only the missing letter of the row counts.
+    const d = g.dive
+    if (d) {
+      const now = performance.now()
+      if (d.solvedAt || now - d.t0 < DIVE_TURN || ch === ' ') return
+      if (ch.toLowerCase() === d.word[d.missing]!.toLowerCase()) {
+        d.solvedAt = now
+        g.correct++
+        g.keyTimes.push(now)
+      } else {
+        d.wrongAt = now
+        miss()
+      }
+      return
+    }
     if (g.target === null) {
       if (ch === ' ') return
       const i = findTarget(
@@ -1093,14 +1383,59 @@ export function Simulation({ onExit }: { onExit: () => void }) {
     g.best = Math.max(g.best, g.combo)
     g.keyTimes.push(performance.now())
     if (a.typed < a.text.length) return
+    g.target = null
+    g.tracers.push({ x: a.sx, y: a.sy, t: 0 })
+    const burst = (n: number, power: number) => {
+      for (let k = 0; k < n; k++)
+        g.bits.push({
+          x: a.sx + rand(-0.2, 0.2) * a.sh,
+          y: a.sy + rand(-0.35, 0.65) * a.sh,
+          vx: rand(-160, 160) * power,
+          vy: rand(-260, 40) * power,
+          ch: glyph(),
+          life: rand(0.6, 1.3),
+        })
+    }
+    if (a.boss && a.boss.lines.length) {
+      // Guardian hit: it staggers back, sheds code and speaks its next sentence.
+      const taken = new Set(g.agents.filter((x) => x !== a).map((x) => x.text[0]!))
+      const k = Math.max(0, a.boss.lines.findIndex((l) => !taken.has(l[0]!)))
+      a.text = a.boss.lines.splice(k, 1)[0]!
+      a.typed = 0
+      a.z += 4
+      a.state = 'walk'
+      g.hitFlash = 0.5
+      g.glitchUntil = performance.now() + 350
+      burst(70, 1.6)
+      say('TREFFER')
+      return
+    }
     // Shot: the agent bursts into glyphs and you surge forward.
     a.state = 'dead'
-    g.target = null
     g.kills++
     g.boost = Math.min(8, g.boost + 2.5)
-    g.tracers.push({ x: a.sx, y: a.sy, t: 0 })
-    for (let k = 0; k < 46; k++)
-      g.bits.push({ x: a.sx + rand(-0.2, 0.2) * a.sh, y: a.sy + rand(-0.35, 0.65) * a.sh, vx: rand(-160, 160), vy: rand(-260, 40), ch: glyph(), life: rand(0.6, 1.3) })
+    burst(a.boss ? 260 : 46, a.boss ? 3 : 1)
+    if (a.boss) {
+      // Guardian down: pluck one letter out of it, or out of a building, and dive into it.
+      const now = performance.now()
+      const fromBuilding = Math.random() < 0.4
+      const row = pickRow()
+      g.bossOn = false
+      g.bosses++
+      g.agents = []
+      g.bullets = []
+      g.dive = {
+        t0: now,
+        word: row.word,
+        missing: row.missing,
+        sx: fromBuilding ? window.innerWidth * (Math.random() < 0.5 ? 0.12 : 0.88) : a.sx,
+        sy: fromBuilding ? window.innerHeight * 0.3 : a.sy,
+        solvedAt: 0,
+        wrongAt: 0,
+      }
+      say(fromBuilding ? 'EIN BUCHSTABE LÖST SICH AUS DER WAND' : 'WÄCHTER GELÖSCHT')
+      return
+    }
     g.agents = g.agents.filter((x) => x.state !== 'dead')
     if (g.combo === 25) say('SAUBER')
     if (g.combo === 60) say('UNAUFHALTSAM')
@@ -1181,7 +1516,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
             <div className="max-w-lg space-y-2 rounded bg-black/70 p-4 text-sm leading-relaxed text-[#9dffc0] [animation:fade-in_1s_ease-out_.8s_both]">
               <p>Du rennst durch die Stadt aus Code. Agenten tauchen aus der Schrift auf und kommen auf dich zu.</p>
               <p>Tippe das Wort über einem Agenten, um ihn abzuschießen. Der erste Buchstabe wählt das Ziel, Backspace löst es wieder.</p>
-              <p>Je schneller du tippst, desto schneller rennst du: durch Gebäude, durch Zimmer, hoch in den Himmel, wo alles Kopf steht.</p>
+              <p>Je schneller du tippst, desto schneller rennst du: durch Gebäude, durch Zimmer, hoch in den Himmel, wo alles Kopf steht. Am Ende jeder Zone wartet ein Wächter, danach fällst du in einen Buchstaben und musst den fehlenden tippen.</p>
               <p>Bist du zu langsam, schießen sie zurück. Mit 25 % Glück kommt die Zeitlupe: LEERTASTE hämmern. Jeder Treffer zerfrisst die Simulation, bis alles rot ist und zerbricht.</p>
             </div>
             <div className="flex flex-col items-center gap-2 text-xs text-[#9dffc0]/80 [animation:fade-in_1s_ease-out_1.2s_both]">
@@ -1252,6 +1587,23 @@ export function Simulation({ onExit }: { onExit: () => void }) {
           </div>
         )}
 
+        {hud.boss && phase === 'play' && (
+          <div className="pointer-events-none absolute inset-x-0 top-14 z-10 mx-auto flex w-[min(90vw,520px)] flex-col items-center gap-1.5 text-center sm:top-4">
+            <span className="text-xs font-bold tracking-[0.4em] text-white [text-shadow:0_0_12px_#00ff66] sm:text-sm">{ZONES[hud.zone]!.boss}</span>
+            <span className="flex w-full gap-1">
+              {Array.from({ length: hud.boss.max }, (_, i) => (
+                <span key={i} className={`h-2.5 flex-1 transition-colors duration-300 ${i < hud.boss!.hp ? 'bg-white shadow-[0_0_10px_#00ff66]' : 'bg-white/10'}`} />
+              ))}
+            </span>
+          </div>
+        )}
+
+        {hud.dive === 'type' && phase === 'play' && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-[12%] z-10 text-center text-sm font-bold tracking-[0.4em] text-white [animation:mx-pulse_600ms_ease-in-out_infinite_alternate] [text-shadow:0_0_14px_#00ff66] sm:text-xl">
+            TIPPE DEN FEHLENDEN BUCHSTABEN
+          </div>
+        )}
+
         {hud.dodge && phase === 'play' && (
           <div className="pointer-events-none absolute inset-x-0 top-[58%] z-10 flex flex-col items-center gap-3 text-center">
             <span className="text-xs tracking-[0.5em] text-[#dcffe8]">ZEITLUPE · GLÜCK GEHABT</span>
@@ -1289,6 +1641,7 @@ export function Simulation({ onExit }: { onExit: () => void }) {
                 ['AGENTEN', String(final.kills)],
                 ['WELLE', String(final.wave)],
                 ['STRECKE', `${final.dist} m`],
+                ['WÄCHTER', String(final.bosses)],
                 ['WPM', String(final.wpm)],
                 ['GENAUIGKEIT', `${final.acc} %`],
                 ['BESTE COMBO', String(final.best)],

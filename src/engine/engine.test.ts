@@ -286,7 +286,7 @@ describe('Susi-Regler', () => {
   })
 })
 
-import { findTarget, pickText, runSpeed, TEXTS, wpm, ZONE_LEN, zoneAt } from './typing'
+import { bossLines, findTarget, pickRow, pickText, runSpeed, TEXTS, wpm } from './typing'
 
 describe('Code-Simulation (Agenten-Shooter)', () => {
   it('lebende Agenten haben nie denselben Anfangsbuchstaben', () => {
@@ -325,9 +325,17 @@ describe('Code-Simulation (Agenten-Shooter)', () => {
     expect(runSpeed(1000, 20, 10)).toBe(30)
   })
 
-  it('Zonen wechseln nach Strecke und fangen wieder von vorn an', () => {
-    expect(zoneAt(0, 4)).toBe(0)
-    expect(zoneAt(ZONE_LEN, 4)).toBe(1)
-    expect(zoneAt(ZONE_LEN * 4 + 1, 4)).toBe(0)
+  it('Boss bekommt verschiedene Sätze', () => {
+    const lines = bossLines(5)
+    expect(new Set(lines).size).toBe(5)
+  })
+
+  it('Buchstabenreihe: fehlender Buchstabe nie der erste und immer im Wort', () => {
+    for (let i = 0; i < 200; i++) {
+      const { word, missing } = pickRow()
+      expect(word.length).toBeGreaterThanOrEqual(5)
+      expect(missing).toBeGreaterThanOrEqual(1)
+      expect(missing).toBeLessThan(word.length)
+    }
   })
 })

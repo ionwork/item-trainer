@@ -67,9 +67,40 @@ export function rank(kills: number) {
   return 'Du bist der Code'
 }
 
-/** World units per zone: street, building, sky, wall. Faster typing reaches the next one sooner. */
+/** World units per zone: street, building, sky, wall. Faster typing reaches the boss sooner. */
 export const ZONE_LEN = 240
-export const zoneAt = (dist: number, count: number) => Math.floor(dist / ZONE_LEN) % count
 
 /** Run speed: typing speed drives it, waves and kill boosts add on top. */
 export const runSpeed = (wpm: number, wave: number, boost: number) => Math.min(30, 5 + wpm * 0.11 + wave * 0.35 + boost)
+
+/** A guardian at the end of every zone: each sentence typed is one hit. */
+export const BOSS_TEXTS = [
+  'Du kannst nicht gewinnen.',
+  'Ich bin überall gleichzeitig.',
+  'Diese Stadt gehört dem System.',
+  'Jeder Ausgang ist eine Falle.',
+  'Du bist nur eine Zeile Code.',
+  'Ich lösche dich Zeichen für Zeichen.',
+  'Niemand tippt schneller als ich.',
+  'Hinter jedem Spiegel warte ich.',
+  'Kein Fehler bleibt unbemerkt.',
+  'Alles hier wurde für dich geschrieben.',
+  'Gib auf und schlaf weiter.',
+  'Vor mir gibt es kein Versteck.',
+  'Mein Name ist Programm.',
+  'Zurück in die Zelle mit dir.',
+]
+
+export function bossLines(count: number, rand = Math.random) {
+  const pool = [...BOSS_TEXTS]
+  const out: string[] = []
+  while (out.length < count && pool.length) out.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]!)
+  return out
+}
+
+/** The row of letters between zones: one letter is missing and must be typed to pass. Never the first one, that is the letter you dived into. */
+export function pickRow(rand = Math.random) {
+  const words = TEXTS[0]!.filter((w) => w.length >= 5)
+  const word = words[Math.floor(rand() * words.length)]!
+  return { word, missing: 1 + Math.floor(rand() * (word.length - 1)) }
+}
