@@ -3,12 +3,10 @@ import { loadDDragon, type DDData } from './data/ddragon'
 import { DATA_PATCH, type Me } from './engine/knowledge'
 import { generateDraft, type Draft } from './engine/draft'
 import { loadStats, weightFor } from './engine/progress'
-import { loadPlayer, PLAYERS, savePlayer, type Player } from './engine/players'
+import { loadPlayer, savePlayer, type Player } from './engine/players'
 import type { StrategyFeedback } from './engine/strategy'
 import type { Verdict } from './engine/evaluate'
 import { Button, DDContext } from './ui/common'
-import { AO3, loadSusiStep, saveSusiStep, type SusiStep } from './engine/susi'
-import { SusiScreen } from './ui/Susi'
 import { Cafe } from './ui/Cafe'
 import { Simulation } from './ui/Simulation'
 import { ChampionScreen, Intro, PlayerScreen, wantsIntro } from './ui/Start'
@@ -43,8 +41,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [phase, setPhase] = useState<Phase>('menu')
   const [player, setPlayer] = useState<Player | null>(loadPlayer)
-  const [susi, setSusiState] = useState<SusiStep | null>(loadSusiStep)
-  const [intro, setIntro] = useState(() => !loadSusiStep() && wantsIntro())
+  const [intro, setIntro] = useState(wantsIntro)
   const endIntro = useCallback(() => setIntro(false), [])
   const [run, setRun] = useState<Run | null>(null)
   const [cafe, setCafe] = useState(false)
@@ -56,24 +53,7 @@ export default function App() {
     loadDDragon().then(setDD, (e: unknown) => setError(e instanceof Error ? e.message : String(e)))
   }
   useEffect(load, [])
-  // Back from AO3 may restore this page from the bfcache with stale state: reload to read the stored step.
-  useEffect(() => {
-    const onShow = (e: PageTransitionEvent) => e.persisted && location.reload()
-    window.addEventListener('pageshow', onShow)
-    return () => window.removeEventListener('pageshow', onShow)
-  }, [])
-
-  const setSusi = (s: SusiStep | null) => {
-    saveSusiStep(s)
-    setSusiState(s)
-  }
-
   const pickPlayer = (p: Player | null) => {
-    if (p?.id === 'susi' && !susi) {
-      saveSusiStep('funny')
-      location.href = AO3
-      return
-    }
     savePlayer(p)
     setPlayer(p)
   }
@@ -112,23 +92,6 @@ export default function App() {
         <p className="mt-4 text-muted">Lade Items und Champions von Data Dragon …</p>
       </div>
     )
-  else if (susi)
-    body = (
-      <SusiScreen
-        key={susi}
-        step={susi}
-        onStep={setSusi}
-        onFail={() => setSusi(null)}
-        onDone={() => {
-          setSusi(null)
-          const p = PLAYERS.find((x) => x.id === 'susi')
-          if (p) {
-            savePlayer(p)
-            setPlayer(p)
-          }
-        }}
-      />
-    )
   else if (cafe) body = <Cafe />
   else if (!player) body = <PlayerScreen onPick={pickPlayer} onCafe={() => setCafe(true)} onSecret={() => setSecret(true)} />
   else if (phase === 'menu' || !run)
@@ -164,8 +127,8 @@ export default function App() {
             <button type="button" className="font-semibold" onClick={() => setPhase('menu')}>
               Item-Trainer
             </button>
-            {/* Every page but Susi's gauntlet and the select itself gets a way back to "Wer bist du?". */}
-            {dd && !susi && (player || cafe) && (
+            {/* Every page but the select itself gets a way back to "Wer bist du?". */}
+            {dd && (player || cafe) && (
               <button
                 type="button"
                 onClick={backToSelect}

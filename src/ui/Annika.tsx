@@ -122,7 +122,7 @@ export function Goddess({ onSusi, onCafe, onClose }: { onSusi: () => void; onCaf
             </span>
             <span>
               <span className="block font-semibold">Mich über Susi lustig machen</span>
-              <span className="block text-sm text-muted">Ab zu Susis Prüfung</span>
+              <span className="block text-sm text-muted">Ab zu Susis Champions</span>
             </span>
           </button>
           <button type="button" onClick={onCafe} className={`${card} [animation:card-in_600ms_cubic-bezier(.2,.8,.2,1)_1650ms_both]`}>

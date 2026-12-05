@@ -4,6 +4,7 @@ import { CHAMPIONS, CONCEPTS, PROFILES, type Me } from '../engine/knowledge'
 import { PLAYERS, type Player } from '../engine/players'
 import { loadStats, topConcepts } from '../engine/progress'
 import { AnnikaBlock, Goddess } from './Annika'
+import { Critter } from './critters'
 import { ARCHETYPE_LABEL, ChampIcon, ItemIcon, ROLE_LABEL } from './common'
 
 /** One row of the selection list: round icon, bold name, muted sub line, extra content on the right. */
@@ -99,7 +100,7 @@ export function PlayerScreen({ onPick, onCafe, onSecret }: { onPick: (p: Player)
   const choose = (p: Player) => {
     if (chosen) return
     setChosen(p)
-    setTimeout(() => onPick(p), 550)
+    setTimeout(() => onPick(p), p.id === 'susi' ? 2200 : 550)
   }
 
   return (
@@ -179,11 +180,35 @@ export function PlayerScreen({ onPick, onCafe, onSecret }: { onPick: (p: Player)
           onCafe={onCafe}
           onSusi={() => {
             const susi = PLAYERS.find((p) => p.id === 'susi')
-            if (susi) onPick(susi)
+            setGoddess(false)
+            if (susi) choose(susi)
           }}
         />
       )}
+      {chosen?.id === 'susi' && <SusiHey onClick={() => onPick(chosen)} />}
     </>
+  )
+}
+
+/** Short hello for Susi with a few bobbing poros; click skips it. */
+function SusiHey({ onClick }: { onClick: () => void }) {
+  return (
+    <div
+      role="status"
+      onClick={onClick}
+      className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-bg/90 p-4 text-center backdrop-blur-sm [animation:rise_300ms_ease-out_both]">
+      <h2 className="text-5xl font-black tracking-tight sm:text-7xl">Heyy Susi</h2>
+      <p className="mt-3 text-xl text-muted sm:text-2xl">Have fun!</p>
+      <div className="mt-8 flex gap-3">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="w-16 [animation:card-in_500ms_cubic-bezier(.2,.8,.2,1)_both] sm:w-20" style={{ animationDelay: `${200 + i * 120}ms` }}>
+            <span className="block [animation:bob_1.6s_ease-in-out_infinite]" style={{ animationDelay: `${-i * 0.3}s` }}>
+              <Critter kind="poro" happy={i === 1} />
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }
 

@@ -274,18 +274,6 @@ describe('Justin und Fadi: neue Champions', () => {
   })
 })
 
-import { compare } from './susi'
-
-describe('Susi-Regler', () => {
-  it('trifft nur den exakten Wert, trotz Float-Rauschen vom Slider', () => {
-    expect(compare(6.7, 6.7)).toBe(0)
-    expect(compare(6.6000000000000005, 6.7)).toBe(-1)
-    expect(compare(1.8000000000000003, 1.8)).toBe(0)
-    expect(compare(1.79, 1.8)).toBe(-1)
-    expect(compare(1.76, 1.75)).toBe(1)
-  })
-})
-
 import { bossLines, findTarget, pickRow, pickText, runSpeed, TEXTS, wpm } from './typing'
 
 describe('Code-Simulation (Agenten-Shooter)', () => {
